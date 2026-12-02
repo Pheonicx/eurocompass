@@ -1,42 +1,42 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-01T05:14:12.724481+00:00",
+    "last_checked_at": "2026-12-02T00:29:52.825398+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-01T05:14:12.724481+00:00",
-    "last_buy": 134.3,
-    "last_sell": 139.16,
+    "last_success_at": "2026-12-02T00:29:52.825398+00:00",
+    "last_buy": 134.19,
+    "last_sell": 139.07,
     "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-01T05:14:16.724500+00:00",
+    "last_checked_at": "2026-12-02T00:29:57.165730+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-01T05:14:16.724500+00:00",
-    "last_buy": 135.1162,
-    "last_sell": 137.7706,
+    "last_success_at": "2026-12-02T00:29:57.165730+00:00",
+    "last_buy": 134.8256,
+    "last_sell": 137.4781,
     "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-01T05:14:18.765152+00:00",
+    "last_checked_at": "2026-12-02T00:29:59.173294+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-01T05:14:18.765152+00:00",
-    "last_buy": 134.7951,
-    "last_sell": 138.6967
+    "last_success_at": "2026-12-02T00:29:59.173294+00:00",
+    "last_buy": 134.734,
+    "last_sell": 138.6262
   },
   "PRIME": {
-    "last_checked_at": "2026-12-01T05:14:25.046499+00:00",
+    "last_checked_at": "2026-12-02T00:30:05.212671+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-01T05:14:25.046499+00:00",
-    "last_buy": 135.3277,
-    "last_sell": 138.3611,
+    "last_success_at": "2026-12-02T00:30:05.212671+00:00",
+    "last_buy": 135.3333,
+    "last_sell": 138.3687,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-01T05:14:30.574201+00:00",
-    "last_status": "ok",
+    "last_checked_at": "2026-12-02T00:30:10.033274+00:00",
+    "last_status": "failed",
     "last_success_at": "2026-12-01T05:14:30.574201+00:00",
     "last_buy": 135.9291,
     "last_sell": 138.4165,
-    "last_failure_reason": null
+    "last_failure_reason": "Rejected: sell 385.0 is outside the plausible range [100.0, 200.0]"
   }
 }
