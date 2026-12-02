@@ -1,33 +1,33 @@
 {
-    "generated_at": "2026-12-01T05:14:32.239748+00:00",
+    "generated_at": "2026-12-02T00:30:11.406313+00:00",
     "currency": "EUR",
     "summary": {
-        "banks_processed": 5,
+        "banks_processed": 4,
         "lowest_buy": {
             "bank": "EBL",
-            "value": 134.3
+            "value": 134.19
         },
         "highest_buy": {
-            "bank": "SONALI",
-            "value": 135.9291
+            "bank": "PRIME",
+            "value": 135.3333
         },
         "lowest_sell": {
             "bank": "CITY",
-            "value": 137.7706
+            "value": 137.4781
         },
         "highest_sell": {
             "bank": "EBL",
-            "value": 139.16
+            "value": 139.07
         },
-        "average_buy": 135.09362,
-        "average_sell": 138.48098
+        "average_buy": 134.770725,
+        "average_sell": 138.38575
     },
     "banks": [
         {
             "bank": "EBL",
             "currency": "EUR",
-            "buy": 134.3,
-            "sell": 139.16,
+            "buy": 134.19,
+            "sell": 139.07,
             "rate_date": "2026-11-30",
             "is_stale": true,
             "student": {
@@ -37,43 +37,35 @@
         {
             "bank": "CITY",
             "currency": "EUR",
-            "buy": 135.1162,
-            "sell": 137.7706,
+            "buy": 134.8256,
+            "sell": 137.4781,
             "rate_date": "2024-12-31",
             "is_stale": true,
             "student": {
-                "rate": 137.77
+                "rate": 137.48
             }
         },
         {
             "bank": "BRAC",
             "currency": "EUR",
-            "buy": 134.7951,
-            "sell": 138.6967,
-            "rate_date": "2026-11-30",
+            "buy": 134.734,
+            "sell": 138.6262,
+            "rate_date": "2026-12-01",
             "is_stale": true,
             "student": {
-                "rate": 137.7138
+                "rate": 137.6457
             }
         },
         {
             "bank": "PRIME",
             "currency": "EUR",
-            "buy": 135.3277,
-            "sell": 138.3611,
-            "rate_date": "2026-11-30",
+            "buy": 135.3333,
+            "sell": 138.3687,
+            "rate_date": "2026-12-01",
             "is_stale": true,
             "student": {
-                "rate": 137.23
+                "rate": 137.2351
             }
-        },
-        {
-            "bank": "SONALI",
-            "currency": "EUR",
-            "buy": 135.9291,
-            "sell": 138.4165,
-            "rate_date": "2026-11-30",
-            "is_stale": true
         }
     ]
 }
