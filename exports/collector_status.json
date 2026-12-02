@@ -1,42 +1,42 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-02T00:29:52.825398+00:00",
+    "last_checked_at": "2026-12-02T22:08:34.282789+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-02T00:29:52.825398+00:00",
-    "last_buy": 134.19,
-    "last_sell": 139.07,
+    "last_success_at": "2026-12-02T22:08:34.282789+00:00",
+    "last_buy": 133.78,
+    "last_sell": 138.65,
     "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-02T00:29:57.165730+00:00",
+    "last_checked_at": "2026-12-02T22:08:37.989572+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-02T00:29:57.165730+00:00",
-    "last_buy": 134.8256,
-    "last_sell": 137.4781,
+    "last_success_at": "2026-12-02T22:08:37.989572+00:00",
+    "last_buy": 134.7171,
+    "last_sell": 137.3695,
     "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-02T00:29:59.173294+00:00",
+    "last_checked_at": "2026-12-02T22:08:40.384754+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-02T00:29:59.173294+00:00",
-    "last_buy": 134.734,
-    "last_sell": 138.6262
+    "last_success_at": "2026-12-02T22:08:40.384754+00:00",
+    "last_buy": 134.3135,
+    "last_sell": 138.1808
   },
   "PRIME": {
-    "last_checked_at": "2026-12-02T00:30:05.212671+00:00",
+    "last_checked_at": "2026-12-02T22:08:46.842849+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-02T00:30:05.212671+00:00",
-    "last_buy": 135.3333,
-    "last_sell": 138.3687,
+    "last_success_at": "2026-12-02T22:08:46.842849+00:00",
+    "last_buy": 134.8335,
+    "last_sell": 137.8649,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-02T00:30:10.033274+00:00",
+    "last_checked_at": "2026-12-02T22:08:52.949154+00:00",
     "last_status": "failed",
     "last_success_at": "2026-12-01T05:14:30.574201+00:00",
     "last_buy": 135.9291,
     "last_sell": 138.4165,
-    "last_failure_reason": "Rejected: sell 385.0 is outside the plausible range [100.0, 200.0]"
+    "last_failure_reason": "Collector returned no data"
   }
 }
