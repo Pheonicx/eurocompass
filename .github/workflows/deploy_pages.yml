@@ -37,10 +37,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: 📥 Checkout v2-dev branch
+      - name: 📥 Checkout main branch
         uses: actions/checkout@v4
         with:
-          ref: v2-dev
+          ref: main
 
       - name: 📦 Upload site/ as the Pages artifact
         uses: actions/upload-pages-artifact@v3
