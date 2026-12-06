@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-06T09:31:31.641423+00:00",
+    "generated_at": "2026-12-06T18:20:35.941512+00:00",
     "currency": "EUR",
     "summary": {
         "banks_processed": 5,
@@ -46,7 +46,7 @@
             "buy": 133.1598,
             "sell": 137.0951,
             "rate_date": "2026-12-06",
-            "is_stale": false,
+            "is_stale": true,
             "student": {
                 "rate": 135.7848
             }
@@ -57,7 +57,7 @@
             "buy": 133.4736,
             "sell": 136.4875,
             "rate_date": "2026-12-06",
-            "is_stale": false,
+            "is_stale": true,
             "student": {
                 "rate": 135.3625
             }
@@ -68,7 +68,7 @@
             "buy": 134.23,
             "sell": 136.7052,
             "rate_date": "2026-12-06",
-            "is_stale": false
+            "is_stale": true
         }
     ]
 }
