@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T19:21:02.240494+00:00",
+  "generated_at": "2026-12-06T01:03:40.303902+00:00",
   "rates_by_currency": {
     "EUR": [
       {
@@ -9,7 +9,7 @@
         "sell": 136.6025,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-05T19:21:01.599858+00:00",
+        "collected_at": "2026-12-06T01:03:39.490927+00:00",
         "student_rate": null
       },
       {
@@ -19,7 +19,7 @@
         "sell": 136.6359,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-05T19:20:29.499774+00:00",
+        "collected_at": "2026-12-06T01:03:08.120261+00:00",
         "student_rate": 136.64
       },
       {
@@ -29,7 +29,7 @@
         "sell": 137.2772,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-05T19:20:50.267731+00:00",
+        "collected_at": "2026-12-06T01:03:28.171761+00:00",
         "student_rate": 136.1445
       },
       {
@@ -39,7 +39,7 @@
         "sell": 137.6716,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-05T19:20:25.441144+00:00",
+        "collected_at": "2026-12-06T01:03:04.305236+00:00",
         "student_rate": 136.6656
       },
       {
@@ -49,7 +49,7 @@
         "sell": 138.08,
         "confidence": "medium",
         "is_stale": false,
-        "collected_at": "2026-12-05T19:20:44.042214+00:00",
+        "collected_at": "2026-12-06T01:03:21.750648+00:00",
         "student_rate": null
       }
     ],
@@ -61,7 +61,7 @@
         "sell": 125.7,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-05T19:20:29.499789+00:00",
+        "collected_at": "2026-12-06T01:03:08.120278+00:00",
         "student_rate": 125.7
       },
       {
@@ -81,7 +81,7 @@
         "sell": 125.85,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-05T19:20:50.267745+00:00",
+        "collected_at": "2026-12-06T01:03:28.171776+00:00",
         "student_rate": 125.85
       },
       {
@@ -91,7 +91,7 @@
         "sell": 125.9,
         "confidence": "medium",
         "is_stale": false,
-        "collected_at": "2026-12-05T19:20:44.042232+00:00",
+        "collected_at": "2026-12-06T01:03:21.750666+00:00",
         "student_rate": null
       },
       {
@@ -101,7 +101,7 @@
         "sell": 125.92,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-05T19:20:25.441161+00:00",
+        "collected_at": "2026-12-06T01:03:04.305255+00:00",
         "student_rate": 126.17
       }
     ]
@@ -111,112 +111,112 @@
       {
         "bank_id": "BRAC",
         "bank_name": "BRAC Bank PLC",
-        "sample_size": 1105,
-        "average_sell": 142.6511,
+        "sample_size": 1106,
+        "average_sell": 142.6466,
         "lowest_sell": 137.3274,
         "highest_sell": 144.9424,
-        "volatility": 1.8453,
+        "volatility": 1.8505,
         "direction": "falling",
         "change_pct": -2.87,
-        "description": "Over the last 1105 observations, BRAC's EUR TT sell rate has fallen 2.9%, averaging 142.6511 (range 137.3274\u2013144.9424)."
+        "description": "Over the last 1106 observations, BRAC's EUR TT sell rate has fallen 2.9%, averaging 142.6466 (range 137.3274\u2013144.9424)."
       },
       {
         "bank_id": "CITY",
         "bank_name": "City Bank PLC",
-        "sample_size": 833,
-        "average_sell": 143.3784,
+        "sample_size": 834,
+        "average_sell": 143.3703,
         "lowest_sell": 136.6359,
         "highest_sell": 145.9098,
-        "volatility": 2.16,
+        "volatility": 2.1713,
         "direction": "falling",
         "change_pct": -4.34,
-        "description": "Over the last 833 observations, CITY's EUR TT sell rate has fallen 4.3%, averaging 143.3784 (range 136.6359\u2013145.9098)."
+        "description": "Over the last 834 observations, CITY's EUR TT sell rate has fallen 4.3%, averaging 143.3703 (range 136.6359\u2013145.9098)."
       },
       {
         "bank_id": "EBL",
         "bank_name": "Eastern Bank PLC",
-        "sample_size": 1030,
-        "average_sell": 143.384,
+        "sample_size": 1031,
+        "average_sell": 143.3788,
         "lowest_sell": 138.08,
         "highest_sell": 145.85,
-        "volatility": 1.8653,
+        "volatility": 1.8717,
         "direction": "falling",
         "change_pct": -3.24,
-        "description": "Over the last 1030 observations, EBL's EUR TT sell rate has fallen 3.2%, averaging 143.3840 (range 138.0800\u2013145.8500)."
+        "description": "Over the last 1031 observations, EBL's EUR TT sell rate has fallen 3.2%, averaging 143.3788 (range 138.0800\u2013145.8500)."
       },
       {
         "bank_id": "PRIME",
         "bank_name": "Prime Bank PLC",
-        "sample_size": 1108,
-        "average_sell": 142.7484,
+        "sample_size": 1109,
+        "average_sell": 142.7434,
         "lowest_sell": 137.2772,
         "highest_sell": 145.3568,
-        "volatility": 1.8725,
+        "volatility": 1.8789,
         "direction": "falling",
         "change_pct": -3.41,
-        "description": "Over the last 1108 observations, PRIME's EUR TT sell rate has fallen 3.4%, averaging 142.7484 (range 137.2772\u2013145.3568)."
+        "description": "Over the last 1109 observations, PRIME's EUR TT sell rate has fallen 3.4%, averaging 142.7434 (range 137.2772\u2013145.3568)."
       },
       {
         "bank_id": "SONALI",
         "bank_name": "Sonali Bank PLC",
-        "sample_size": 768,
-        "average_sell": 143.4394,
+        "sample_size": 769,
+        "average_sell": 143.4305,
         "lowest_sell": 136.6025,
         "highest_sell": 145.5725,
-        "volatility": 2.0072,
+        "volatility": 2.021,
         "direction": "falling",
         "change_pct": -4.38,
-        "description": "Over the last 768 observations, SONALI's EUR TT sell rate has fallen 4.4%, averaging 143.4394 (range 136.6025\u2013145.5725)."
+        "description": "Over the last 769 observations, SONALI's EUR TT sell rate has fallen 4.4%, averaging 143.4305 (range 136.6025\u2013145.5725)."
       }
     ],
     "USD": [
       {
         "bank_id": "BRAC",
         "bank_name": "BRAC Bank PLC",
-        "sample_size": 881,
-        "average_sell": 123.726,
+        "sample_size": 882,
+        "average_sell": 123.7285,
         "lowest_sell": 122.75,
         "highest_sell": 125.95,
-        "volatility": 0.6072,
+        "volatility": 0.6113,
         "direction": "rising",
         "change_pct": 1.57,
-        "description": "Over the last 881 observations, BRAC's USD TT sell rate has risen 1.6%, averaging 123.7260 (range 122.7500\u2013125.9500)."
+        "description": "Over the last 882 observations, BRAC's USD TT sell rate has risen 1.6%, averaging 123.7285 (range 122.7500\u2013125.9500)."
       },
       {
         "bank_id": "CITY",
         "bank_name": "City Bank PLC",
-        "sample_size": 800,
-        "average_sell": 123.6854,
+        "sample_size": 801,
+        "average_sell": 123.6879,
         "lowest_sell": 122.8,
         "highest_sell": 125.9,
-        "volatility": 0.586,
+        "volatility": 0.5899,
         "direction": "rising",
         "change_pct": 1.41,
-        "description": "Over the last 800 observations, CITY's USD TT sell rate has risen 1.4%, averaging 123.6854 (range 122.8000\u2013125.9000)."
+        "description": "Over the last 801 observations, CITY's USD TT sell rate has risen 1.4%, averaging 123.6879 (range 122.8000\u2013125.9000)."
       },
       {
         "bank_id": "EBL",
         "bank_name": "Eastern Bank PLC",
-        "sample_size": 802,
-        "average_sell": 123.6575,
+        "sample_size": 803,
+        "average_sell": 123.6603,
         "lowest_sell": 122.65,
         "highest_sell": 125.95,
-        "volatility": 0.6475,
+        "volatility": 0.6519,
         "direction": "rising",
         "change_pct": 1.56,
-        "description": "Over the last 802 observations, EBL's USD TT sell rate has risen 1.6%, averaging 123.6575 (range 122.6500\u2013125.9500)."
+        "description": "Over the last 803 observations, EBL's USD TT sell rate has risen 1.6%, averaging 123.6603 (range 122.6500\u2013125.9500)."
       },
       {
         "bank_id": "PRIME",
         "bank_name": "Prime Bank PLC",
-        "sample_size": 868,
-        "average_sell": 123.692,
+        "sample_size": 869,
+        "average_sell": 123.6945,
         "lowest_sell": 122.8,
         "highest_sell": 125.95,
-        "volatility": 0.6288,
+        "volatility": 0.6326,
         "direction": "rising",
         "change_pct": 1.51,
-        "description": "Over the last 868 observations, PRIME's USD TT sell rate has risen 1.5%, averaging 123.6920 (range 122.8000\u2013125.9500)."
+        "description": "Over the last 869 observations, PRIME's USD TT sell rate has risen 1.5%, averaging 123.6945 (range 122.8000\u2013125.9500)."
       },
       {
         "bank_id": "SONALI",
@@ -238,11 +238,6 @@
         "bank_id": "BRAC",
         "bank_name": "BRAC Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-11-05T15:43:49.564284+00:00",
-            "buy": 138.8728,
-            "sell": 141.8138
-          },
           {
             "collected_at": "2026-11-05T22:04:27.131903+00:00",
             "buy": 138.8728,
@@ -687,6 +682,11 @@
             "collected_at": "2026-12-05T19:20:25.441144+00:00",
             "buy": 133.8064,
             "sell": 137.6716
+          },
+          {
+            "collected_at": "2026-12-06T01:03:04.305236+00:00",
+            "buy": 133.8064,
+            "sell": 137.6716
           }
         ]
       },
@@ -694,11 +694,6 @@
         "bank_id": "CITY",
         "bank_name": "City Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-11-04T01:26:47.572814+00:00",
-            "buy": 136.2336,
-            "sell": 141.2964
-          },
           {
             "collected_at": "2026-11-04T09:23:29.736467+00:00",
             "buy": 137.1529,
@@ -1143,6 +1138,11 @@
             "collected_at": "2026-12-05T19:20:29.499774+00:00",
             "buy": 133.9902,
             "sell": 136.6359
+          },
+          {
+            "collected_at": "2026-12-06T01:03:08.120261+00:00",
+            "buy": 133.9902,
+            "sell": 136.6359
           }
         ]
       },
@@ -1150,11 +1150,6 @@
         "bank_id": "EBL",
         "bank_name": "Eastern Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-11-04T01:27:01.524171+00:00",
-            "buy": 136.45,
-            "sell": 141.3
-          },
           {
             "collected_at": "2026-11-04T09:23:44.065128+00:00",
             "buy": 137.38,
@@ -1599,6 +1594,11 @@
             "collected_at": "2026-12-05T19:20:44.042214+00:00",
             "buy": 133.21,
             "sell": 138.08
+          },
+          {
+            "collected_at": "2026-12-06T01:03:21.750648+00:00",
+            "buy": 133.21,
+            "sell": 138.08
           }
         ]
       },
@@ -1606,11 +1606,6 @@
         "bank_id": "PRIME",
         "bank_name": "Prime Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-11-05T15:44:13.950541+00:00",
-            "buy": 138.3513,
-            "sell": 141.6287
-          },
           {
             "collected_at": "2026-11-05T22:04:51.590894+00:00",
             "buy": 138.3513,
@@ -2055,6 +2050,11 @@
             "collected_at": "2026-12-05T19:20:50.267731+00:00",
             "buy": 134.2512,
             "sell": 137.2772
+          },
+          {
+            "collected_at": "2026-12-06T01:03:28.171761+00:00",
+            "buy": 134.2512,
+            "sell": 137.2772
           }
         ]
       },
@@ -2062,11 +2062,6 @@
         "bank_id": "SONALI",
         "bank_name": "Sonali Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-10-19T21:07:41.098569+00:00",
-            "buy": 137.7696,
-            "sell": 140.4427
-          },
           {
             "collected_at": "2026-10-20T00:24:53.902717+00:00",
             "buy": 137.7696,
@@ -2511,6 +2506,11 @@
             "collected_at": "2026-12-05T19:21:01.599858+00:00",
             "buy": 134.1432,
             "sell": 136.6025
+          },
+          {
+            "collected_at": "2026-12-06T01:03:39.490927+00:00",
+            "buy": 134.1432,
+            "sell": 136.6025
           }
         ]
       }
@@ -2520,11 +2520,6 @@
         "bank_id": "BRAC",
         "bank_name": "BRAC Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-11-05T15:43:49.564301+00:00",
-            "buy": 123.8,
-            "sell": 124.8
-          },
           {
             "collected_at": "2026-11-05T22:04:27.131919+00:00",
             "buy": 123.8,
@@ -2969,6 +2964,11 @@
             "collected_at": "2026-12-05T19:20:25.441161+00:00",
             "buy": 124.92,
             "sell": 125.92
+          },
+          {
+            "collected_at": "2026-12-06T01:03:04.305255+00:00",
+            "buy": 124.92,
+            "sell": 125.92
           }
         ]
       },
@@ -2976,11 +2976,6 @@
         "bank_id": "CITY",
         "bank_name": "City Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-11-04T01:26:47.572830+00:00",
-            "buy": 123.4,
-            "sell": 124.6
-          },
           {
             "collected_at": "2026-11-04T09:23:29.736487+00:00",
             "buy": 123.55,
@@ -3425,6 +3420,11 @@
             "collected_at": "2026-12-05T19:20:29.499789+00:00",
             "buy": 124.7,
             "sell": 125.7
+          },
+          {
+            "collected_at": "2026-12-06T01:03:08.120278+00:00",
+            "buy": 124.7,
+            "sell": 125.7
           }
         ]
       },
@@ -3432,11 +3432,6 @@
         "bank_id": "EBL",
         "bank_name": "Eastern Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-11-04T01:27:01.524191+00:00",
-            "buy": 123.6,
-            "sell": 124.6
-          },
           {
             "collected_at": "2026-11-04T09:23:44.065150+00:00",
             "buy": 123.75,
@@ -3881,6 +3876,11 @@
             "collected_at": "2026-12-05T19:20:44.042232+00:00",
             "buy": 124.9,
             "sell": 125.9
+          },
+          {
+            "collected_at": "2026-12-06T01:03:21.750666+00:00",
+            "buy": 124.9,
+            "sell": 125.9
           }
         ]
       },
@@ -3888,11 +3888,6 @@
         "bank_id": "PRIME",
         "bank_name": "Prime Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-11-05T15:44:13.950553+00:00",
-            "buy": 123.55,
-            "sell": 124.75
-          },
           {
             "collected_at": "2026-11-05T22:04:51.590908+00:00",
             "buy": 123.55,
@@ -4335,6 +4330,11 @@
           },
           {
             "collected_at": "2026-12-05T19:20:50.267745+00:00",
+            "buy": 124.85,
+            "sell": 125.85
+          },
+          {
+            "collected_at": "2026-12-06T01:03:28.171776+00:00",
             "buy": 124.85,
             "sell": 125.85
           }
