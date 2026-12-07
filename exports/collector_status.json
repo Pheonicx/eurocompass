@@ -1,42 +1,42 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-07T00:43:40.939356+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-06T18:20:15.104516+00:00",
-    "last_buy": 132.37,
-    "last_sell": 137.22,
-    "last_failure_reason": "Collector returned no data"
+    "last_checked_at": "2026-12-07T09:06:33.060037+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-07T09:06:33.060037+00:00",
+    "last_buy": 132.3,
+    "last_sell": 137.15,
+    "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-07T00:45:44.522346+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-06T18:20:19.866040+00:00",
-    "last_buy": 133.2909,
-    "last_sell": 135.9282,
-    "last_failure_reason": "PDF method: reports list never appeared on the page after retry: Page.wait_for_selector: Timeout 40000ms exceeded.\nCall log:\nwaiting for locator(\"a[href*=\\\"currency_files\\\"]\")\n; API fallback also failed"
+    "last_checked_at": "2026-12-07T09:06:36.348745+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-07T09:06:36.348745+00:00",
+    "last_buy": 133.2645,
+    "last_sell": 135.9016,
+    "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-07T00:45:46.974556+00:00",
+    "last_checked_at": "2026-12-07T09:06:38.970293+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-07T00:45:46.974556+00:00",
-    "last_buy": 133.1598,
-    "last_sell": 137.0951
+    "last_success_at": "2026-12-07T09:06:38.970293+00:00",
+    "last_buy": 133.0983,
+    "last_sell": 137.0065
   },
   "PRIME": {
-    "last_checked_at": "2026-12-07T00:45:52.898931+00:00",
+    "last_checked_at": "2026-12-07T09:06:45.383698+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-07T00:45:52.898931+00:00",
-    "last_buy": 133.4736,
-    "last_sell": 136.4875,
+    "last_success_at": "2026-12-07T09:06:45.383698+00:00",
+    "last_buy": 133.3992,
+    "last_sell": 136.4125,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-07T00:45:56.631082+00:00",
+    "last_checked_at": "2026-12-07T09:06:47.566833+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-07T00:45:56.631082+00:00",
-    "last_buy": 134.23,
-    "last_sell": 136.7052,
+    "last_success_at": "2026-12-07T09:06:47.566833+00:00",
+    "last_buy": 133.9887,
+    "last_sell": 136.4344,
     "last_failure_reason": null
   }
 }
