@@ -1,40 +1,40 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-06T18:20:15.104516+00:00",
-    "last_status": "ok",
+    "last_checked_at": "2026-12-07T00:43:40.939356+00:00",
+    "last_status": "failed",
     "last_success_at": "2026-12-06T18:20:15.104516+00:00",
     "last_buy": 132.37,
     "last_sell": 137.22,
-    "last_failure_reason": null
+    "last_failure_reason": "Collector returned no data"
   },
   "CITY": {
-    "last_checked_at": "2026-12-06T18:20:19.866040+00:00",
-    "last_status": "ok",
+    "last_checked_at": "2026-12-07T00:45:44.522346+00:00",
+    "last_status": "failed",
     "last_success_at": "2026-12-06T18:20:19.866040+00:00",
     "last_buy": 133.2909,
     "last_sell": 135.9282,
-    "last_failure_reason": null
+    "last_failure_reason": "PDF method: reports list never appeared on the page after retry: Page.wait_for_selector: Timeout 40000ms exceeded.\nCall log:\nwaiting for locator(\"a[href*=\\\"currency_files\\\"]\")\n; API fallback also failed"
   },
   "BRAC": {
-    "last_checked_at": "2026-12-06T18:20:22.050064+00:00",
+    "last_checked_at": "2026-12-07T00:45:46.974556+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-06T18:20:22.050064+00:00",
+    "last_success_at": "2026-12-07T00:45:46.974556+00:00",
     "last_buy": 133.1598,
     "last_sell": 137.0951
   },
   "PRIME": {
-    "last_checked_at": "2026-12-06T18:20:29.464725+00:00",
+    "last_checked_at": "2026-12-07T00:45:52.898931+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-06T18:20:29.464725+00:00",
+    "last_success_at": "2026-12-07T00:45:52.898931+00:00",
     "last_buy": 133.4736,
     "last_sell": 136.4875,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-06T18:20:34.518048+00:00",
+    "last_checked_at": "2026-12-07T00:45:56.631082+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-06T18:20:34.518048+00:00",
+    "last_success_at": "2026-12-07T00:45:56.631082+00:00",
     "last_buy": 134.23,
     "last_sell": 136.7052,
     "last_failure_reason": null
