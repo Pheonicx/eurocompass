@@ -1,15 +1,15 @@
 {
-    "generated_at": "2026-12-08T21:04:14.404027+00:00",
+    "generated_at": "2026-12-09T05:15:47.589696+00:00",
     "currency": "EUR",
     "summary": {
-        "banks_processed": 4,
+        "banks_processed": 5,
         "lowest_buy": {
             "bank": "EBL",
             "value": 132.89
         },
         "highest_buy": {
-            "bank": "PRIME",
-            "value": 133.982
+            "bank": "SONALI",
+            "value": 134.4716
         },
         "lowest_sell": {
             "bank": "CITY",
@@ -19,8 +19,8 @@
             "bank": "EBL",
             "value": 137.72
         },
-        "average_buy": 133.440925,
-        "average_sell": 137.0463
+        "average_buy": 133.64705999999998,
+        "average_sell": 137.02474
     },
     "banks": [
         {
@@ -61,6 +61,14 @@
             "student": {
                 "rate": 135.875
             }
+        },
+        {
+            "bank": "SONALI",
+            "currency": "EUR",
+            "buy": 134.4716,
+            "sell": 136.9385,
+            "rate_date": "2026-12-09",
+            "is_stale": false
         }
     ]
 }
