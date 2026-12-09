@@ -1,40 +1,40 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-09T05:15:31.434589+00:00",
+    "last_checked_at": "2026-12-09T19:29:46.001088+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-09T05:15:31.434589+00:00",
-    "last_buy": 132.89,
-    "last_sell": 137.72,
+    "last_success_at": "2026-12-09T19:29:46.001088+00:00",
+    "last_buy": 132.84,
+    "last_sell": 137.67,
     "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-09T05:15:34.702429+00:00",
+    "last_checked_at": "2026-12-09T19:29:50.152157+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-09T05:15:34.702429+00:00",
-    "last_buy": 133.2645,
-    "last_sell": 135.9016,
+    "last_success_at": "2026-12-09T19:29:50.152157+00:00",
+    "last_buy": 133.7728,
+    "last_sell": 136.4141,
     "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-09T05:15:37.378808+00:00",
-    "last_status": "ok",
-    "last_failure_reason": null,
+    "last_checked_at": "2026-12-09T19:29:59.126474+00:00",
+    "last_status": "failed",
+    "last_failure_reason": "Collector returned no data",
     "last_success_at": "2026-12-09T05:15:37.378808+00:00",
     "last_buy": 133.6272,
     "last_sell": 137.5636
   },
   "PRIME": {
-    "last_checked_at": "2026-12-09T05:15:43.952708+00:00",
+    "last_checked_at": "2026-12-09T19:30:04.783818+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-09T05:15:43.952708+00:00",
-    "last_buy": 133.982,
-    "last_sell": 137.0,
+    "last_success_at": "2026-12-09T19:30:04.783818+00:00",
+    "last_buy": 133.9448,
+    "last_sell": 136.9625,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-09T05:15:46.130105+00:00",
+    "last_checked_at": "2026-12-09T19:30:09.852811+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-09T05:15:46.130105+00:00",
+    "last_success_at": "2026-12-09T19:30:09.852811+00:00",
     "last_buy": 134.4716,
     "last_sell": 136.9385,
     "last_failure_reason": null
