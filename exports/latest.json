@@ -1,37 +1,59 @@
 {
-    "generated_at": "2026-12-13T01:45:03.712307+00:00",
+    "generated_at": "2026-12-13T15:04:48.576923+00:00",
     "currency": "EUR",
     "summary": {
-        "banks_processed": 1,
+        "banks_processed": 3,
         "lowest_buy": {
-            "bank": "PRIME",
-            "value": 134.1804
+            "bank": "EBL",
+            "value": 131.82
         },
         "highest_buy": {
             "bank": "PRIME",
-            "value": 134.1804
+            "value": 132.928
         },
         "lowest_sell": {
-            "bank": "PRIME",
-            "value": 137.2
+            "bank": "CITY",
+            "value": 135.3892
         },
         "highest_sell": {
-            "bank": "PRIME",
-            "value": 137.2
+            "bank": "EBL",
+            "value": 136.67
         },
-        "average_buy": 134.1804,
-        "average_sell": 137.2
+        "average_buy": 132.50136666666666,
+        "average_sell": 135.9989
     },
     "banks": [
         {
-            "bank": "PRIME",
+            "bank": "EBL",
             "currency": "EUR",
-            "buy": 134.1804,
-            "sell": 137.2,
-            "rate_date": "2026-12-10",
+            "buy": 131.82,
+            "sell": 136.67,
+            "rate_date": "2026-12-13",
+            "is_stale": false,
+            "student": {
+                "rate": 135.4766
+            }
+        },
+        {
+            "bank": "CITY",
+            "currency": "EUR",
+            "buy": 132.7561,
+            "sell": 135.3892,
+            "rate_date": "2024-12-31",
             "is_stale": true,
             "student": {
-                "rate": 136.075
+                "rate": 135.39
+            }
+        },
+        {
+            "bank": "PRIME",
+            "currency": "EUR",
+            "buy": 132.928,
+            "sell": 135.9375,
+            "rate_date": "2026-12-13",
+            "is_stale": false,
+            "student": {
+                "rate": 135.3125
             }
         }
     ]
