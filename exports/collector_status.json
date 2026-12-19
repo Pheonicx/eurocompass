@@ -1,42 +1,42 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-19T03:10:16.131763+00:00",
-    "last_status": "ok",
+    "last_checked_at": "2026-12-19T09:41:34.318911+00:00",
+    "last_status": "failed",
     "last_success_at": "2026-12-19T03:10:16.131763+00:00",
     "last_buy": 130.53,
     "last_sell": 135.36,
-    "last_failure_reason": null
+    "last_failure_reason": "Collector returned no data"
   },
   "CITY": {
-    "last_checked_at": "2026-12-19T03:10:20.084298+00:00",
-    "last_status": "ok",
+    "last_checked_at": "2026-12-19T09:43:27.989234+00:00",
+    "last_status": "failed",
     "last_success_at": "2026-12-19T03:10:20.084298+00:00",
     "last_buy": 131.4666,
     "last_sell": 134.0893,
-    "last_failure_reason": null
+    "last_failure_reason": "PDF method: reports list never appeared on the page after retry: Page.wait_for_selector: Timeout 40000ms exceeded.\nCall log:\nwaiting for locator(\"a[href*=\\\"currency_files\\\"]\")\n; API fallback also failed"
   },
   "BRAC": {
-    "last_checked_at": "2026-12-19T03:10:22.079033+00:00",
+    "last_checked_at": "2026-12-19T09:43:29.837937+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-19T03:10:22.079033+00:00",
+    "last_success_at": "2026-12-19T09:43:29.837937+00:00",
     "last_buy": 140.9701,
     "last_sell": 143.3802
   },
   "PRIME": {
-    "last_checked_at": "2026-12-19T03:10:26.955018+00:00",
+    "last_checked_at": "2026-12-19T09:43:36.808867+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-19T03:10:26.955018+00:00",
+    "last_success_at": "2026-12-19T09:43:36.808867+00:00",
     "last_buy": 131.6508,
     "last_sell": 134.65,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-19T03:10:34.564353+00:00",
-    "last_status": "ok",
+    "last_checked_at": "2026-12-19T09:43:37.604134+00:00",
+    "last_status": "failed",
     "last_success_at": "2026-12-19T03:10:34.564353+00:00",
     "last_buy": 132.3252,
     "last_sell": 134.7524,
-    "last_failure_reason": null
+    "last_failure_reason": "Collector returned no data"
   }
 }
