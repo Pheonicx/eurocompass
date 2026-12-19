@@ -1,38 +1,38 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-19T15:14:08.238692+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-19T03:10:16.131763+00:00",
+    "last_checked_at": "2026-12-19T19:22:30.041072+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-19T19:22:30.041072+00:00",
     "last_buy": 130.53,
     "last_sell": 135.36,
-    "last_failure_reason": "Collector returned no data"
+    "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-19T15:17:01.573374+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-19T03:10:20.084298+00:00",
+    "last_checked_at": "2026-12-19T19:22:33.447573+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-19T19:22:33.447573+00:00",
     "last_buy": 131.4666,
     "last_sell": 134.0893,
-    "last_failure_reason": "PDF method: reports list never appeared on the page after retry: Page.wait_for_selector: Timeout 40000ms exceeded.\nCall log:\nwaiting for locator(\"a[href*=\\\"currency_files\\\"]\")\n; API fallback also failed"
+    "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-19T15:17:03.789273+00:00",
+    "last_checked_at": "2026-12-19T19:22:35.854028+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-19T15:17:03.789273+00:00",
+    "last_success_at": "2026-12-19T19:22:35.854028+00:00",
     "last_buy": 140.9701,
     "last_sell": 143.3802
   },
   "PRIME": {
-    "last_checked_at": "2026-12-19T15:17:10.485870+00:00",
+    "last_checked_at": "2026-12-19T19:22:41.648995+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-19T15:17:10.485870+00:00",
+    "last_success_at": "2026-12-19T19:22:41.648995+00:00",
     "last_buy": 131.6508,
     "last_sell": 134.65,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-19T15:17:11.491138+00:00",
+    "last_checked_at": "2026-12-19T19:22:45.279278+00:00",
     "last_status": "failed",
     "last_success_at": "2026-12-19T03:10:34.564353+00:00",
     "last_buy": 132.3252,
