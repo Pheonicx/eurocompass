@@ -1,28 +1,50 @@
 {
-    "generated_at": "2026-12-20T18:03:42.379543+00:00",
+    "generated_at": "2026-12-20T21:04:40.113980+00:00",
     "currency": "EUR",
     "summary": {
-        "banks_processed": 1,
+        "banks_processed": 5,
         "lowest_buy": {
-            "bank": "BRAC",
-            "value": 140.9701
+            "bank": "EBL",
+            "value": 130.38
         },
         "highest_buy": {
             "bank": "BRAC",
             "value": 140.9701
         },
         "lowest_sell": {
-            "bank": "BRAC",
-            "value": 143.3802
+            "bank": "CITY",
+            "value": 133.9375
         },
         "highest_sell": {
             "bank": "BRAC",
             "value": 143.3802
         },
-        "average_buy": 140.9701,
-        "average_sell": 143.3802
+        "average_buy": 133.25406,
+        "average_sell": 136.31066
     },
     "banks": [
+        {
+            "bank": "EBL",
+            "currency": "EUR",
+            "buy": 130.38,
+            "sell": 135.21,
+            "rate_date": "2026-12-20",
+            "is_stale": true,
+            "student": {
+                "rate": 134.0125
+            }
+        },
+        {
+            "bank": "CITY",
+            "currency": "EUR",
+            "buy": 131.316,
+            "sell": 133.9375,
+            "rate_date": "2024-12-31",
+            "is_stale": true,
+            "student": {
+                "rate": 133.94
+            }
+        },
         {
             "bank": "BRAC",
             "currency": "EUR",
@@ -33,6 +55,25 @@
             "student": {
                 "rate": 143.3802
             }
+        },
+        {
+            "bank": "PRIME",
+            "currency": "EUR",
+            "buy": 131.4648,
+            "sell": 134.4625,
+            "rate_date": "2026-12-20",
+            "is_stale": true,
+            "student": {
+                "rate": 134.4625
+            }
+        },
+        {
+            "bank": "SONALI",
+            "currency": "EUR",
+            "buy": 132.1394,
+            "sell": 134.5631,
+            "rate_date": "2026-12-20",
+            "is_stale": true
         }
     ]
 }
