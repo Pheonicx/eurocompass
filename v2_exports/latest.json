@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T01:03:42.596267+00:00",
+  "generated_at": "2026-12-20T06:33:06.153890+00:00",
   "rates_by_currency": {
     "EUR": [
       {
@@ -13,6 +13,16 @@
         "student_rate": 134.09
       },
       {
+        "bank_id": "SONALI",
+        "bank_name": "Sonali Bank PLC",
+        "buy": 132.1394,
+        "sell": 134.5631,
+        "confidence": "medium",
+        "is_stale": false,
+        "collected_at": "2026-12-20T06:33:05.681511+00:00",
+        "student_rate": null
+      },
+      {
         "bank_id": "PRIME",
         "bank_name": "Prime Bank PLC",
         "buy": 131.6508,
@@ -21,16 +31,6 @@
         "is_stale": true,
         "collected_at": "2026-12-20T01:03:38.231285+00:00",
         "student_rate": 134.65
-      },
-      {
-        "bank_id": "SONALI",
-        "bank_name": "Sonali Bank PLC",
-        "buy": 132.3252,
-        "sell": 134.7524,
-        "confidence": "low",
-        "is_stale": true,
-        "collected_at": "2026-12-19T02:16:23.558182+00:00",
-        "student_rate": null
       },
       {
         "bank_id": "EBL",
@@ -61,7 +61,7 @@
         "sell": 122.75,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-20T01:03:14.924558+00:00",
+        "collected_at": "2026-12-20T06:29:31.214744+00:00",
         "student_rate": 122.9501
       },
       {
@@ -69,9 +69,9 @@
         "bank_name": "Sonali Bank PLC",
         "buy": 123.9,
         "sell": 124.9,
-        "confidence": "low",
-        "is_stale": true,
-        "collected_at": "2026-12-19T02:16:23.558193+00:00",
+        "confidence": "medium",
+        "is_stale": false,
+        "collected_at": "2026-12-20T06:33:05.681525+00:00",
         "student_rate": null
       },
       {
@@ -159,28 +159,28 @@
       {
         "bank_id": "SONALI",
         "bank_name": "Sonali Bank PLC",
-        "sample_size": 790,
-        "average_sell": 143.2324,
-        "lowest_sell": 134.7524,
+        "sample_size": 791,
+        "average_sell": 143.2214,
+        "lowest_sell": 134.5631,
         "highest_sell": 145.5725,
-        "volatility": 2.3333,
+        "volatility": 2.3521,
         "direction": "falling",
-        "change_pct": -5.68,
-        "description": "Over the last 790 observations, SONALI's EUR TT sell rate has fallen 5.7%, averaging 143.2324 (range 134.7524\u2013145.5725)."
+        "change_pct": -5.81,
+        "description": "Over the last 791 observations, SONALI's EUR TT sell rate has fallen 5.8%, averaging 143.2214 (range 134.5631\u2013145.5725)."
       }
     ],
     "USD": [
       {
         "bank_id": "BRAC",
         "bank_name": "BRAC Bank PLC",
-        "sample_size": 908,
-        "average_sell": 123.7202,
+        "sample_size": 909,
+        "average_sell": 123.7191,
         "lowest_sell": 122.75,
         "highest_sell": 125.95,
-        "volatility": 0.6292,
+        "volatility": 0.6297,
         "direction": "falling",
         "change_pct": -0.98,
-        "description": "Over the last 908 observations, BRAC's USD TT sell rate has fallen 1.0%, averaging 123.7202 (range 122.7500\u2013125.9500)."
+        "description": "Over the last 909 observations, BRAC's USD TT sell rate has fallen 1.0%, averaging 123.7191 (range 122.7500\u2013125.9500)."
       },
       {
         "bank_id": "CITY",
@@ -221,14 +221,14 @@
       {
         "bank_id": "SONALI",
         "bank_name": "Sonali Bank PLC",
-        "sample_size": 683,
-        "average_sell": 123.827,
+        "sample_size": 684,
+        "average_sell": 123.8286,
         "lowest_sell": 123.3,
         "highest_sell": 125.8,
-        "volatility": 0.4632,
+        "volatility": 0.4647,
         "direction": "rising",
         "change_pct": 0.77,
-        "description": "Over the last 683 observations, SONALI's USD TT sell rate has risen 0.8%, averaging 123.8270 (range 123.3000\u2013125.8000)."
+        "description": "Over the last 684 observations, SONALI's USD TT sell rate has risen 0.8%, averaging 123.8286 (range 123.3000\u2013125.8000)."
       }
     ]
   },
@@ -2063,11 +2063,6 @@
         "bank_name": "Sonali Bank PLC",
         "points": [
           {
-            "collected_at": "2026-10-24T01:39:24.631289+00:00",
-            "buy": 137.7696,
-            "sell": 140.4427
-          },
-          {
             "collected_at": "2026-10-24T07:23:05.114943+00:00",
             "buy": 137.7696,
             "sell": 140.4427
@@ -2511,6 +2506,11 @@
             "collected_at": "2026-12-19T02:16:23.558182+00:00",
             "buy": 132.3252,
             "sell": 134.7524
+          },
+          {
+            "collected_at": "2026-12-20T06:33:05.681511+00:00",
+            "buy": 132.1394,
+            "sell": 134.5631
           }
         ]
       }
@@ -2520,11 +2520,6 @@
         "bank_id": "BRAC",
         "bank_name": "BRAC Bank PLC",
         "points": [
-          {
-            "collected_at": "2026-11-13T08:04:13.747399+00:00",
-            "buy": 123.99,
-            "sell": 124.99
-          },
           {
             "collected_at": "2026-11-13T16:29:44.984320+00:00",
             "buy": 123.99,
@@ -2967,6 +2962,11 @@
           },
           {
             "collected_at": "2026-12-20T01:03:14.924558+00:00",
+            "buy": 121.75,
+            "sell": 122.75
+          },
+          {
+            "collected_at": "2026-12-20T06:29:31.214744+00:00",
             "buy": 121.75,
             "sell": 122.75
           }
@@ -4345,11 +4345,6 @@
         "bank_name": "Sonali Bank PLC",
         "points": [
           {
-            "collected_at": "2026-10-31T12:44:52.304152+00:00",
-            "buy": 123.2,
-            "sell": 124.2
-          },
-          {
             "collected_at": "2026-10-31T17:48:55.081183+00:00",
             "buy": 123.2,
             "sell": 124.2
@@ -4793,6 +4788,11 @@
             "collected_at": "2026-12-19T02:16:23.558193+00:00",
             "buy": 123.9,
             "sell": 124.9
+          },
+          {
+            "collected_at": "2026-12-20T06:33:05.681525+00:00",
+            "buy": 123.9,
+            "sell": 124.9
           }
         ]
       }
@@ -4808,20 +4808,20 @@
       "total_cost_bdt": 134089.3,
       "estimated_savings_vs_most_expensive_bdt": 3486.9,
       "confidence": "low",
-      "explanation": "City Bank PLC is recommended for 1,000.00 EUR: total estimated cost of 134,089.30 BDT (exchange rate 134.0893). No verified fee data (SWIFT charge, processing fee, VAT, etc.) is available yet for this bank, so this total reflects the exchange cost only \u2014 the real total may be somewhat higher once fees are added. The next-best option, Prime Bank PLC, would cost 560.70 BDT more. Other options considered, in order: Sonali Bank PLC, Eastern Bank PLC, BRAC Bank PLC. The underlying rate used for this recommendation is flagged as stale (older than expected) \u2014 treat this recommendation with extra caution until a fresher rate is collected. Overall confidence in this recommendation: low.",
+      "explanation": "City Bank PLC is recommended for 1,000.00 EUR: total estimated cost of 134,089.30 BDT (exchange rate 134.0893). No verified fee data (SWIFT charge, processing fee, VAT, etc.) is available yet for this bank, so this total reflects the exchange cost only \u2014 the real total may be somewhat higher once fees are added. The next-best option, Sonali Bank PLC, would cost 473.80 BDT more. Other options considered, in order: Prime Bank PLC, Eastern Bank PLC, BRAC Bank PLC. The underlying rate used for this recommendation is flagged as stale (older than expected) \u2014 treat this recommendation with extra caution until a fresher rate is collected. Overall confidence in this recommendation: low.",
       "alternatives": [
+        {
+          "bank_id": "SONALI",
+          "bank_name": "Sonali Bank PLC",
+          "total_cost_bdt": 134563.1,
+          "extra_cost_vs_recommended_bdt": 473.8,
+          "fees_verified": false
+        },
         {
           "bank_id": "PRIME",
           "bank_name": "Prime Bank PLC",
           "total_cost_bdt": 134650.0,
           "extra_cost_vs_recommended_bdt": 560.7,
-          "fees_verified": false
-        },
-        {
-          "bank_id": "SONALI",
-          "bank_name": "Sonali Bank PLC",
-          "total_cost_bdt": 134752.4,
-          "extra_cost_vs_recommended_bdt": 663.1,
           "fees_verified": false
         },
         {
@@ -4849,20 +4849,20 @@
       "total_cost_bdt": 1636962.17,
       "estimated_savings_vs_most_expensive_bdt": 42568.08,
       "confidence": "low",
-      "explanation": "City Bank PLC is recommended for 12,208.00 EUR: total estimated cost of 1,636,962.17 BDT (exchange rate 134.0893). No verified fee data (SWIFT charge, processing fee, VAT, etc.) is available yet for this bank, so this total reflects the exchange cost only \u2014 the real total may be somewhat higher once fees are added. The next-best option, Prime Bank PLC, would cost 6,845.03 BDT more. Other options considered, in order: Sonali Bank PLC, Eastern Bank PLC, BRAC Bank PLC. The underlying rate used for this recommendation is flagged as stale (older than expected) \u2014 treat this recommendation with extra caution until a fresher rate is collected. Overall confidence in this recommendation: low.",
+      "explanation": "City Bank PLC is recommended for 12,208.00 EUR: total estimated cost of 1,636,962.17 BDT (exchange rate 134.0893). No verified fee data (SWIFT charge, processing fee, VAT, etc.) is available yet for this bank, so this total reflects the exchange cost only \u2014 the real total may be somewhat higher once fees are added. The next-best option, Sonali Bank PLC, would cost 5,784.15 BDT more. Other options considered, in order: Prime Bank PLC, Eastern Bank PLC, BRAC Bank PLC. The underlying rate used for this recommendation is flagged as stale (older than expected) \u2014 treat this recommendation with extra caution until a fresher rate is collected. Overall confidence in this recommendation: low.",
       "alternatives": [
+        {
+          "bank_id": "SONALI",
+          "bank_name": "Sonali Bank PLC",
+          "total_cost_bdt": 1642746.32,
+          "extra_cost_vs_recommended_bdt": 5784.15,
+          "fees_verified": false
+        },
         {
           "bank_id": "PRIME",
           "bank_name": "Prime Bank PLC",
           "total_cost_bdt": 1643807.2,
           "extra_cost_vs_recommended_bdt": 6845.03,
-          "fees_verified": false
-        },
-        {
-          "bank_id": "SONALI",
-          "bank_name": "Sonali Bank PLC",
-          "total_cost_bdt": 1645057.3,
-          "extra_cost_vs_recommended_bdt": 8095.13,
           "fees_verified": false
         },
         {
