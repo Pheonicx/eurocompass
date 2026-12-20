@@ -1,42 +1,42 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-20T17:59:59.567494+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-20T13:51:09.773495+00:00",
+    "last_checked_at": "2026-12-20T21:04:21.280329+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-20T21:04:21.280329+00:00",
     "last_buy": 130.38,
     "last_sell": 135.21,
-    "last_failure_reason": "Collector returned no data"
+    "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-20T18:02:53.179055+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-20T13:51:13.837992+00:00",
+    "last_checked_at": "2026-12-20T21:04:24.358910+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-20T21:04:24.358910+00:00",
     "last_buy": 131.316,
     "last_sell": 133.9375,
-    "last_failure_reason": "PDF method: reports list never appeared on the page after retry: Page.wait_for_selector: Timeout 40000ms exceeded.\nCall log:\nwaiting for locator(\"a[href*=\\\"currency_files\\\"]\")\n; API fallback also failed"
+    "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-20T18:02:55.594133+00:00",
+    "last_checked_at": "2026-12-20T21:04:26.875738+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-20T18:02:55.594133+00:00",
+    "last_success_at": "2026-12-20T21:04:26.875738+00:00",
     "last_buy": 140.9701,
     "last_sell": 143.3802
   },
   "PRIME": {
-    "last_checked_at": "2026-12-20T18:03:16.615452+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-20T13:51:22.208385+00:00",
+    "last_checked_at": "2026-12-20T21:04:32.659073+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-20T21:04:32.659073+00:00",
     "last_buy": 131.4648,
     "last_sell": 134.4625,
-    "last_failure_reason": "Collector returned no data"
+    "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-20T18:03:41.009193+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-20T13:51:24.138399+00:00",
+    "last_checked_at": "2026-12-20T21:04:38.835500+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-20T21:04:38.835500+00:00",
     "last_buy": 132.1394,
     "last_sell": 134.5631,
-    "last_failure_reason": "Collector returned no data"
+    "last_failure_reason": null
   }
 }
