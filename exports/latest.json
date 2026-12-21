@@ -1,11 +1,11 @@
 {
-    "generated_at": "2026-12-21T00:47:31.132579+00:00",
+    "generated_at": "2026-12-21T06:30:47.985882+00:00",
     "currency": "EUR",
     "summary": {
         "banks_processed": 5,
         "lowest_buy": {
             "bank": "EBL",
-            "value": 130.38
+            "value": 130.81
         },
         "highest_buy": {
             "bank": "BRAC",
@@ -19,19 +19,19 @@
             "bank": "BRAC",
             "value": 143.3802
         },
-        "average_buy": 133.25406,
-        "average_sell": 136.31066
+        "average_buy": 133.34006,
+        "average_sell": 136.39866
     },
     "banks": [
         {
             "bank": "EBL",
             "currency": "EUR",
-            "buy": 130.38,
-            "sell": 135.21,
-            "rate_date": "2026-12-20",
-            "is_stale": true,
+            "buy": 130.81,
+            "sell": 135.65,
+            "rate_date": "2026-12-21",
+            "is_stale": false,
             "student": {
-                "rate": 134.0125
+                "rate": 134.4542
             }
         },
         {
