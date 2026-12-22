@@ -1,42 +1,42 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-22T04:26:11.147332+00:00",
+    "last_checked_at": "2026-12-22T12:11:24.044762+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-22T04:26:11.147332+00:00",
-    "last_buy": 130.81,
-    "last_sell": 135.65,
+    "last_success_at": "2026-12-22T12:11:24.044762+00:00",
+    "last_buy": 130.98,
+    "last_sell": 135.82,
     "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-22T04:26:14.514295+00:00",
+    "last_checked_at": "2026-12-22T12:11:27.818144+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-22T04:26:14.514295+00:00",
-    "last_buy": 131.7514,
-    "last_sell": 134.3772,
+    "last_success_at": "2026-12-22T12:11:27.818144+00:00",
+    "last_buy": 131.8699,
+    "last_sell": 134.497,
     "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-22T04:26:16.445660+00:00",
+    "last_checked_at": "2026-12-22T12:11:29.996758+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-22T04:26:16.445660+00:00",
+    "last_success_at": "2026-12-22T12:11:29.996758+00:00",
     "last_buy": 140.9701,
     "last_sell": 143.3802
   },
   "PRIME": {
-    "last_checked_at": "2026-12-22T04:26:24.622503+00:00",
+    "last_checked_at": "2026-12-22T12:11:36.825704+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-22T04:26:24.622503+00:00",
-    "last_buy": 131.9128,
-    "last_sell": 134.9155,
+    "last_success_at": "2026-12-22T12:11:36.825704+00:00",
+    "last_buy": 132.0315,
+    "last_sell": 135.0358,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-22T04:26:29.988106+00:00",
-    "last_status": "ok",
+    "last_checked_at": "2026-12-22T12:11:39.252824+00:00",
+    "last_status": "failed",
     "last_success_at": "2026-12-22T04:26:29.988106+00:00",
     "last_buy": 132.4568,
     "last_sell": 134.8855,
-    "last_failure_reason": null
+    "last_failure_reason": "Rejected: sell 87.4461 is outside the plausible range [100.0, 200.0]"
   }
 }
