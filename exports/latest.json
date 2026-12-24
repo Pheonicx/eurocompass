@@ -1,8 +1,8 @@
 {
-    "generated_at": "2026-12-23T23:34:42.197527+00:00",
+    "generated_at": "2026-12-24T03:45:45.754067+00:00",
     "currency": "EUR",
     "summary": {
-        "banks_processed": 3,
+        "banks_processed": 5,
         "lowest_buy": {
             "bank": "EBL",
             "value": 131.01
@@ -19,8 +19,8 @@
             "bank": "BRAC",
             "value": 143.3802
         },
-        "average_buy": 134.65506666666667,
-        "average_sell": 137.94453333333334
+        "average_buy": 133.74828,
+        "average_sell": 136.8092
     },
     "banks": [
         {
@@ -55,6 +55,25 @@
             "student": {
                 "rate": 143.3802
             }
+        },
+        {
+            "bank": "PRIME",
+            "currency": "EUR",
+            "buy": 132.1343,
+            "sell": 135.1398,
+            "rate_date": "2026-12-23",
+            "is_stale": true,
+            "student": {
+                "rate": 135.1398
+            }
+        },
+        {
+            "bank": "SONALI",
+            "currency": "EUR",
+            "buy": 132.6419,
+            "sell": 135.0726,
+            "rate_date": "2026-12-23",
+            "is_stale": true
         }
     ]
 }
