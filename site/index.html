@@ -1,306 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EuroCompass — Germany Finance Intelligence</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EuroCompass: the cheapest way to send euros from Bangladesh</title>
+<meta name="description" content="Compares what five Bangladeshi banks charge for a euro, fees included, for students moving to Germany.">
+<link rel="icon" href="assets/coin.webp">
+<link rel="preload" href="assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("ec.theme"))||(matchMedia("(prefers-color-scheme:dark)").matches?"night":"day")}catch{document.documentElement.dataset.theme="day"}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<symbol id="rose" viewBox="0 0 100 100"><g><path d="M50 1 58 42 99 50 58 58 50 99 42 58 1 50 42 42Z" fill="currentColor"/><path d="M50 1 58 42 50 50 42 42Z" fill="#d6328a"/><circle cx="50" cy="50" r="5" fill="#fffcf7"/></g></symbol>
+</defs></svg>
 
-<div id="loadingScreen"><div class="spinner"></div><p>Loading live rates from GitHub…</p></div>
-
-<div id="errorScreen">
-  <h2>Couldn't load live rates</h2>
-  <p id="errorDetail">The data source didn't respond. This can happen right after a deploy or if the source repository changed. Try again in a moment.</p>
-  <button onclick="location.reload()">Retry</button>
-</div>
-
-<div id="app">
-  <div class="ticker-wrap"><div class="ticker-track" id="tickerTrack"></div></div>
-
-  <div class="shell">
-    <div class="nav reveal r1">
-      <div class="brand">
-        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.6"/><path d="M12 7L14 12L12 17L10 12L12 7Z" fill="white"/></svg></div>
-        <div class="brand-name">EuroCompass</div>
-      </div>
-      <div class="nav-links">
-        <a class="nav-link active" href="#">Overview</a>
-        <a class="nav-link" href="#calc-section">Transfer</a>
-        <a class="nav-link" href="#student-section">Student rates</a>
-        <a class="nav-link" href="student-file-dashboard.html">📚 Student File</a>
-        <a class="nav-link" href="#forecast-section">Forecast</a>
-        <a class="nav-link" href="#hist-section">History</a>
-      </div>
-      <div class="nav-right">
-        <span class="updated" id="updatedStamp">—</span>
-        <div class="refresh-btn" id="refreshBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v6h-6" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</div>
-      </div>
+<header class="hero plate" id="top">
+  <div class="ghost" id="ghost" aria-hidden="true"></div>
+  <img class="scene c2" src="assets/cloud-a.webp" alt=""><img class="scene c1" src="assets/cloud-a.webp" alt="">
+  <img class="scene c3" src="assets/cloud-b.webp" alt=""><img class="scene c4" src="assets/cloud-c.webp" alt="">
+  <img class="scene bank-l" src="assets/home.webp" alt=""><img class="scene bank-r" src="assets/away.webp" alt="">
+  <div class="scene riv"></div>
+  <div class="scene sail"><img src="assets/boat.webp" alt=""></div>
+  <div class="scene riv f"></div>
+  <img class="scene lily" style="width:150px;left:3%;bottom:-150px" src="assets/shapla.webp" alt=""><img class="scene lily" style="width:112px;left:12.5%;bottom:-86px;animation-delay:-2s" src="assets/shapla2.webp" alt="">
+  <img class="scene lily" style="width:172px;right:2.5%;bottom:-150px;animation-delay:-3s" src="assets/shapla.webp" alt="">
+  <div class="fly taka path" style="--s:92px;--t:31s;offset-path:path('M-60 560C200 380 380 660 640 480S1000 120 1200 160 1500 60 1700 200')"><i></i><i></i><img src="assets/fly-body.webp" alt=""></div>
+  <div class="fly euro path" style="--s:70px;--t:38s;animation-delay:-19s;offset-path:path('M-60 420C160 540 460 420 620 560S900 640 1100 600 1400 420 1700 520')"><i></i><i></i><img src="assets/fly-body.webp" alt=""></div>
+  <div class="w" style="height:100%">
+    <nav aria-label="Main"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#rose"/></svg>EuroCompass</a><a href="#rates">Today's rates</a><a href="#history">Last 10 days</a><a href="#wait">Send or wait</a><a href="#student">Student file</a><a href="#questions">Questions</a></nav>
+    <div class="copy">
+      <h1>Pay fewer taka<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>for every euro</span></h1>
+      <p class="now" id="now">Reading today's rate sheets…</p>
+      <p class="d">EuroCompass reads the rate sheets of five Bangladeshi banks through the day and works out what your transfer to Germany will cost at each one.</p>
+      <div class="cta"><a class="btn" href="#rates">Compare the banks</a><a href="#student">Get my student file ready</a></div>
     </div>
-
-    <div class="insight-banner reveal r1">
-      <div class="insight-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5L5.7 21l2.3-7.2-6-4.6h7.6L12 2Z" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
-      <div class="insight-text" id="insightText">—</div>
-    </div>
-
-    <div class="mode-bar reveal r1">
-      <span class="mode-bar-label">I want to</span>
-      <button class="mode-btn active" id="modeBuyBtn">
-        <span class="m-title">Send money to Germany</span>
-        <span class="m-sub">Buy EUR with BDT — uses TT selling rate</span>
-      </button>
-      <button class="mode-btn" id="modeSellBtn">
-        <span class="m-title">Convert EUR to BDT</span>
-        <span class="m-sub">Sell EUR for BDT — uses TT buying rate</span>
-      </button>
-    </div>
-
-    <div class="hero">
-      <div class="best-card reveal r2">
-        <p class="best-eyebrow">Best bank today <span class="mode-chip" id="modeChip">Sending to Germany</span></p>
-        <div class="best-name-row"><span class="best-dot" id="bestDot"></span><span class="best-name" id="bestName">—</span><span id="bestStale"></span></div>
-        <div class="best-rate">৳<span id="heroRate">0.00</span></div>
-        <div class="best-rate-unit" id="rateUnitLabel">TT selling rate, per EUR</div>
-        <div class="best-compare"><div class="best-compare-text" id="compareText">—</div></div>
-        <div class="spark-block">
-          <div class="spark-label-row"><span class="spark-label" id="sparkLabel">Recent trend</span><span class="spark-delta" id="sparkDelta">—</span></div>
-          <svg class="spark-svg" id="sparkSvg" viewBox="0 0 240 44" preserveAspectRatio="none"></svg>
-          <div class="spark-empty" id="sparkEmpty" style="display:none;">Not enough history yet to chart a trend.</div>
-        </div>
-        <div class="chip-row" id="chipRow"></div>
+    <button class="sun" id="theme" aria-label="Switch between day and night"><img class="r" src="assets/sun-rays.webp" alt=""><img class="fa" src="assets/sun-face.webp" alt=""><img class="mo" src="assets/moon.webp" alt=""><span>day or night?</span></button>
+    <section class="calc sheet busy" id="calc" aria-label="Transfer calculator">
+      <div class="tape" style="left:38%;top:-14px"></div>
+      <div class="in">
+        <div class="tabs"><button data-mode="send" aria-pressed="true">Taka to euro</button><button data-mode="back" aria-pressed="false">Euro to taka</button></div>
+        <div class="amt"><label for="amt" id="amtl"></label><b aria-hidden="true">€</b><input id="amt" inputmode="numeric" value="12,131" autocomplete="off"></div>
+        <div aria-live="polite"><p class="win" id="win"></p><div class="tot" id="tot">৳…</div><p class="save" id="save"></p></div>
+        <p class="fine" id="fine"></p>
       </div>
-
-      <div class="rank-hero-card reveal r3">
-        <div class="rank-hero-head">
-          <span class="rank-hero-title">Bank ranking</span>
-          <span class="rank-hero-caption" id="rankCaption">—</span>
-        </div>
-        <table class="rank-table"><thead id="rankHead"></thead><tbody id="rankBody"></tbody></table>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-head reveal r3"><h2 class="section-title">Market intelligence</h2><span class="section-caption" id="miCaption">Assessed against recent rate history</span></div>
-      <div class="mi-grid">
-        <div class="card mi-card reveal r3">
-          <div class="mi-label">Opportunity score</div>
-          <div class="gauge-wrap">
-            <svg width="68" height="68" viewBox="0 0 72 72">
-              <circle cx="36" cy="36" r="30" fill="none" stroke="#F3ECDD" stroke-width="8"/>
-              <circle id="gaugeArc" class="gauge-arc" cx="36" cy="36" r="30" fill="none" stroke="#B8862F" stroke-width="8" stroke-linecap="round" transform="rotate(-90 36 36)"/>
-            </svg>
-            <div><div class="gauge-num" id="gaugeNum">—</div><div class="gauge-sub">/ 100</div></div>
-          </div>
-        </div>
-        <div class="card mi-card reveal r3">
-          <div class="mi-label">Market health</div>
-          <div class="health-badge" id="healthBadge"><span class="health-dot"></span><span id="healthLabel">—</span></div>
-          <div class="health-note" id="healthNote">—</div>
-        </div>
-        <div class="card mi-card reveal r3">
-          <div class="mi-label">Data confidence</div>
-          <div class="confidence-num" id="confidenceNum">—</div>
-          <div class="meter-track"><div class="meter-fill" id="confFill"></div></div>
-        </div>
-        <div class="card mi-card reveal r3">
-          <div class="mi-label">Why this recommendation</div>
-          <ul class="reasons-list" id="reasonsList"></ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-head"><h2 class="section-title">Exchange rate charts</h2><span class="section-caption">TT buying and selling rates, by bank — zoomed in so close rates are easy to compare, with exact values labeled</span></div>
-      <div class="charts-grid">
-        <div class="card chart-card">
-          <span class="chart-card-title">TT buying rate <span class="active-tag" id="buyActiveTag" style="display:none;">Active for your mode</span></span>
-          <div class="legend-row" id="buyLegend" style="margin:10px 0 12px;"></div>
-          <div style="position:relative;height:190px;"><canvas id="buyChart"></canvas></div>
-        </div>
-        <div class="card chart-card">
-          <span class="chart-card-title">TT selling rate <span class="active-tag" id="sellActiveTag">Active for your mode</span></span>
-          <div class="legend-row" id="sellLegend" style="margin:10px 0 12px;"></div>
-          <div style="position:relative;height:190px;"><canvas id="sellChart"></canvas></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section" id="calc-section">
-      <div class="section-head"><h2 class="section-title" id="calcTitle">Transfer calculator</h2><span class="section-caption" id="calcCaption">—</span></div>
-      <div class="card calc-card">
-        <div class="calc-top">
-          <div class="calc-input-block">
-            <label class="calc-label" id="calcAmountLabel">Amount to send</label>
-            <div class="calc-input-row">
-              <select class="calc-currency-select" id="calcAmountCurrency">
-                <option value="EUR" selected>EUR</option>
-                <option value="BDT">BDT</option>
-                <option value="USD">USD</option>
-              </select>
-              <input class="calc-input" type="text" id="calcAmount" value="11,904">
-            </div>
-            <span class="calc-hint" id="calcAmountHint">Typical semester tuition + living cost transfer</span>
-            <div class="student-toggle-wrap" id="studentToggleWrap" style="display:none;">
-              <label class="toggle-switch">
-                <input type="checkbox" id="useStudentRateToggle">
-                <span class="toggle-slider"></span>
-              </label>
-              <div class="student-toggle-text">
-                <span class="student-toggle-label">Use student file rates</span>
-                <span class="student-toggle-note" id="studentToggleNote"></span>
-              </div>
-            </div>
-          </div>
-          <div class="calc-results" id="calcResults"></div>
-        </div>
-
-        <div class="fees-block">
-          <div class="fees-head">
-            <div><div class="fees-title">Additional costs</div><div class="fees-caption">Transfer fees, student file charges — anything on top of the exchange itself</div></div>
-            <button class="add-fee-btn" id="addFeeBtn">+ Add cost</button>
-          </div>
-          <div id="feeRows"></div>
-          <div class="fee-note">EUR fees convert at the recommended bank's own rate. USD fees convert at an approximate reference rate of ৳121.50/USD — not a live tracked rate.</div>
-        </div>
-
-        <div class="vat-block">
-          <div class="vat-head">
-            <div class="vat-title">VAT</div>
-            <div class="vat-caption">Always calculated as a percentage, applied to whichever base you choose</div>
-          </div>
-          <div class="vat-row">
-            <div class="vat-pct-wrap"><input type="number" id="vatPercent" value="15" min="0" step="0.5"><span>%</span></div>
-            <select id="vatBasis">
-              <option value="transfer" selected>of the transfer amount</option>
-              <option value="fees">of the other added costs</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-head"><h2 class="section-title" id="costSectionTitle">Cost by bank</h2><span class="section-caption" id="costSectionCaption">—</span></div>
-      <div class="card rank-card">
-        <table class="rank-table"><thead id="costHead"></thead><tbody id="costBody"></tbody></table>
-        <div class="cost-note" id="costNote"></div>
-      </div>
-    </div>
-
-    <div class="section" id="student-section">
-      <div class="section-head"><h2 class="section-title">Student file rates & costs</h2><span class="section-caption">Preferential rates for education transfers — including all fees and charges</span></div>
-
-      <div class="card rank-card">
-        <div class="student-intro">
-          <h3>Student File Overview</h3>
-          <p>Many Bangladeshi banks offer special "student file" rates for education-related transfers. These include preferential exchange rates plus additional services, but require opening a dedicated file with specific documentation.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-subhead"><h3>Compare Banks & Costs</h3></div>
-        <div class="student-bank-selector">
-          <button class="student-bank-btn active" data-bank="EBL">EBL Bank</button>
-          <button class="student-bank-btn" data-bank="PRIME">PRIME Bank</button>
-          <button class="student-bank-btn" data-bank="BRAC">BRAC Bank</button>
-          <button class="student-bank-btn" data-bank="CITY">CITY Bank</button>
-        </div>
-
-        <div id="studentFileInfo" class="student-file-info">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-
-      <div class="card cost-calc-card">
-        <div class="section-subhead"><h3>Total Cost Calculator</h3></div>
-        <div class="calc-inputs">
-          <div class="calc-input-group">
-            <label>Amount in EUR:</label>
-            <input type="number" id="studentCalcEUR" placeholder="1000" value="1000" min="0">
-          </div>
-          <div class="calc-input-group">
-            <label>Select Bank:</label>
-            <select id="studentCalcBank">
-              <option value="EBL">EBL Bank</option>
-              <option value="PRIME">PRIME Bank</option>
-              <option value="BRAC">BRAC Bank</option>
-              <option value="CITY">CITY Bank</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="calc-breakdown">
-          <div class="cost-row">
-            <span class="cost-label">EUR Amount</span>
-            <span class="cost-value" id="calcEUR">€0.00</span>
-          </div>
-          <div class="cost-row">
-            <span class="cost-label">Exchange Rate (Student File)</span>
-            <span class="cost-value" id="calcRate">0.00 BDT/EUR</span>
-          </div>
-          <div class="cost-row">
-            <span class="cost-label">Amount in BDT</span>
-            <span class="cost-value" id="calcBDT">৳0</span>
-          </div>
-          <div class="cost-row cost-fee">
-            <span class="cost-label">File Opening Charge (one-time)</span>
-            <span class="cost-value" id="calcFileCharge">৳0</span>
-          </div>
-          <div class="cost-row cost-fee">
-            <span class="cost-label">Intermediary Bank Charge</span>
-            <span class="cost-value" id="calcIntermediaryCharge">€0 (≈ ৳0)</span>
-          </div>
-          <div class="cost-row-divider"></div>
-          <div class="cost-row cost-total">
-            <span class="cost-label">Total Cost (including all fees)</span>
-            <span class="cost-value" id="calcTotal">৳0</span>
-          </div>
-        </div>
-
-        <div class="calc-note">
-          <strong>Note:</strong> This is an estimate. Actual costs may vary based on bank processing, VAT rates, and correspondent bank charges. SWIFT/FTT charges not included. Always verify with your bank before transfer.
-        </div>
-      </div>
-
-      <div class="card rank-card">
-        <div class="section-subhead"><h3>Rate Comparison</h3></div>
-        <table class="rank-table"><thead id="studentHead"></thead><tbody id="studentBody"></tbody></table>
-        <div class="cost-note" id="studentNote">Only banks that publish a distinct student-file rate appear here — this isn't estimated for the others.</div>
-      </div>
-    </div>
-
-    <div class="section" id="forecast-section">
-      <div class="section-head"><h2 class="section-title">Rate forecast</h2><span class="section-caption">A simple trend projection, not a guarantee — see the note below the chart</span></div>
-      <div class="card forecast-card">
-        <div class="legend-row" id="forecastLegend"></div>
-        <div style="position:relative;height:240px;margin-top:12px;">
-          <canvas id="forecastChart"></canvas>
-          <div class="forecast-empty" id="forecastEmpty" style="display:none;"></div>
-        </div>
-        <div class="forecast-summary" id="forecastSummary"></div>
-      </div>
-    </div>
-
-    <div class="section" id="hist-section" style="margin-bottom:0;">
-      <div class="section-head"><h2 class="section-title">Historical exchange rate</h2><span class="section-caption" id="histCaption">—</span></div>
-      <div class="card hist-card">
-        <div class="chart-card-head" style="display:flex;justify-content:space-between;align-items:center;">
-          <div class="legend-row" id="histLegend"></div>
-        </div>
-        <div style="position:relative;height:260px;margin-top:6px;"><canvas id="histChart"></canvas></div>
-        <div class="hist-empty" id="histEmpty" style="display:none;">Not enough historical data collected yet — check back after a few days of hourly updates.</div>
-      </div>
-    </div>
-
-    <div class="data-note">Live data from <a href="https://github.com/Pheonicx/eurocompass" target="_blank" rel="noopener">github.com/Pheonicx/eurocompass</a>, refreshed automatically by GitHub Actions.</div>
-    <footer>EuroCompass · Independent, unaffiliated with any bank</footer>
+      <div class="fly usd sit" style="--s:88px;z-index:6;right:-38px;top:-36px;transform:rotate(24deg)"><i></i><i></i><img src="assets/fly-body.webp" alt=""></div>
+    </section>
   </div>
-</div>
+  <button class="pause" id="pause" aria-label="Pause the animation" aria-pressed="false"><svg class="s" viewBox="0 0 14 16"><path d="M1 0h4v16H1zM9 0h4v16H9z" fill="currentColor"/></svg><svg class="p" viewBox="0 0 14 16"><path d="M1 0 14 8 1 16Z" fill="currentColor"/></svg></button>
+</header>
+
+<main>
+<section class="rates plate sec" id="rates">
+  <img loading="lazy" class="swirl" src="assets/sw2.webp" alt="" style="opacity:.55"><img loading="lazy" class="swirl" src="assets/sw1.webp" alt="">
+  <div class="w">
+    <div class="head"><h2>Today's rates<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg><span id="rh">lowest wins</span></span></h2></div>
+    <div class="board sheet"><div class="tape" style="left:9%;top:-14px;--r:-5deg"></div><div class="tape" style="right:8%;top:-12px;--r:4deg"></div><div class="in"><div class="axis"><span></span><span></span><span id="ax"></span><span>Taka per euro</span><span id="axe"></span></div><div id="rows"></div></div></div>
+  </div>
+</section>
+
+<section class="hist sec" id="history"><div class="w">
+  <div class="head"><h2>Last 10 days<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>bank by bank</span></h2><div class="chips" id="hb" role="group" aria-label="Choose a bank"></div></div>
+  <div class="chartbox"><svg class="chart" id="chart" viewBox="0 0 1180 330" role="img"></svg></div>
+  <p class="say" id="say"></p>
+</div></section>
+
+<section class="wait plate sec" id="wait">
+  <img class="scene moon" src="assets/moon.webp" alt="" loading="lazy">
+  <div class="w">
+    <div class="head"><h2>Send now<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>or wait?</span></h2></div>
+    <div class="duo">
+      <div>
+        <div class="chips" id="fb" role="group" aria-label="Choose a bank to look ahead"></div>
+        <div class="chartbox"><svg class="chart" id="ahead" viewBox="0 0 760 330" role="img"></svg></div>
+        <p class="verdict" id="verdict"></p>
+        <p class="small">This is a straight line through the last two weeks, and the shaded area is where rates could reasonably land. It doesn't know about news, holidays or central bank decisions, so don't miss a deadline because of it.</p>
+      </div>
+      <div>
+        <div class="dial sheet"><div class="tape" style="left:36%;top:-14px;--r:3deg"></div><div class="in"><h3>Does the bank matter today?</h3>
+          <svg viewBox="0 0 300 176" role="img" id="dial" aria-label=""><g fill="none" stroke-width="30"><path d="M40 146A110 110 0 0 1 95 50.700" stroke="#b2d8ba"/><path d="M95 50.700A110 110 0 0 1 205 50.700" stroke="#face68"/><path d="M205 50.700A110 110 0 0 1 260 146" stroke="#f086b0"/></g><g fill="none" stroke="#2a1a16" stroke-width="3.500" filter="url(#wob)"><path d="M25 146A125 125 0 0 1 275 146"/><path d="M55 146A95 95 0 0 1 245 146"/></g><g class="needle" id="needle"><path d="M150 38 158 146 150 158 142 146Z" fill="#2a1a16"/><circle cx="150" cy="146" r="12" fill="#ec6eb0" stroke="#2a1a16" stroke-width="4"/></g><g font-size="13" fill="#2a1a16" style="font-family:var(--h)"><text x="40" y="172" text-anchor="middle">hardly</text><text x="260" y="172" text-anchor="middle">a lot</text></g></svg>
+          <p id="gap"></p><p id="fresh"></p></div></div>
+        <div class="pig scene" style="position:relative"><img src="assets/pig.webp" alt="" loading="lazy"><b>z</b><b>z</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stu plate sec" id="student">
+  <div class="side" aria-hidden="true">STUDENT FILE</div>
+  <div class="w">
+    <div class="head"><h2>Open a student<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>file at a bank</span></h2><p>Pick a bank, tick off the papers you already have, and correct any charge the branch quotes you differently.</p></div>
+    <div class="chips" id="sb" role="group" aria-label="Choose a bank for your student file"></div>
+    <div class="two">
+      <div><p class="prog" id="prog" aria-live="polite"></p><ul class="docs" id="docs"></ul></div>
+      <div class="rec sheet"><div class="tape" style="left:38%;top:-14px;--r:2deg"></div><div class="in" id="rec"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="qs plate sec" id="questions"><div class="w g">
+  <h2>Fair<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>questions</span></h2>
+  <div>
+    <details open><summary>Why is the lowest rate the best one?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><p>When you send money to Germany you are buying euros, so a lower rate means each euro costs you fewer taka. When you bring euros home it flips, and the highest rate wins.</p></details>
+    <details><summary>Which rate do you compare?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><p>The TT rate, the one banks use for transfers between accounts. Cash and card rates are different and usually worse.</p></details>
+    <details><summary>What happens when a bank's sheet is old?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><p>It stays on the board with a stamp, but it can't be ranked or recommended until a newer sheet arrives.</p></details>
+    <details><summary>Do you move my money?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><p>No. EuroCompass only compares published rates and isn't connected to any bank. Confirm the final rate with your branch before you sign.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="plate">
+  <svg class="torn" viewBox="0 0 1400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1400V24L1290 33 1160 22 1010 36 880 27 730 40 590 26 440 37 300 24 150 38 0 26Z"/></svg>
+  <img loading="lazy" class="scene" style="width:340px;left:-90px;top:120px" src="assets/cloud-b.webp" alt=""><img loading="lazy" class="scene" style="width:380px;right:-120px;top:70px" src="assets/cloud-b.webp" alt="">
+  <div class="foot sheet"><div class="in"><div><h2>Send it<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>wisely</span></h2><a class="btn" href="#top">Work out my transfer</a></div><div><p id="stampt"></p><p>Independent. Not affiliated with any bank.</p></div><nav aria-label="Footer"><a href="#rates">Today's rates</a><a href="#history">Last 10 days</a><a href="#wait">Send or wait</a><a href="#student">Student file</a><a href="https://github.com/Pheonicx/eurocompass">Source on GitHub</a></nav></div></div>
+  <img loading="lazy" class="scene field" src="assets/field.webp" alt="">
+  <img loading="lazy" class="scene fl lily" style="width:190px;left:7%;bottom:-120px" src="assets/shapla2.webp" alt=""><img loading="lazy" class="scene fl lily" style="width:210px;right:6%;bottom:-210px;animation-delay:-2s" src="assets/shapla.webp" alt="">
+  <div class="fly euro path" style="--s:128px;z-index:5;--t:30s;offset-path:path('M-80 420C240 300 420 560 700 430S1200 340 1700 470')"><i></i><i></i><img loading="lazy" src="assets/fly-body.webp" alt=""></div>
+  <div class="fly taka path" style="--s:92px;z-index:5;--t:36s;animation-delay:-14s;offset-path:path('M1700 300C1300 480 1000 320 700 520S200 420 -80 520')"><i></i><i></i><img loading="lazy" src="assets/fly-body.webp" alt=""></div>
+</footer>
 
 <script type="module" src="js/main.js"></script>
 </body>

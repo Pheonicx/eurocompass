@@ -1,170 +1,55 @@
-import { state } from './state.js';
-import { activeRate, buildForecast } from './calculations.js';
+// Hand-drawn style line charts, as inline SVG.
+import { dayOf } from "./format.js";
 
-let buyChart, sellChart, histChart, forecastChart;
+const COIN = "assets/coin.webp";
 
-const chartDefaults = {
-  responsive: true, maintainAspectRatio: false, animation: { duration: 700, easing: 'easeOutQuart' },
-  layout: { padding: { top: 26, right: 14, left: 4, bottom: 0 } },
-  plugins: { legend: { display: false }, tooltip: { backgroundColor: '#14213D', padding: 10, titleFont: { family: 'Inter' }, bodyFont: { family: 'JetBrains Mono' } } },
-  scales: { x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 }, color: '#5B6472' } }, y: { grid: { color: '#F3ECDD' }, ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#8B8578', maxTicksLimit: 5 } } }
-};
+function curve(pts) {
+  return pts.reduce((d, [x, y], i) => {
+    if (!i) return `M${x} ${y}`;
+    const [px, py] = pts[i - 1], m = (px + x) / 2;
+    return `${d}C${m} ${py} ${m} ${y} ${x} ${y}`;
+  }, "");
+}
+const line = (d, colour, width, extra = "") =>
+  `<path class="ln" pathLength="1" d="${d}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linecap="round" filter="url(#wob)" ${extra}/>`;
 
-// Draws the exact rate value above each bar, so even a visually zoomed
-// (non-zero-based) axis never leaves the viewer guessing at the number.
-// Clamps the label's y-position so it can't collide with the chart's own
-// top edge or axis labels when the tallest bar is close to the max.
-const valueLabelPlugin = {
-  id: 'valueLabel',
-  afterDatasetsDraw(chart) {
-    const { ctx, chartArea } = chart;
-    const meta = chart.getDatasetMeta(0);
-    ctx.save();
-    ctx.font = '600 11px JetBrains Mono, monospace';
-    ctx.fillStyle = '#14213D';
-    meta.data.forEach((bar, i) => {
-      const val = chart.data.datasets[0].data[i];
-      const label = '৳' + val.toFixed(2);
+// On phones the charts scroll sideways: start at the newest day.
+const showNewest = (svg) => { svg.parentElement.scrollLeft = svg.parentElement.scrollWidth; };
 
-      // Keep the label inside the chart's plotting area horizontally,
-      // so bars near the left/right edge don't get their labels clipped.
-      const textWidth = ctx.measureText(label).width;
-      let x = bar.x;
-      ctx.textAlign = 'center';
-      if (x - textWidth / 2 < chartArea.left) { x = chartArea.left + textWidth / 2; ctx.textAlign = 'center'; }
-      if (x + textWidth / 2 > chartArea.right) { x = chartArea.right - textWidth / 2; ctx.textAlign = 'center'; }
-
-      const y = Math.max(bar.y - 8, chartArea.top + 12);
-      ctx.fillText(label, x, y);
-    });
-    ctx.restore();
-  }
-};
-
-// Zooms the y-axis into the actual data range instead of starting at 0,
-// which is what was making every bank's bar look almost identical height
-// even though the rates genuinely differ.
-function zoomedAxis(values) {
-  const min = Math.min(...values), max = Math.max(...values);
-  const range = max - min;
-  const pad = Math.max(range * 0.6, 0.4);
-  return { min: +(min - pad).toFixed(2), max: +(max + pad).toFixed(2) };
+// points: [{date, value}]; bestIndex gets the coin.
+export function drawHistory(svg, points, bestIndex) {
+  const v = points.map((p) => p.value), min = Math.min(...v), span = Math.max(Math.max(...v) - min, 0.4);
+  const pts = v.map((value, i) => [46 + i * (1088 / Math.max(1, v.length - 1)), 248 - ((value - min) / span) * 176]);
+  const d = curve(pts);
+  svg.innerHTML = line(d, "var(--rose)", 17, 'opacity=".55" transform="translate(4 6)"') + line(d, "var(--on)", 5) +
+    pts.map(([x, y], i) => `<g>${i === bestIndex
+      ? `<image href="${COIN}" x="${x - 21}" y="${y - 21}" width="42" height="42"/>`
+      : `<circle cx="${x}" cy="${y}" r="7" fill="var(--paper)" stroke="var(--on)" stroke-width="3.5"/>`}
+      <text class="v" text-anchor="middle" x="${x}" y="${y - (i === bestIndex ? 32 : 20)}">${v[i].toFixed(2)}</text>
+      <text class="day" text-anchor="middle" x="${x}" y="316">${dayOf(points[i].date)}</text></g>`).join("");
+  showNewest(svg);
 }
 
-export function renderBuySellCharts() {
-  const buyVals = state.banks.map(b => b.buy);
-  const sellVals = state.banks.map(b => b.sell);
-  const buyAxis = zoomedAxis(buyVals);
-  const sellAxis = zoomedAxis(sellVals);
-
-  const buyOptions = JSON.parse(JSON.stringify(chartDefaults));
-  buyOptions.scales.y.min = buyAxis.min;
-  buyOptions.scales.y.max = buyAxis.max;
-  buyOptions.plugins.legend.display = false;
-
-  const sellOptions = JSON.parse(JSON.stringify(chartDefaults));
-  sellOptions.scales.y.min = sellAxis.min;
-  sellOptions.scales.y.max = sellAxis.max;
-
-  if (buyChart) buyChart.destroy();
-  if (sellChart) sellChart.destroy();
-
-  buyChart = new Chart(document.getElementById('buyChart'), {
-    type: 'bar',
-    data: { labels: state.banks.map(b => b.key.slice(0, 2)), datasets: [{ data: buyVals, backgroundColor: state.banks.map(b => b.color), borderRadius: 5, maxBarThickness: 32 }] },
-    options: buyOptions,
-    plugins: [valueLabelPlugin],
-  });
-  sellChart = new Chart(document.getElementById('sellChart'), {
-    type: 'bar',
-    data: { labels: state.banks.map(b => b.key.slice(0, 2)), datasets: [{ data: sellVals, backgroundColor: state.banks.map(b => b.color), borderRadius: 5, maxBarThickness: 32 }] },
-    options: sellOptions,
-    plugins: [valueLabelPlugin],
-  });
-}
-
-function fmtDateShort(iso) {
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-}
-
-// Formats a Date object as a YYYY-MM-DD key using its LOCAL calendar date,
-// never toISOString() (which converts to UTC and silently shifts the date
-// backward by a day for any timezone ahead of UTC, e.g. Bangladesh/UTC+6).
-function localDateKey(d) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-export function renderHistChart() {
-  const histSource = state.mode === 'buy' ? state.sellHistByBank : state.buyHistByBank;
-  const dateSet = new Set();
-  state.banks.forEach(b => (histSource[b.key] || []).forEach(d => dateSet.add(d.date)));
-  const dates = [...dateSet].sort().slice(-14);
-
-  document.getElementById('histEmpty').style.display = dates.length < 2 ? 'block' : 'none';
-  document.getElementById('histCaption').textContent = dates.length
-    ? `${state.mode === 'buy' ? 'TT selling' : 'TT buying'} rate, all banks compared — ${fmtDateShort(dates[0])} to ${fmtDateShort(dates[dates.length - 1])}`
-    : 'Not enough historical data yet';
-
-  const datasets = state.banks.map(b => {
-    const byDate = {}; (histSource[b.key] || []).forEach(d => byDate[d.date] = d.value);
-    return {
-      label: b.name, data: dates.map(d => byDate[d] !== undefined ? byDate[d] : null), spanGaps: true,
-      borderColor: b.color, backgroundColor: 'transparent', fill: false, tension: 0.35, pointRadius: 0, borderWidth: 2.25,
-      pointHoverRadius: 5, pointHoverBackgroundColor: b.color, pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2
-    };
-  });
-  if (histChart) histChart.destroy();
-  histChart = new Chart(document.getElementById('histChart'), { type: 'line', data: { labels: dates.map(fmtDateShort), datasets }, options: chartDefaults });
-}
-
-export function renderForecastChart() {
-  const canvas = document.getElementById('forecastChart');
-  const emptyEl = document.getElementById('forecastEmpty');
-  const forecasts = state.banks.map(b => ({ bank: b, f: buildForecast(state, b.key) }));
-  const anyValid = forecasts.some(x => x.f !== null);
-
-  emptyEl.style.display = anyValid ? 'none' : 'block';
-  canvas.style.display = anyValid ? 'block' : 'none';
-  if (!anyValid) { if (forecastChart) { forecastChart.destroy(); forecastChart = null; } return; }
-
-  // Build a shared date axis: history dates + forecast dates
-  const sample = forecasts.find(x => x.f !== null).f;
-  const historyDates = sample.history.map(d => d.date);
-  const forecastDateLabels = sample.forecast.map(d => localDateKey(d.date));
-  const allDateLabels = [...historyDates, ...forecastDateLabels];
-
-  const datasets = [];
-  forecasts.forEach(({ bank, f }) => {
-    if (!f) return;
-    const histByDate = {}; f.history.forEach(d => histByDate[d.date] = d.value);
-    const historyData = historyDates.map(d => histByDate[d]);
-    const forecastData = new Array(historyDates.length - 1).fill(null)
-      .concat([f.history[f.history.length - 1].value])
-      .concat(f.forecast.map(p => p.value));
-
-    datasets.push({
-      label: bank.name + ' (history)', data: historyData.concat(new Array(f.forecast.length).fill(null)),
-      borderColor: bank.color, backgroundColor: 'transparent', fill: false, tension: 0.3, pointRadius: 0, borderWidth: 2.25,
-    });
-    datasets.push({
-      label: bank.name + ' (forecast)', data: forecastData,
-      borderColor: bank.color, backgroundColor: 'transparent', fill: false, tension: 0.3, pointRadius: 0, borderWidth: 2.25,
-      borderDash: [5, 4],
-    });
-  });
-
-  const labels = allDateLabels.map(d => {
-    const dt = typeof d === 'string' ? new Date(d + 'T00:00:00') : d;
-    return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  });
-
-  const options = JSON.parse(JSON.stringify(chartDefaults));
-  options.plugins.legend.display = false;
-
-  if (forecastChart) forecastChart.destroy();
-  forecastChart = new Chart(canvas, { type: 'line', data: { labels, datasets }, options });
+// f: result of forecast()
+export function drawForecast(svg, f) {
+  const t0 = Date.parse(f.recent[0].date), end = f.points[f.points.length - 1], last = f.recent[f.recent.length - 1];
+  const all = [...f.recent.map((d) => d.value), ...f.points.flatMap((p) => [p.low, p.high])];
+  const min = Math.min(...all), span = Math.max(Math.max(...all) - min, 0.4);
+  const X = (date) => 40 + ((Date.parse(date) - t0) / (Date.parse(end.date) - t0)) * 650;
+  const Y = (value) => 262 - ((value - min) / span) * 212;
+  const lastPt = [X(last.date), Y(last.value)];
+  const top = [lastPt, ...f.points.map((p) => [X(p.date), Y(p.high)])], low = [lastPt, ...f.points.map((p) => [X(p.date), Y(p.low)])];
+  const ex = X(end.date), ey = Y(end.value);
+  svg.innerHTML = `<defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="2.3" fill="#f6accf"/></pattern></defs>
+    <path d="M${top.map((p) => p.join(" ")).join("L")}L${low.reverse().map((p) => p.join(" ")).join("L")}Z" fill="url(#dots)" opacity=".62"/>` +
+    line(curve(f.recent.map((d) => [X(d.date), Y(d.value)])), "var(--on)", 5) +
+    `<path d="M${lastPt.join(" ")}L${f.points.map((p) => `${X(p.date)} ${Y(p.value)}`).join("L")}" fill="none" stroke="#face68" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>
+    <image href="${COIN}" x="${lastPt[0] - 20}" y="${lastPt[1] - 20}" width="40" height="40"/>
+    <circle cx="${ex}" cy="${ey}" r="8" fill="#3b2148" stroke="#face68" stroke-width="4"/>
+    <text class="v" text-anchor="middle" x="${lastPt[0]}" y="${lastPt[1] - 30}">${last.value.toFixed(2)}</text>
+    <text class="v" x="${ex + 14}" y="${ey + 5}">${end.value.toFixed(2)}</text>
+    <text class="day" x="40" y="316">${dayOf(f.recent[0].date)}</text>
+    <text class="day" text-anchor="middle" x="${lastPt[0]}" y="316">${dayOf(last.date)}</text>
+    <text class="day" text-anchor="middle" x="${ex}" y="316">${dayOf(end.date)}</text>`;
+  showNewest(svg);
 }

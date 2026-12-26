@@ -255,3 +255,14 @@ See the `LICENSE` file for details.
 Thanks to the official banking websites and publicly available exchange-rate information that make this project possible.
 
 This project was built as a learning exercise in software engineering, automation, and financial data analysis.
+
+## Website
+
+The site is plain HTML, CSS and JavaScript modules with no build step.
+
+- `site/js/config.js`: banks, student file charges and documents, limits for out-of-date rates
+- `site/js/calculations.js`: every sum, with no page access, so it can be tested
+- `site/js/dataLoader.js`: reads `exports/latest.json` and `history/*.csv`
+- `site/js/{main,charts,student,scenery}.js`: draw the page
+
+Run it with `python -m http.server -d site` and test it with `node --test "tests/site/*.test.mjs"`.
