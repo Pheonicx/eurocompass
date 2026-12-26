@@ -1,0 +1,139 @@
+/* Phones and small tablets (up to 860px wide; see the link tag in index.html).
+   Answer first, thumb-sized controls, one menu at the bottom. */
+html{scroll-padding-top:0}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.w{width:calc(100% - 36px);max-width:620px}
+.sheet{filter:drop-shadow(0 5px 7px rgba(42,26,22,.2))}
+.sec{padding:54px 0 60px}
+.head{margin-bottom:22px;gap:14px}
+h1{font-size:clamp(29px,9.7vw,56px)}
+h2{font-size:clamp(29px,9.3vw,48px)}
+
+/* opening screen: the calculator comes straight after the headline */
+.hero{height:auto;padding-bottom:236px}
+.hero nav{padding-top:14px}
+.hero nav a:not(.logo){display:none}
+.logo{font-size:26px;min-height:44px}
+.logo svg{width:30px;height:30px}
+.ghost{top:52px;font-size:47vw}
+.copy{position:relative;top:auto;margin-top:16px}
+.copy .d,.copy .cta{display:none}
+.now{margin-top:12px;font-size:clamp(12.5px,3.75vw,17px);font-stretch:75%;white-space:nowrap}
+.now .oops{white-space:normal}
+.sun{top:4px;right:-4px;width:72px;height:72px}
+.sun span{display:none}
+.calc{position:relative;top:auto;right:auto;width:auto;margin-top:24px;transform:rotate(.4deg)}
+.calc .in{padding:8px 20px 20px}
+.tabs{gap:8px;padding-bottom:0}
+.tabs button{min-height:48px;padding:4px 8px 0;font-size:14px}
+.tabs button[aria-pressed=true]{font-size:21px;background-size:100% 9px;background-position:0 78%}
+.amt{flex-wrap:wrap;margin-top:12px;gap:2px 8px}
+.amt label{width:100%}
+.amt b,.amt input{font-size:40px}
+.amt input{flex:1;width:0;text-align:left;min-height:48px}
+.win{margin-top:12px}
+.tot{font-size:clamp(44px,15vw,62px)}
+.fine{font-size:12px;margin-top:8px}
+.calc .fly{right:-10px!important;top:auto!important;bottom:-34px;--s:74px!important}
+.c1{width:400px;right:-190px;top:-80px}
+.c2{width:300px;left:-150px;top:-110px}
+.c3{width:200px;top:auto;bottom:250px}
+.c4{display:none}
+.bank-l{width:310px;left:-70px}
+.bank-r{width:370px;right:-120px}
+.sail{animation-duration:30s}
+.sail img{width:104px}
+.pause{left:auto;right:14px;bottom:12px;width:44px;height:44px}
+
+/* rates */
+.swirl+.swirl,.axis{display:none}
+.board .in{padding:14px 18px 8px}
+.row{grid-template-columns:26px minmax(0,1fr) auto;gap:0 10px;padding:14px 0 10px;min-height:0;align-items:start}
+.rk{font-size:28px;line-height:1.05}
+.nm{font-size:16px;grid-row:1/3;grid-column:2}
+.nm small{font-size:12px}
+.rt{font-size:28px;grid-column:3;grid-row:1}
+.ex{grid-column:3;grid-row:2;font-size:12.5px;margin-top:3px}
+.ex span{display:none}
+.ex b{font-size:13.5px}
+.ex b::after{content:none}
+.row.best .ex b{font-size:19px}
+.track{grid-column:1/-1;grid-row:3;height:30px;margin-top:6px}
+.track::before{top:14px}
+.track em{top:11px;height:8px}
+.track img{width:30px;left:calc(var(--x)*(100% - 30px))}
+.row.old .track{height:auto;grid-column:2/-1;margin:8px 0 4px}
+.stamp{font-size:16px;padding:4px 9px 5px}
+
+/* bank buttons: one row that swipes sideways */
+.chips{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 36px);margin:0 -18px;padding:3px 18px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:18px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:46px;padding:0 17px;font-size:15px;scroll-snap-align:start}
+
+.say,.verdict{font-size:23px;line-height:1.3}
+.say{margin-top:8px}
+.chart text{font-size:14px}
+.wait .moon{width:78px;top:22px}
+.duo{gap:34px}
+.small{font-size:13px}
+.dial text{font-size:17px}
+.pig{width:190px;margin:-10px auto 0}
+
+/* student file; boxes are 16px so iPhones don't zoom in when tapped */
+.side{display:none}
+.two{gap:40px;margin-top:22px}
+.docs{grid-template-columns:1fr;gap:9px;margin-top:12px}
+.docs .in{padding:6px 14px 6px 8px}
+.docs label{grid-template-columns:52px 1fr;min-height:62px;font-size:14.5px;line-height:1.4}
+.docs img{width:52px}
+.docs .tk{width:70px;top:0}
+.rec{max-width:none}
+.rec .in{padding:28px 20px 34px}
+.ln2{font-size:14.5px;min-height:50px}
+.ln2 small{font-size:12px}
+.ln2 input,.extra input,.extra select,.vat input,.vat select{font-size:16px;height:46px}
+.ln2 input{width:96px}
+.extra{grid-template-columns:1fr 1fr 46px}
+.extra [data-field=label]{grid-column:1/-1}
+.extra button{height:46px;font-size:26px}
+.vat{grid-template-columns:auto 1fr;padding:12px 0}
+.vat select{grid-column:1/-1}
+.link{font-size:14.5px;min-height:46px}
+.ask{font-size:14px}
+.ask a{display:inline-block;padding:12px 0}
+.vs div{font-size:14px;padding:7px 0;gap:12px}
+.vs div span+span{white-space:nowrap}
+.warn{font-size:13.5px}
+.sum b{font-size:clamp(36px,11.5vw,46px)}
+
+.qs{padding-bottom:76px}
+.qs .g{grid-template-columns:1fr;gap:24px}
+summary{min-height:44px;font-size:17px;align-items:center}
+summary svg{margin:0}
+details{padding:9px 0}
+details:last-of-type{padding-bottom:9px}
+details p{margin-right:0}
+footer{height:auto;padding-bottom:190px}
+.foot{margin-top:74px;width:calc(100% - 36px);max-width:620px}
+.foot .in{flex-direction:column;gap:18px;padding:28px 22px 80px}
+.foot .btn{white-space:nowrap;font-size:15px;padding-left:18px;padding-right:44px}
+.foot nav a{padding:11px 0}
+.foot nav a[href^="#"]{display:none}
+.field{bottom:0;width:1300px}
+
+/* the menu */
+.bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:fixed;z-index:20;left:0;right:0;bottom:0;padding:5px 2px calc(4px + env(safe-area-inset-bottom));background:var(--grain),var(--sheet);color:#2a1a16;border-top:3px solid #2a1a16}
+.bar a{display:grid;justify-items:center;align-content:end;gap:2px;min-height:54px;font-size:clamp(10.5px,3vw,12px);line-height:1.3;white-space:nowrap;text-decoration:none;font-stretch:78%;color:#5a4a43}
+.bar :is(img,svg){height:29px;width:auto;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.bar .mn{height:42px;margin:-7px 0 -6px}
+.bar a[aria-current]{color:#2a1a16;font-weight:700}
+.bar a[aria-current] span{background:var(--mark) 0 100%/100% 7px no-repeat}
+.bar a[aria-current] :is(img,svg){transform:translateY(-3px) scale(1.16) rotate(-5deg)}
+
+/* phone held sideways: slimmer menu */
+@media(max-height:480px){
+  body{padding-bottom:46px}
+  .bar a{min-height:38px;grid-auto-flow:column;gap:6px;align-content:center;align-items:center;justify-content:center}
+  .bar :is(img,svg){height:22px}
+}
+@media(prefers-reduced-motion:reduce){.bar :is(img,svg){transition:none}}

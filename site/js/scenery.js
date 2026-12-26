@@ -1,4 +1,4 @@
-// Day/night, pause, and compass needles that point at the cursor.
+// Day/night, pause, bottom menu, and compass needles that point at the cursor.
 import { store } from "./format.js";
 
 export function wireScenery() {
@@ -10,6 +10,16 @@ export function wireScenery() {
   document.getElementById("pause").onclick = (e) => {
     e.currentTarget.setAttribute("aria-pressed", document.body.classList.toggle("still"));
   };
+  // Rest the animations of any section that isn't on screen, so phones stay cool.
+  const rest = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "80px" });
+  document.querySelectorAll("header,main>section,footer").forEach((el) => rest.observe(el));
+
+  const tabs = [...document.querySelectorAll("#bar a")];
+  const current = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) tabs.forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -54% 0px" });
+  tabs.forEach((a) => current.observe(document.querySelector(a.hash)));
+
   if (!matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) return;
   const needles = [...document.querySelectorAll(".rose,.logo svg")].map((el) => {
     el.style.transition = "transform .3s cubic-bezier(.3,1.5,.5,1)";

@@ -260,6 +260,7 @@ This project was built as a learning exercise in software engineering, automatio
 
 The site is plain HTML, CSS and JavaScript modules with no build step.
 
+- `site/styles.css` for everything, `site/phone.css` on top of it up to 860px wide
 - `site/js/config.js`: banks, student file charges and documents, limits for out-of-date rates
 - `site/js/calculations.js`: every sum, with no page access, so it can be tested
 - `site/js/dataLoader.js`: reads `exports/latest.json` and `history/*.csv`

@@ -61,14 +61,14 @@ function renderBoard(ranked) {
     const gap = Math.abs(rateFor(b, ui.mode) - top);
     track.dataset.x = gap / range;
     if (ui.boardSeen) track.style.setProperty("--x", track.dataset.x);
-    extra.innerHTML = i ? `<b>${taka(Math.round(gap * eur))}</b>${send ? "more than" : "less than"} ${fresh[0].name}` : `<b>${send ? "cheapest" : "pays most"}</b>`;
+    extra.innerHTML = i ? `<b>${taka(Math.round(gap * eur))}</b> ${send ? "more" : "less"} <span>than ${fresh[0].name}</span>` : `<b>${send ? "cheapest" : "pays most"}</b>`;
   });
 }
 
 function renderHistory(ranked) {
   ui.historyBank ??= ranked[0].key;
   const bank = ranked.find((b) => b.key === ui.historyBank), points = seriesFor(bank.key).slice(-HISTORY_DAYS), v = points.map((p) => p.value);
-  if (changed("history", bank.key + ui.mode + data.generatedAt)) {
+  if (changed("history", bank.key + ui.mode + data.generatedAt + $("chart").clientWidth)) {
     chips($("hb"), ranked, bank.key, (key) => { ui.historyBank = key; render(); });
     drawHistory($("chart"), points, v.indexOf(ui.mode === "send" ? Math.min(...v) : Math.max(...v)));
     $("chart").setAttribute("aria-label", `${bank.name}, taka per euro: ` + points.map((p) => `${dayOf(p.date)} ${p.value.toFixed(2)}`).join(", "));
@@ -84,7 +84,7 @@ function renderAhead(ranked) {
   if (!fresh.length) { $("ahead").innerHTML = ""; $("verdict").textContent = "We need a fresh rate sheet before looking ahead."; return; }
   if (!fresh.some((b) => b.key === ui.aheadBank)) ui.aheadBank = fresh[0].key;
   const bank = fresh.find((b) => b.key === ui.aheadBank), f = forecast(seriesFor(bank.key));
-  if (changed("ahead", bank.key + ui.mode + data.generatedAt)) {
+  if (changed("ahead", bank.key + ui.mode + data.generatedAt + $("ahead").clientWidth)) {
     chips($("fb"), fresh, bank.key, (key) => { ui.aheadBank = key; render(); });
     if (f) drawForecast($("ahead"), f); else $("ahead").innerHTML = "";
   }
@@ -132,6 +132,9 @@ function wire() {
     ui.boardSeen = true; observer.disconnect();
     document.querySelectorAll(".track[data-x]").forEach((t, i) => setTimeout(() => t.style.setProperty("--x", t.dataset.x), i * 110));
   }, { threshold: [0, 0.2, 0.4, 0.6, 0.8] }).observe($("rows"));
+  // Charts are drawn to fit, so redraw them when the width changes (turning the phone).
+  let width = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; render(); } });
   wireStudent(); wireScenery();
 }
 

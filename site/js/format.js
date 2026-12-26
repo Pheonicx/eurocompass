@@ -17,7 +17,9 @@ export const store = {
 };
 
 export function chips(el, banks, selected, onPick) {
+  const scrolled = el.scrollLeft; // phones show these in one row that swipes sideways
   el.innerHTML = banks.map((b) => `<button data-k="${b.key}" aria-pressed="${b.key === selected}">${b.name}</button>`).join("");
+  el.scrollLeft = scrolled;
   el.onclick = (e) => {
     const key = e.target.dataset.k;
     if (!key) return;

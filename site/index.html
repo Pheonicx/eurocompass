@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>EuroCompass: the cheapest way to send euros from Bangladesh</title>
 <meta name="description" content="Compares what five Bangladeshi banks charge for a euro, fees included, for students moving to Germany.">
+<meta name="theme-color" content="#78a2dc">
 <link rel="icon" href="assets/coin.webp">
 <link rel="preload" href="assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="phone.css" media="(max-width:860px)">
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("ec.theme"))||(matchMedia("(prefers-color-scheme:dark)").matches?"night":"day")}catch{document.documentElement.dataset.theme="day"}</script>
 </head>
 <body>
@@ -41,7 +43,7 @@
       <div class="tape" style="left:38%;top:-14px"></div>
       <div class="in">
         <div class="tabs"><button data-mode="send" aria-pressed="true">Taka to euro</button><button data-mode="back" aria-pressed="false">Euro to taka</button></div>
-        <div class="amt"><label for="amt" id="amtl"></label><b aria-hidden="true">€</b><input id="amt" inputmode="numeric" value="12,131" autocomplete="off"></div>
+        <div class="amt"><label for="amt" id="amtl"></label><b aria-hidden="true">€</b><input id="amt" inputmode="numeric" enterkeyhint="done" value="12,131" autocomplete="off"></div>
         <div aria-live="polite"><p class="win" id="win"></p><div class="tot" id="tot">৳…</div><p class="save" id="save"></p></div>
         <p class="fine" id="fine"></p>
       </div>
@@ -62,7 +64,7 @@
 
 <section class="hist sec" id="history"><div class="w">
   <div class="head"><h2>Last 10 days<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>bank by bank</span></h2><div class="chips" id="hb" role="group" aria-label="Choose a bank"></div></div>
-  <div class="chartbox"><svg class="chart" id="chart" viewBox="0 0 1180 330" role="img"></svg></div>
+  <svg class="chart" id="chart" viewBox="0 0 1180 330" role="img"></svg>
   <p class="say" id="say"></p>
 </div></section>
 
@@ -73,7 +75,7 @@
     <div class="duo">
       <div>
         <div class="chips" id="fb" role="group" aria-label="Choose a bank to look ahead"></div>
-        <div class="chartbox"><svg class="chart" id="ahead" viewBox="0 0 760 330" role="img"></svg></div>
+        <svg class="chart" id="ahead" viewBox="0 0 760 330" role="img"></svg>
         <p class="verdict" id="verdict"></p>
         <p class="small">This is a straight line through the last two weeks, and the shaded area is where rates could reasonably land. It doesn't know about news, holidays or central bank decisions, so don't miss a deadline because of it.</p>
       </div>
@@ -119,6 +121,14 @@
   <div class="fly euro path" style="--s:128px;z-index:5;--t:30s;offset-path:path('M-80 420C240 300 420 560 700 430S1200 340 1700 470')"><i></i><i></i><img loading="lazy" src="assets/fly-body.webp" alt=""></div>
   <div class="fly taka path" style="--s:92px;z-index:5;--t:36s;animation-delay:-14s;offset-path:path('M1700 300C1300 480 1000 320 700 520S200 420 -80 520')"><i></i><i></i><img loading="lazy" src="assets/fly-body.webp" alt=""></div>
 </footer>
+
+<nav class="bar" id="bar" aria-label="Sections">
+  <a href="#top"><img src="assets/boat.webp" alt=""><span>Transfer</span></a>
+  <a href="#rates"><img src="assets/coin.webp" alt=""><span>Rates</span></a>
+  <a href="#history"><svg viewBox="0 0 44 34" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27 15 17 24 22 38 7" stroke="#f086b0" stroke-width="9"/><path d="M4 25 14 15 23 20 37 5" stroke="#2a1a16" stroke-width="4"/></svg><span>10 days</span></a>
+  <a href="#wait"><img class="mn" src="assets/moon.webp" alt=""><span>Wait?</span></a>
+  <a href="#student"><img src="assets/i-passport.webp" alt=""><span>Student</span></a>
+</nav>
 
 <script type="module" src="js/main.js"></script>
 </body>
