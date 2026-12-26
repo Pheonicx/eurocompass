@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T19:55:44.888721+00:00",
+  "generated_at": "2026-12-26T00:12:37.755399+00:00",
   "rates_by_currency": {
     "EUR": [
       {
@@ -29,7 +29,7 @@
         "sell": 135.131,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-25T19:55:35.474807+00:00",
+        "collected_at": "2026-12-26T00:12:29.954339+00:00",
         "student_rate": 135.131
       },
       {
@@ -61,7 +61,7 @@
         "sell": 122.75,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-25T19:55:14.267449+00:00",
+        "collected_at": "2026-12-26T00:09:11.469269+00:00",
         "student_rate": 122.9501
       },
       {
@@ -101,7 +101,7 @@
         "sell": 125.4,
         "confidence": "low",
         "is_stale": true,
-        "collected_at": "2026-12-25T19:55:35.474822+00:00",
+        "collected_at": "2026-12-26T00:12:29.954353+00:00",
         "student_rate": 125.4
       }
     ]
@@ -147,14 +147,14 @@
       {
         "bank_id": "PRIME",
         "bank_name": "Prime Bank PLC",
-        "sample_size": 1165,
-        "average_sell": 142.3922,
+        "sample_size": 1166,
+        "average_sell": 142.386,
         "lowest_sell": 134.4625,
         "highest_sell": 145.3568,
-        "volatility": 2.4171,
+        "volatility": 2.4254,
         "direction": "falling",
         "change_pct": -4.92,
-        "description": "Over the last 1165 observations, PRIME's EUR TT sell rate has fallen 4.9%, averaging 142.3922 (range 134.4625\u2013145.3568)."
+        "description": "Over the last 1166 observations, PRIME's EUR TT sell rate has fallen 4.9%, averaging 142.3860 (range 134.4625\u2013145.3568)."
       },
       {
         "bank_id": "SONALI",
@@ -173,14 +173,14 @@
       {
         "bank_id": "BRAC",
         "bank_name": "BRAC Bank PLC",
-        "sample_size": 930,
-        "average_sell": 123.6972,
+        "sample_size": 931,
+        "average_sell": 123.6962,
         "lowest_sell": 122.75,
         "highest_sell": 125.95,
-        "volatility": 0.639,
+        "volatility": 0.6394,
         "direction": "falling",
         "change_pct": -0.98,
-        "description": "Over the last 930 observations, BRAC's USD TT sell rate has fallen 1.0%, averaging 123.6972 (range 122.7500\u2013125.9500)."
+        "description": "Over the last 931 observations, BRAC's USD TT sell rate has fallen 1.0%, averaging 123.6962 (range 122.7500\u2013125.9500)."
       },
       {
         "bank_id": "CITY",
@@ -209,14 +209,14 @@
       {
         "bank_id": "PRIME",
         "bank_name": "Prime Bank PLC",
-        "sample_size": 925,
-        "average_sell": 123.7795,
+        "sample_size": 926,
+        "average_sell": 123.7813,
         "lowest_sell": 122.8,
         "highest_sell": 125.95,
-        "volatility": 0.6999,
+        "volatility": 0.7015,
         "direction": "rising",
         "change_pct": 1.15,
-        "description": "Over the last 925 observations, PRIME's USD TT sell rate has risen 1.1%, averaging 123.7795 (range 122.8000\u2013125.9500)."
+        "description": "Over the last 926 observations, PRIME's USD TT sell rate has risen 1.1%, averaging 123.7813 (range 122.8000\u2013125.9500)."
       },
       {
         "bank_id": "SONALI",
@@ -1607,11 +1607,6 @@
         "bank_name": "Prime Bank PLC",
         "points": [
           {
-            "collected_at": "2026-11-22T07:01:44.068484+00:00",
-            "buy": 134.9573,
-            "sell": 138.2029
-          },
-          {
             "collected_at": "2026-11-22T15:25:00.424517+00:00",
             "buy": 134.9573,
             "sell": 138.2029
@@ -2053,6 +2048,11 @@
           },
           {
             "collected_at": "2026-12-25T19:55:35.474807+00:00",
+            "buy": 132.1252,
+            "sell": 135.131
+          },
+          {
+            "collected_at": "2026-12-26T00:12:29.954339+00:00",
             "buy": 132.1252,
             "sell": 135.131
           }
@@ -2521,11 +2521,6 @@
         "bank_name": "BRAC Bank PLC",
         "points": [
           {
-            "collected_at": "2026-11-19T21:40:44.966953+00:00",
-            "buy": 123.95,
-            "sell": 124.95
-          },
-          {
             "collected_at": "2026-11-20T03:28:11.192227+00:00",
             "buy": 123.95,
             "sell": 124.95
@@ -2967,6 +2962,11 @@
           },
           {
             "collected_at": "2026-12-25T19:55:14.267449+00:00",
+            "buy": 121.75,
+            "sell": 122.75
+          },
+          {
+            "collected_at": "2026-12-26T00:09:11.469269+00:00",
             "buy": 121.75,
             "sell": 122.75
           }
@@ -3889,11 +3889,6 @@
         "bank_name": "Prime Bank PLC",
         "points": [
           {
-            "collected_at": "2026-11-22T07:01:44.068495+00:00",
-            "buy": 123.78,
-            "sell": 124.98
-          },
-          {
             "collected_at": "2026-11-22T15:25:00.424533+00:00",
             "buy": 123.78,
             "sell": 124.98
@@ -4335,6 +4330,11 @@
           },
           {
             "collected_at": "2026-12-25T19:55:35.474822+00:00",
+            "buy": 124.4,
+            "sell": 125.4
+          },
+          {
+            "collected_at": "2026-12-26T00:12:29.954353+00:00",
             "buy": 124.4,
             "sell": 125.4
           }
