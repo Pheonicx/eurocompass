@@ -1,42 +1,42 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-26T19:09:53.550294+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-26T07:52:48.785659+00:00",
+    "last_checked_at": "2026-12-26T23:09:25.489792+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-26T23:09:25.489792+00:00",
     "last_buy": 131.04,
     "last_sell": 135.88,
-    "last_failure_reason": "Collector returned no data"
+    "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-26T19:11:46.235230+00:00",
-    "last_status": "failed",
-    "last_success_at": "2026-12-26T07:52:53.796797+00:00",
+    "last_checked_at": "2026-12-26T23:09:29.223432+00:00",
+    "last_status": "ok",
+    "last_success_at": "2026-12-26T23:09:29.223432+00:00",
     "last_buy": 131.9478,
     "last_sell": 134.5758,
-    "last_failure_reason": "PDF method: reports list never appeared on the page after retry: Page.wait_for_selector: Timeout 40000ms exceeded.\nCall log:\nwaiting for locator(\"a[href*=\\\"currency_files\\\"]\")\n; API fallback also failed"
+    "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-26T19:11:48.176254+00:00",
+    "last_checked_at": "2026-12-26T23:09:31.457093+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-26T19:11:48.176254+00:00",
+    "last_success_at": "2026-12-26T23:09:31.457093+00:00",
     "last_buy": 140.9701,
     "last_sell": 143.3802
   },
   "PRIME": {
-    "last_checked_at": "2026-12-26T19:11:54.800561+00:00",
+    "last_checked_at": "2026-12-26T23:09:37.012370+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-26T19:11:54.800561+00:00",
+    "last_success_at": "2026-12-26T23:09:37.012370+00:00",
     "last_buy": 132.1252,
     "last_sell": 135.131,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-26T19:12:03.623925+00:00",
+    "last_checked_at": "2026-12-26T23:09:45.916723+00:00",
     "last_status": "failed",
     "last_success_at": "2026-12-24T03:45:43.714894+00:00",
     "last_buy": 132.6419,
     "last_sell": 135.0726,
-    "last_failure_reason": "Collector returned no data"
+    "last_failure_reason": "Rejected: sell 385.0 is outside the plausible range [100.0, 200.0]"
   }
 }
