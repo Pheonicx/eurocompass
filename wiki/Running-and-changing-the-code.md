@@ -44,12 +44,11 @@ On GitHub the same values are repository secrets whose names start with `EUROCOM
 cd worker/telegram-worker
 npm ci
 npx wrangler dev       # try it locally
-npx wrangler deploy    # put it live, needs access to the Cloudflare account
 ```
 
 The bot's token is a Cloudflare secret, set with `npx wrangler secret put TELEGRAM_BOT_TOKEN`.
 
-The bot carries a copy of the website's charges and calculations, so deploy it again when `site/js/` changes.
+Cloudflare puts the bot live by itself when `worker/telegram-worker/` or `site/js/` changes on `main`. It watches `site/js/` because the bot carries a copy of the website's charges and calculations.
 
 ## Tests
 
@@ -64,7 +63,7 @@ The Node tests need Node 22 and no packages.
 
 ## Common changes
 
-- **A charge or a paper changed:** edit `STUDENT_FILE` in `site/js/config.js` and note the source and its date in the comment above it. Then deploy the bot again.
+- **A charge or a paper changed:** edit `STUDENT_FILE` in `site/js/config.js` and note the source and its date in the comment above it.
 - **A bank changed its website:** fix its file in `collectors/`, and add the case to `tests/collectors/`.
 - **A new bank:** start from `collectors/template.py`, add it to `config/banks.py`, then to `BANKS`, `BANK_PAGES` and `STUDENT_FILE` in `site/js/config.js`.
 

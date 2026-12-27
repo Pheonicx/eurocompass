@@ -48,7 +48,7 @@ The worker also answers `/health`, `/rates`, `/summary`, `/best` and `/banks` as
 | `deploy_pages.yml` | When `redirect/` changes | Updates the page that forwards the old GitHub address |
 | `update_v2_rates.yml`, `test_v2_*.yml` | Hourly, and by hand | Belong to `v2-dev`, an unfinished second version that is not live |
 
-Cloudflare Pages publishes `site/` when it changes on `main`.
+Cloudflare publishes the website when `site/` changes on `main`, and the bot when `worker/telegram-worker/` or `site/js/` does. Both are set up in Cloudflare, not in a workflow here.
 
 ## Web addresses
 
