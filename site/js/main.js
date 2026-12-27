@@ -9,6 +9,8 @@ import { vessel } from "./art.js";
 const $ = (id) => document.getElementById(id);
 const ui = { mode: "send", kind: store.get("kind", "student"), historyBank: null, aheadBank: null, boardSeen: false, drawn: {}, signs: {} };
 let data = null, station = null, scenes = null;
+// The owner's private page. Its buttons only show on a device where it is open (see khata/khata.js).
+if (store.get("khata", 0)) document.querySelectorAll(".mine").forEach((a) => { a.hidden = false; });
 
 // Which of a bank's rates is being compared: "student", "send" (normal) or "back".
 const rateKind = () => (ui.mode === "back" ? "back" : ui.kind === "normal" ? "send" : "student");

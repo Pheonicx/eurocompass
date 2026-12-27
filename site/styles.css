@@ -45,6 +45,7 @@ h2{font-size:clamp(40px,5vw,68px)}
 .hero{--c:var(--sky);height:clamp(900px,100svh,980px);overflow:hidden}
 nav{display:flex;align-items:center;gap:32px;padding-top:26px;font-size:13px;z-index:5}
 nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:3px}
+.hero nav a.mine{padding:9px 15px 8px;border:2.500px solid #2a1a16;border-radius:9px;background:#b72b2f;color:#fff6ea;font-weight:700}a.mine[hidden]{display:none!important}
 .logo{font:900 31px/1 var(--f);letter-spacing:.005em;margin-right:auto;display:flex;align-items:center;gap:9px;color:var(--on)}
 .logo svg{width:46px;height:46px}
 .ndl{transform-origin:46px 50px;transition:transform 1.6s cubic-bezier(.3,1.7,.45,1);animation:settle 2.6s ease-out}
