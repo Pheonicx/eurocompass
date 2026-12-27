@@ -181,7 +181,9 @@ function wire() {
   // Charts are drawn to fit, so redraw them when the width changes (turning the phone).
   let width = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; render(); } });
-  wireStudent(); wireScenery();
+  wireStudent();
+  // The pictures are extra: if they can't be set up, the rates must still show.
+  try { wireScenery(); } catch (err) { console.error(err); }
 }
 
 async function start() {

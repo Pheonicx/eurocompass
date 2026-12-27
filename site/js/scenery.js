@@ -7,7 +7,9 @@ export function wireScenery() {
   const root = document.documentElement;
   for (const [id, art] of Object.entries({ ghat: GHAT, gate: GATE, cityline: CITYLINE, train: TRAIN })) document.getElementById(id).innerHTML = art;
   const theme = document.getElementById("theme");
-  const moon = wireMoon(theme, document.getElementById("phase"));
+  const words = document.getElementById("phase");
+  // Just after an update, a browser may still hold the older page, which has no place for the moon.
+  const moon = words ? wireMoon(theme, words) : { show() {}, play() {} };
   const night = () => root.dataset.theme === "night";
   if (night()) moon.play();
   theme.onclick = () => {
