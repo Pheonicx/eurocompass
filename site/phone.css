@@ -17,6 +17,8 @@ h2{font-size:clamp(36px,11.4vw,58px)}
 .logo svg{width:42px;height:42px}
 .copy{position:relative;top:auto;max-width:none;margin-top:16px}
 .copy .d,.copy .cta{display:none}
+.kind button{min-height:46px;font-size:13.5px}
+.now small{font-size:13px;margin-top:3px}
 .now{margin-top:12px;font-size:clamp(12.5px,3.75vw,17px);font-stretch:75%;white-space:nowrap}
 .now .oops{white-space:normal}
 .sun{top:4px;right:-4px;width:72px;height:72px}
@@ -54,11 +56,11 @@ h2{font-size:clamp(36px,11.4vw,58px)}
 .land{top:76px}
 .land::before{background:var(--land)}
 .land.l::before{right:3px}.land.r::before{left:3px}
-.hill{bottom:calc(100% - 84px);width:200px}
-.hill.l{right:auto;left:-64px}.hill.r{left:auto;right:-94px}
+.hill{bottom:calc(100% - 86px);width:190px}
+.hill.l{right:auto;left:-30px}.hill.r{left:auto;right:-26px}
 .signs{padding:0 10px;margin:-14px 0 6px}
 .signs b{font-size:17px;padding:4px 8px 3px}
-.row{grid-template-columns:minmax(0,1fr) auto;min-height:0;padding:8px 32px 0;row-gap:0}
+.row{grid-template-columns:minmax(0,1fr) auto;min-height:0;padding:8px 32px 0;gap:0 14px}
 .nm,.val{padding:0}
 .nm{font-size:16px}
 .val{grid-column:2;grid-row:1}
@@ -70,6 +72,15 @@ h2{font-size:clamp(36px,11.4vw,58px)}
 .stamp{font-size:15px}
 .hist{padding-bottom:0}
 .tide{height:350px;margin-top:0}
+
+.check{transform:none}
+.rates>.w:last-child{padding-bottom:46px}
+.check .in{grid-template-columns:84px 1fr;gap:4px 16px;padding:24px 18px 14px}
+.check h3{font-size:25px}
+.check p{grid-column:1/-1}
+.check ul{grid-template-columns:1fr;gap:0;margin-top:10px}
+.check li a{grid-template-columns:1fr auto;gap:0 12px;align-items:center;min-height:58px;padding:8px 0;border:0;border-top:1.5px dotted #b8a898;border-radius:0;font-size:15px}
+.check li b{grid-column:1}.check li small{grid-column:1;grid-row:2;font-size:12.5px}.check li span{grid-column:2;grid-row:1/3;font-size:25px}
 
 /* bank buttons: one row that swipes sideways */
 .chips{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 36px);margin:0 -18px;padding:3px 18px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:18px}
@@ -128,9 +139,10 @@ footer{height:auto;padding-bottom:250px}
 .foot .in{flex-direction:column;gap:18px;padding:28px 22px 26px}
 .foot nav a{padding:11px 0}
 .foot nav a[href^="#"]{display:none}
-.dock-v{width:460px;right:-90px;bottom:62px}
-.dock{right:auto;left:12px;bottom:56px}
-.dock img{width:120px}
+.cityline{width:760px;left:-40px;transform:none;bottom:33px}
+.viaduct{height:54px;background-size:84px 54px,auto;background-image:radial-gradient(ellipse 28px 36px at 50% 100%,#3b2148 95%,#2a1a16 97% 104%,#0000 105%)}
+.train{width:380px;bottom:52px;animation-duration:12s}
+@keyframes train{0%{transform:translateX(-400px)}60%,100%{transform:translateX(100vw)}}
 
 /* the menu */
 .bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:fixed;z-index:20;left:0;right:0;bottom:0;padding:5px 2px calc(4px + env(safe-area-inset-bottom));background:var(--grain),var(--sheet);color:#2a1a16;border-top:3px solid #2a1a16}

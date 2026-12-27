@@ -3,7 +3,7 @@
 // exports/latest.json only holds the banks that were read in the most recent run, so a bank
 // that failed this hour would vanish. The history files keep its last good reading.
 
-import { REPO_RAW, BANKS, BAD_READINGS } from "./config.js";
+import { REPO_RAW, BANKS, BANK_PAGES, BAD_READINGS } from "./config.js";
 import { isOutOfDate } from "./calculations.js";
 
 async function get(path) {
@@ -34,6 +34,7 @@ export function buildBanks(latest, history, now) {
       readAt: Date.parse(`${last.date}T${last.time}Z`),
       sheetDate: published?.rate_date ? Date.parse(`${published.rate_date}T06:00Z`) : null,
       student: published?.student ?? null,
+      sheetUrl: /^https:\/\//.test(published?.source_url) ? published.source_url : BANK_PAGES[key],
     };
     bank.outOfDate = isOutOfDate(bank, now);
     return bank;

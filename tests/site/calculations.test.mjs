@@ -1,7 +1,7 @@
 // Run with: node --test "tests/site/*.test.mjs"
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rankBanks, transferCost, isOutOfDate, marketGap, forecast, studentRate } from "../../site/js/calculations.js";
+import { rankBanks, transferCost, isOutOfDate, marketGap, forecast, studentRate, hasStudentRate } from "../../site/js/calculations.js";
 import { parseHistory, buildBanks, dropBadReadings } from "../../site/js/dataLoader.js";
 
 const NOW = Date.parse("2026-12-26T15:00Z");
@@ -41,6 +41,22 @@ test("student rate accepts both published shapes", () => {
   assert.equal(studentRate(bank("A", 1, 135, { student: { rate: 134 } })), 134);
   assert.equal(studentRate(bank("A", 1, 135, { student: { buy: 130, sell: 133 } })), 133);
   assert.equal(studentRate(bank("A", 1, 135)), 135);
+});
+test("student files rank by the student rate, and a bank without one keeps its normal rate", () => {
+  // The banks' own sheets, 22 to 27 December 2026
+  const banks = [bank("CITY", 132.1783, 134.8086, { student: { rate: 134.81 } }), bank("SONALI", 132.9513, 135.4244),
+    bank("EBL", 131.24, 136.12, { student: { rate: 134.9258 } }), bank("BRAC", 131.52, 135.4858, { student: { rate: 134.3105 } })];
+  assert.deepEqual(rankBanks(banks, "student").map((b) => b.key), ["BRAC", "CITY", "EBL", "SONALI"]);
+  assert.deepEqual(rankBanks(banks, "send").map((b) => b.key), ["CITY", "SONALI", "BRAC", "EBL"]);
+  assert.deepEqual(banks.map(hasStudentRate), [true, false, true, true]);
+  assert.ok(Math.abs(marketGap(banks, {}, "student").today - 1.1139) < 1e-9);
+});
+test("the sheet link is the bank's PDF when we have it, and its rate page when we don't", () => {
+  const h = { CITY: [{ date: "2026-12-26", time: "07:52:53", buy: 131.9, sell: 134.58 }] };
+  const link = (source_url) => buildBanks({ banks: [{ bank: "CITY", source_url }] }, h, NOW)[0].sheetUrl;
+  assert.equal(link("https://citybankplc.com/a.pdf"), "https://citybankplc.com/a.pdf");
+  assert.equal(link(undefined), "https://www.citybankplc.com/exchange-rates");
+  assert.equal(link("javascript:alert(1)"), "https://www.citybankplc.com/exchange-rates");
 });
 test("history keeps the last reading of each day and skips broken rows", () => {
   const h = parseHistory("Date,Time,Currency,Buy,Sell\n2026-12-25,08:00:00,EUR,1,2\n2026-12-25,20:00:00,EUR,3,4\n2026-12-26,08:00:00,EUR,x,5\n");

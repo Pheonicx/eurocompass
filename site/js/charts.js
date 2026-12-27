@@ -1,6 +1,6 @@
 // The river of past rates and the lighthouse looking ahead, drawn as SVG at the size they are shown.
 import { dayOf } from "./format.js";
-import { lighthouse } from "./art.js";
+import { lighthouse, BUOY } from "./art.js";
 
 const COIN = "assets/coin.webp";
 const INK = "#2a1a16";
@@ -23,11 +23,11 @@ const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
 
 const TIDE = `<g class="staff"></g><path class="water"/><path class="depth" fill="url(#ripple)"/><path class="shine"/><path class="edge"/>
   <g class="days"></g><g class="best"><image href="${COIN}" x="-17" y="-17" width="34" height="34"/><text text-anchor="middle" y="40"></text></g>
-  <g class="float"><g class="tilt"><image href="assets/boat.webp"/></g></g>
+  <g class="float"><g class="tilt"><g class="nod">${BUOY}</g></g></g>
   <g class="plaque"><path class="string"/><rect x="-62" y="-52" width="124" height="52" rx="4"/><text class="v" text-anchor="middle" y="-26"></text><text class="d" text-anchor="middle" y="-9"></text></g>`;
 
 // points: [{date, value}]. The water's height is the rate, a coin marks the best day,
-// and the boat reads out whichever day it is moved to.
+// and the buoy reads out whichever day it is moved to.
 export function drawHistory(svg, points, bestIndex, bestLabel) {
   const { width, height, narrow } = size(svg, 430, 350);
   if (!svg.querySelector(".water")) svg.innerHTML = TIDE;
@@ -45,7 +45,8 @@ export function drawHistory(svg, points, bestIndex, bestLabel) {
 
   // The measuring staff in the water doubles as the scale.
   const sx = narrow ? 14 : left - 92, step = span > 1.6 ? 1 : span > 0.7 ? 0.5 : 0.2, marks = [];
-  for (let m = Math.ceil((min - step / 2) / step) * step; m <= max + step * 0.75; m += step) marks.push(m);
+  for (let m = Math.ceil((min - step / 2) / step) * step; m <= max + step * 0.75; m += step) if (Y(m) < pts[0][1] - 10) marks.push(m);
+  if (!marks.length) marks.push(max);
   const foot = height + 10, head = Y(marks[marks.length - 1]) - 22;
   $(".staff").innerHTML = `<path d="M${sx - 7} ${head}h14V${foot}h-14Z" fill="#fffcf7" stroke="${INK}" stroke-width="3"/>` + marks.map((m) =>
     `<path d="M${sx - 7} ${Y(m)}h14" stroke="#dc4a37" stroke-width="6"/><text x="${sx + 13}" y="${Y(m) - 6}">${m.toFixed(step < 1 ? 1 : 0)}</text>`).join("");
@@ -55,8 +56,8 @@ export function drawHistory(svg, points, bestIndex, bestLabel) {
   $(".best").style.transform = `translate(${pts[bestIndex][0]}px,${pts[bestIndex][1]}px)`;
   $(".best text").textContent = bestLabel;
 
-  const w = narrow ? 84 : 118, h = (w * 440) / 620, image = $(".float image");
-  Object.entries({ x: -w / 2, y: -h * 0.84, width: w, height: h }).forEach(([k, n]) => image.setAttribute(k, n));
+  const h = narrow ? 48 : 62;
+  $(".nod").setAttribute("transform", `scale(${h / 48})`);
   let now = -1;
   const moveTo = (i) => {
     if (i === now) return;
