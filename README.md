@@ -40,10 +40,10 @@ EuroCompass is independent and not affiliated with any bank. It never touches yo
 
 ```mermaid
 flowchart LR
-    B[Five banks' rate sheets] --> C[Python collectors<br>on GitHub Actions]
-    C --> D[(exports/latest.json<br>history/*.csv)]
-    D --> S[Website<br>Cloudflare Pages]
-    D --> T[Telegram bot<br>Cloudflare Worker]
+    B[Bank sheets] --> C[Collectors<br>on GitHub]
+    C --> D[(Saved rates<br>on GitHub)]
+    D --> S[Website]
+    D --> T[Telegram bot]
 ```
 
 1. A scheduled job reads each bank's sheet and throws out numbers that can't be right.
