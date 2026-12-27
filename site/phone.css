@@ -3,7 +3,6 @@
 html{scroll-padding-top:0}
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 .w{width:calc(100% - 36px);max-width:620px}
-.sheet{filter:drop-shadow(0 5px 7px rgba(42,26,22,.2))}
 .sec{padding:54px 0 60px}
 .head{margin-bottom:22px;gap:14px}
 h1{font-size:clamp(40px,13.2vw,76px)}

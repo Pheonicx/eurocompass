@@ -35,7 +35,9 @@ h2{font-size:clamp(40px,5vw,68px)}
 .plate{position:relative;background-color:var(--c);transition:background-color .6s}
 .plate::before{content:"";position:absolute;inset:0;background:var(--speck);pointer-events:none;opacity:.85}
 :root[data-theme=night] .plate::before{opacity:.2}
-.sheet{position:relative;color:var(--ink);--on:var(--ink);--onsoft:var(--soft);filter:drop-shadow(0 1px 0 rgba(42,26,22,.22)) drop-shadow(0 14px 18px rgba(42,26,22,.2))}
+.sheet{position:relative;color:var(--ink);--on:var(--ink);--onsoft:var(--soft)}
+.sheet:not(.rec)::before,.roll::before{content:"";position:absolute;inset:0;background:rgba(42,26,22,.24);transform:translate(3px,5px);clip-path:var(--cut,polygon(0 .6%,51% .5%,100% .7%,99.5% 100%,38% 100%,.4% 99.4%))}
+.roll,.sheet>.in,.roll>.in{position:relative}
 .sheet>.in,.roll>.in{background:var(--grain),var(--sheet);clip-path:var(--cut,polygon(0 .6%,22% 0,51% .5%,78% 0,100% .7%,99.7% 34%,100% 68%,99.5% 100%,70% 99.5%,38% 100%,.4% 99.4%,0 61%,.35% 30%))}
 .tape{position:absolute;z-index:3;width:104px;height:30px;background:rgba(214,196,164,.86);clip-path:polygon(0 8%,3% 24%,0 42%,3% 60%,0 80%,2% 100%,98% 96%,100% 78%,97% 60%,100% 40%,97% 22%,100% 0);transform:rotate(var(--r,-3deg))}
 .btn{display:inline-flex;align-items:center;min-height:54px;padding:2px 24px 0;background:#face68;color:#2a1a16;border:3px solid #2a1a16;border-radius:13px 10px 14px 9px/10px 14px 9px 13px;box-shadow:0 5px 0 #2a1a16;font:900 22px/1.1 var(--f);letter-spacing:.015em;text-decoration:none;white-space:nowrap;transition:transform .12s,box-shadow .12s}
@@ -92,8 +94,11 @@ nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline;text
 .kind button:focus-visible{outline-offset:-4px}
 .older{margin:10px 0 0;padding:9px 11px;border-left:5px solid var(--red);background:#fbe3dc;font-size:12.5px;line-height:1.5}
 .now small{display:block;font-size:14px;font-weight:450;margin-top:5px}
-.calc{position:absolute;right:16px;top:178px;width:428px;z-index:4;transform:rotate(.9deg);color:var(--ink);--on:var(--ink);filter:drop-shadow(0 0 1px #2a1a16) drop-shadow(0 12px 14px rgba(42,26,22,.28))}
-.calc .in{padding:22px 34px 20px;background:var(--grain),var(--sheet);-webkit-mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) 0 0/51% 22px repeat-y,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) 100% 0/51% 22px repeat-y;mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) 0 0/51% 22px repeat-y,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) 100% 0/51% 22px repeat-y}
+.calc{position:absolute;right:16px;top:178px;width:428px;z-index:4;transform:rotate(.9deg);color:var(--ink);--on:var(--ink)}
+/* the paper lies behind the words as its own layer: Edge drops the text of buttons that sit inside a tilted, masked and filtered box */
+.calc .in{padding:22px 34px 20px}
+.ticket{position:absolute;inset:0;z-index:-1;filter:drop-shadow(0 0 1px #2a1a16) drop-shadow(0 12px 14px rgba(42,26,22,.28))}
+.ticket i{position:absolute;inset:0;background:var(--grain),var(--sheet);-webkit-mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) 0 0/51% 22px repeat-y,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) 100% 0/51% 22px repeat-y;mask:radial-gradient(circle at 0 50%,#0000 6px,#000 6.5px) 0 0/51% 22px repeat-y,radial-gradient(circle at 100% 50%,#0000 6px,#000 6.5px) 100% 0/51% 22px repeat-y}
 .tabs{display:flex;gap:24px;font-size:13px;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .tabs button{color:var(--soft);padding:4px 2px}
 .tabs button[aria-pressed=true]{color:var(--ink);font:20px/1 var(--h);background:var(--mark) 0 100%/100% 9px no-repeat}
@@ -250,7 +255,6 @@ nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline;text
 .two{display:grid;grid-template-columns:1fr 430px;gap:54px;margin-top:38px;align-items:start}
 .docs{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .docs li:last-child:nth-child(odd){grid-column:1/-1} /* an odd paper fills its row, so there's no gap beside it */
-.docs .sheet{filter:none}.docs .sheet::before{content:"";position:absolute;inset:0;background:rgba(42,26,22,.24);transform:translate(3px,5px);clip-path:polygon(0 .6%,51% .5%,100% .7%,99.5% 100%,38% 100%,.4% 99.4%)}.docs .in{position:relative}
 .docs .in{padding:14px 18px 14px 12px}
 .docs label{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:center;min-height:78px;cursor:pointer;font-size:13.5px;line-height:1.45}
 .docs li{position:relative;transition:transform .2s}.docs li:nth-child(3n+1){transform:rotate(-.8deg)}.docs li:nth-child(3n){transform:rotate(.7deg)}@media(hover:hover){.docs li:hover{transform:translateY(-3px)}}
