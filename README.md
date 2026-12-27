@@ -1,269 +1,93 @@
-# 🧭 EuroCompass
+# EuroCompass
 
-> **A cloud-powered financial intelligence platform for comparing EUR exchange rates across Bangladeshi banks.**
+**Find out which Bangladeshi bank sells you a euro for the fewest taka.**
 
-EuroCompass automatically collects live EUR exchange rates, tracks historical trends, recommends the most cost-effective bank for international transfers, and updates itself every hour using GitHub Actions.
+EuroCompass reads the exchange rate sheets of five banks through the day and works out what a transfer to Germany costs at each one. It is made for students who pay for their studies from Bangladesh, and it also works the other way, for bringing euros home.
 
----
+### [Open eurocompass.pages.dev](https://eurocompass.pages.dev)
 
-## 🚀 Live Site
+[![The EuroCompass front page, showing the cheapest bank and the total in taka](docs/images/home.jpg)](https://eurocompass.pages.dev)
 
-**Dashboard:** https://eurocompass.pages.dev
+## What you can do with it
 
-The site is a static page (`site/index.html`) hosted on Cloudflare, and reads
-`exports/latest.json` and `history/*.csv` directly from this repository on
-every page load — so it always reflects the latest hourly update with no
-redeploy required.
+- **See today's cheapest bank** for your own amount, at the student rate or the normal rate. Each bank's name opens the official rate sheet, so you can check the number yourself.
+- **Look back 10 days** at any bank's rate.
+- **Decide whether to send now or wait**, with an honest range for the coming week.
+- **Plan your student file**: each bank's charges, the papers it asks for, and the full cost in taka.
+- **Bring euros home**: switch to "Euro to taka" and the ranking flips to the bank that pays most.
 
----
+The same things work in a Telegram bot, which uses the website's own calculations.
 
-## ✨ Key Features
+| Today's boat race | Send now or wait? | Student file |
+|---|---|---|
+| ![Banks as racing boats, cheapest in front](docs/images/rates.jpg) | ![A lighthouse beam showing where the rate could go](docs/images/wait.jpg) | ![A suitcase of papers next to a receipt of charges](docs/images/student.jpg) |
 
-- 💶 Live EUR exchange rates from multiple Bangladeshi banks
-- 📈 Historical exchange-rate tracking
-- 🏦 Intelligent bank recommendation engine, for both sending money to
-  Germany (TT selling rate) and converting EUR back to BDT (TT buying rate)
-- 💸 Transfer calculator with support for additional costs (transfer fees,
-  student file charges) in BDT, EUR, or USD
-- ☁️ Automatic hourly updates with GitHub Actions
-- 📂 GitHub-based historical storage (no database required)
-- 🤖 Telegram bot integration
+*Screenshots from 27 December 2026. The site shows the current rates.*
 
-## 🎯 Why EuroCompass?
+## The banks
 
-Students and professionals sending money from Bangladesh to Europe often compare exchange rates across multiple banks.
+| Bank | Student rate | Student file charges |
+|---|---|---|
+| BRAC Bank | Yes | From the bank |
+| City Bank | Yes | From the bank's published schedule |
+| EBL | Yes | From the bank's published schedule, two are our estimates |
+| Prime Bank | Yes | From the bank |
+| Sonali Bank | Not published | From a 2021 schedule, some are missing |
 
-EuroCompass automates this process by:
+EuroCompass is independent and not affiliated with any bank. It never touches your money. Confirm the final rate and charges with your branch before you sign.
 
-- Collecting live EUR exchange rates
-- Comparing transfer costs
-- Recommending the lowest-cost bank
-- Tracking historical trends over time
-- Providing a public dashboard for easy analysis
+## How it works
 
-Instead of manually checking multiple banking websites, users can make informed financial decisions using a single platform.
-
-## 🏗️ System Architecture
-
-```text
-                    ┌─────────────────────┐
-                    │ Bangladeshi Banks   │
-                    │ BRAC • CITY • EBL • PRIME • SONALI
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                     Python Collectors
-                               │
-                               ▼
-                  Data Processing & Analysis
-                               │
-             ┌─────────────────┴─────────────────┐
-             ▼                                   ▼
-     Latest Market Snapshot              Historical CSV Files
-             │                                   │
-             ▼                                   ▼
-      exports/latest.json                 history/*.csv
-             │                                   │
-             └───────────────┬───────────────────┘
-                             │
-                             ▼
-                  GitHub Repository (Pheonicx/eurocompass)
-                             │
-                             ▼
-              Static Dashboard (site/index.html)
-              fetched live on every page load,
-              hosted on Cloudflare
-                             ▲
-                             │
-                  GitHub Actions (Hourly)
+```mermaid
+flowchart LR
+    B[Five banks' rate sheets] --> C[Python collectors<br>on GitHub Actions]
+    C --> D[(exports/latest.json<br>history/*.csv)]
+    D --> S[Website<br>Cloudflare Pages]
+    D --> T[Telegram bot<br>Cloudflare Worker]
 ```
 
-### Data Flow
+1. A scheduled job reads each bank's sheet and throws out numbers that can't be right.
+2. It saves the rates in this repository. There is no database.
+3. The website and the bot read those files when you open them, so new rates need no redeploy.
 
-1. Collect live EUR exchange rates from supported banks.
-2. Process and validate exchange-rate data.
-3. Export the latest market snapshot to `exports/latest.json`.
-4. Update historical CSV files in `history/` and push to GitHub.
-5. The static dashboard fetches both files live from GitHub on every visit —
-   no build or redeploy needed for new rates to appear.
-6. Recommend the most cost-effective bank for transfers, in either direction.
+The job is scheduled every hour, but GitHub skips many scheduled runs. In late December 2026 it ran four or five times a day. The site always says when it last looked.
 
-## 🛠️ Technology Stack
+## Run it yourself
 
-| Category | Technology |
-|----------|------------|
-| Language (data pipeline) | Python 3.12 |
-| Dashboard | Static HTML/CSS/JS, Chart.js |
-| Dashboard Hosting | Cloudflare Pages/Workers |
-| Web Requests | Requests |
-| Web Scraping | BeautifulSoup |
-| PDF Rate Extraction | pdfplumber |
-| Automation | GitHub Actions |
-| Version Control | Git & GitHub |
-| Environment Management | python-dotenv |
-| Notifications | Telegram Bot API |
-| Data Storage | CSV + JSON, GitHub Repository |
-
-## ⚙️ Installation
-
-Clone the repository:
+The website is plain HTML, CSS and JavaScript with no build step:
 
 ```bash
 git clone https://github.com/Pheonicx/eurocompass.git
 cd eurocompass
+python -m http.server -d site
 ```
 
-Create a virtual environment:
+Then open http://localhost:8000. It shows the live rates from this repository.
 
-```bash
-python -m venv .venv
-```
+The collectors, the bot, settings and tests are covered in [Running and changing the code](https://github.com/Pheonicx/eurocompass/wiki/Running-and-changing-the-code).
 
-Activate it:
+## Where things are
 
-### Windows
+| Folder | What is in it |
+|---|---|
+| `site/` | The website |
+| `worker/telegram-worker/` | The Telegram bot |
+| `collectors/`, `utils/`, `main.py` | Reading and saving the bank rates |
+| `exports/`, `history/` | The latest rates and every past reading |
+| `telegram_bot/daily_report.py`, `scripts/` | The morning report and the warning when a bank can't be read |
+| `tests/`, `core/tests/` | Tests |
+| `wiki/` | The [project wiki](https://github.com/Pheonicx/eurocompass/wiki), copied there automatically |
+| `redirect/` | Forwards the two older web addresses |
 
-```bash
-.venv\Scripts\activate
-```
+## Read more
 
-### Linux / macOS
+- [Using the website](https://github.com/Pheonicx/eurocompass/wiki/Using-the-website)
+- [Using the Telegram bot](https://github.com/Pheonicx/eurocompass/wiki/Using-the-Telegram-bot)
+- [Where the rates come from](https://github.com/Pheonicx/eurocompass/wiki/Where-the-rates-come-from)
+- [Student file charges](https://github.com/Pheonicx/eurocompass/wiki/Student-file-charges)
+- [How it is built](https://github.com/Pheonicx/eurocompass/wiki/How-it-is-built)
+- [Running and changing the code](https://github.com/Pheonicx/eurocompass/wiki/Running-and-changing-the-code)
 
-```bash
-source .venv/bin/activate
-```
+## License
 
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-## 🔑 Configuration
-
-Create a `.env` file in the project root (copy `.env.example` as a starting point).
-
-```env
-GITHUB_TOKEN=your_personal_access_token
-GITHUB_USERNAME=your_github_username
-GITHUB_REPO=your_repository_name
-TELEGRAM_BOT_TOKEN=your_telegram_bot_token
-```
-
-> **Note:** Never commit your `.env` file. It is already excluded by `.gitignore`.
-
-## ▶️ Usage
-
-### Collect Live Exchange Rates
-
-Run:
-
-```bash
-python main.py
-```
-
-This will:
-
-- Collect the latest EUR exchange rates
-- Calculate market statistics
-- Export the latest snapshot
-- Update historical CSV files
-- Synchronize history with GitHub
-
----
-
-### View the Dashboard
-
-The dashboard is a static site — no local server needed. Either open
-`site/index.html` directly in a browser, or visit the live deployed version:
-
-https://eurocompass.pages.dev
-
----
-
-### Automatic Updates
-
-EuroCompass uses **GitHub Actions** to automatically run every hour.
-
-Each run:
-
-- Collects fresh exchange rates
-- Updates historical data
-- Pushes changes to GitHub
-- The live dashboard picks up the new data automatically on next visit
-
-Whenever `site/index.html` itself is changed and pushed, Cloudflare
-redeploys the site automatically within a minute or two.
-
-## 📁 Project Structure
-
-```text
-EuroCompass/
-│
-├── collectors/          # Bank-specific collectors
-├── config/               # Configuration
-├── data/                # Latest market data
-├── exports/              # latest.json snapshot
-├── history/              # Historical CSV files
-├── services/             # Shared services (market data, transfer calculator)
-├── site/                 # Static dashboard, deployed to Cloudflare
-├── telegram_bot/         # Telegram bot
-├── utils/                # Helper modules
-├── worker/                # Cloudflare Worker (Telegram webhook)
-│
-├── .github/
-│   └── workflows/
-│       └── update_rates.yml
-│
-├── main.py
-├── requirements.txt
-└── README.md
-```
-
-## 🗺️ Roadmap
-
-### ✅ Version 1.0
-
-- Live exchange-rate collectors
-- Historical tracking
-- Germany transfer calculator
-- GitHub Actions automation
-- Telegram bot integration
-
-### ✅ Version 2.0
-
-- Static dashboard on Cloudflare, replacing the Streamlit app
-- Buy/sell direction toggle (send to Germany vs. convert to BDT)
-- Fee-aware transfer calculator (BDT/EUR/USD)
-- Cost-by-bank comparison table
-
-### 🚀 Future Improvements
-
-- Additional currencies (USD, GBP, etc.)
-- Exchange-rate forecasting
-- Trend and volatility analysis
-- Personalized alerts
-
-## 📄 License
-
-This project is licensed under the **MIT License**.
-
-See the `LICENSE` file for details.
-
-## 🙏 Acknowledgements
-
-Thanks to the official banking websites and publicly available exchange-rate information that make this project possible.
-
-This project was built as a learning exercise in software engineering, automation, and financial data analysis.
-
-## Website
-
-The site is plain HTML, CSS and JavaScript modules with no build step.
-
-- `site/styles.css` for everything, `site/phone.css` on top of it up to 860px wide
-- `site/js/config.js`: banks, student file charges and documents, limits for out-of-date rates
-- `site/js/calculations.js`: every sum, with no page access, so it can be tested
-- `site/js/dataLoader.js`: reads `exports/latest.json` and `history/*.csv`
-- `site/js/{main,charts,student,scenery}.js`: draw the page
-
-Run it with `python -m http.server -d site` and test it with `node --test "tests/site/*.test.mjs"`.
+[MIT](LICENSE). The fonts have their own licenses, listed in [`site/assets/fonts/LICENSES.txt`](site/assets/fonts/LICENSES.txt).

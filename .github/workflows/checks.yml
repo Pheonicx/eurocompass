@@ -4,7 +4,7 @@ name: Checks
 on:
   workflow_dispatch:
   push:
-    paths: ["collectors/**", "utils/**", "site/**", "tests/**", "worker/**", ".github/workflows/checks.yml"]
+    paths: ["collectors/**", "utils/**", "site/**", "tests/**", "worker/**", "wiki/**", "README.md", ".github/workflows/**"]
 
 permissions:
   contents: read
@@ -21,6 +21,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: node --test "tests/site/*.test.mjs"
       - run: node --test "tests/bot/*.test.mjs"
+      - run: node --test "tests/docs/*.test.mjs"
       - run: python -m unittest discover -s tests/collectors -v
 
   live-banks:
