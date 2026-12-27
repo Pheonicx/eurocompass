@@ -19,18 +19,14 @@ export const BANK_PAGES = {
   BRAC: "https://www.bracbank.com/en/treasury/foreign-exchange",
 };
 
-// Used only to convert charges typed in USD. Not a live rate.
-export const REF_USD_BDT = 121.5;
+// Taka per dollar, used only when no bank's dollar rate could be read (December 2026).
+export const REF_USD_BDT = 125.45;
 
 export const DEFAULT_AMOUNT_EUR = 12131;
 
 // A bank keeps its place on the board but can't be ranked once either limit is passed.
 export const MAX_DAYS_SINCE_READ = 4;
 export const MAX_SHEET_AGE_DAYS = 7;
-
-// Readings that were wrong when they were collected. The files keep them, the site skips them.
-// BRAC: a leftover October 2025 sheet was read as current from 15 to 27 December 2026.
-export const BAD_READINGS = { BRAC: { sell: 143.3802 } };
 
 export const HISTORY_DAYS = 10;
 export const FORECAST_HISTORY_DAYS = 14;
@@ -40,10 +36,13 @@ export const FORECAST_MIN_POINTS = 6;
 // Student file charges and documents.
 // estimated: true means at least one number is a EuroCompass placeholder, not the bank's own.
 // incomplete: true means the bank doesn't publish every charge, so its total is too low.
+// checked is the month the charges were last compared with the bank's own document. The morning report
+// asks for a new check once it is CHECK_CHARGES_DAYS old.
 // caution is shown above the receipt and says what is not from the bank.
 // PRIME and BRAC come from the documents the branches supplied in November 2026.
 // EBL, CITY and SONALI come from published schedules, checked 27 December 2026. Amounts include
 // 15% VAT where the schedule says VAT is added. Remittance fees are the tier for over ৳10 lakh.
+export const CHECK_CHARGES_DAYS = 90;
 const GENERIC_DOCS = [
   ["letter", "Admission letter"],
   ["home", "Proof of living costs"],
@@ -58,6 +57,7 @@ const charge = (id, label, amount, currency, note = "") => ({ id, label, amount,
 
 export const STUDENT_FILE = {
   PRIME: {
+    checked: "2026-11",
     contact: { label: "gsn@primebank.com.bd", href: "mailto:gsn@primebank.com.bd" },
     charges: [
       charge("open", "Opening the file, once", 6900, "BDT", "includes ৳900 VAT"),
@@ -76,6 +76,7 @@ export const STUDENT_FILE = {
     ],
   },
   BRAC: {
+    checked: "2026-11",
     contact: { label: "bracbank.com", href: "https://www.bracbank.com" },
     charges: [
       charge("open", "Opening the file, once", 8625, "BDT", "includes ৳575 VAT"),
@@ -94,6 +95,7 @@ export const STUDENT_FILE = {
   // https://www.ebl.com.bd/student-banking/EBL-Student-File-Services (৳8,625 with VAT)
   // The schedule also has a ৳5,000 + VAT opening offer that ends on 31 December 2026, not used here.
   EBL: {
+    checked: "2026-12",
     estimated: true,
     caution: "EBL charges its actual cost for the SWIFT message and the bank in the middle, so those two are our estimates. The document list is a general one. Ask the branch about both.",
     contact: { label: "EBL student file page", href: "https://www.ebl.com.bd/student-banking/EBL-Student-File-Services" },
@@ -108,6 +110,7 @@ export const STUDENT_FILE = {
   // https://citybankplc.com/uploads/files/reports/fees-and-charges/17826409678096821.pdf
   // (pages 11, 13 and 16, from 1 July 2026). "mid" is its nostro charge for student banking.
   CITY: {
+    checked: "2026-12",
     caution: "These charges are from City Bank's July 2026 schedule, which says other banks' charges may be added on top. The document list is a general one, so check it with the branch.",
     charges: [
       charge("open", "Opening the file, once", 9200, "BDT", "includes ৳1,200 VAT"),
@@ -121,6 +124,7 @@ export const STUDENT_FILE = {
   // (section C.02, circular 42 of 18 November 2021, still linked from the bank's home page).
   // It gives no VAT rate and no charge for the bank in the middle.
   SONALI: {
+    checked: "2026-12",
     incomplete: true,
     caution: "Sonali Bank's published charges are from November 2021. They leave out VAT and the bank in the middle, so the real total will be higher. The document list is a general one. Ask the branch.",
     contact: { label: "Sonali Bank student file portal", href: "https://studentfile.sonalibank.com.bd/studentfile/" },

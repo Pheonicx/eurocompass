@@ -13,6 +13,7 @@ from utils.pdf_utils import (
     find_student_rate,
     is_plausible_student_rate,
     is_stale,
+    usd_from_tables,
 )
 
 ARCHIVE_URL = "https://www.primebank.com.bd/exchange-rate"
@@ -93,6 +94,10 @@ def get_rate():
             result["student"] = student
         elif student:
             print(f"{result['bank']}: student rate found but looks implausible next to the normal rate, discarding: {student}")
+
+        usd = usd_from_tables(tables)
+        if usd:
+            result["usd"] = usd
 
         return result
 

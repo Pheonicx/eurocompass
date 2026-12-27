@@ -11,7 +11,7 @@ EuroCompass reads the exchange rate sheets of five banks through the day and wor
 ## What you can do with it
 
 - **See today's cheapest bank** for your own amount, at the student rate or the normal rate. Each bank's name opens the official rate sheet, so you can check the number yourself.
-- **Look back 10 days** at any bank's rate.
+- **Look back 10 days** at any bank's student or normal rate.
 - **Decide whether to send now or wait**, with an honest range for the coming week.
 - **Plan your student file**: each bank's charges, the papers it asks for, and the full cost in taka.
 - **Bring euros home**: switch to "Euro to taka" and the ranking flips to the bank that pays most.
@@ -46,11 +46,11 @@ flowchart LR
     D --> T[Telegram bot]
 ```
 
-1. A scheduled job reads each bank's sheet and throws out numbers that can't be right.
+1. A scheduled job reads each bank's sheet and holds back numbers that can't be right, such as an old sheet or a rate far from the other banks'.
 2. It saves the rates in this repository. There is no database.
 3. The website and the bot read those files when you open them, so new rates need no redeploy.
 
-The job is scheduled every hour, but GitHub skips many scheduled runs. In late December 2026 it ran four or five times a day. The site always says when it last looked.
+The job is scheduled twice an hour, but GitHub skips many scheduled runs, so expect several updates a day rather than 48. The site always says when it last looked.
 
 ## Run it yourself
 
@@ -74,8 +74,8 @@ The collectors, the bot, settings and tests are covered in [Running and changing
 | `worker/telegram-worker/` | The Telegram bot |
 | `collectors/`, `utils/`, `main.py` | Reading and saving the bank rates |
 | `exports/`, `history/` | The latest rates and every past reading |
-| `telegram_bot/daily_report.py`, `scripts/` | The morning report and the warning when a bank can't be read |
-| `tests/`, `core/tests/` | Tests |
+| `scripts/` | The warning when a bank can't be read |
+| `tests/` | Tests |
 | `wiki/` | The [project wiki](https://github.com/Pheonicx/eurocompass/wiki), copied there automatically |
 | `redirect/` | Forwards the two older web addresses |
 

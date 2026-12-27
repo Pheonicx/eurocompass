@@ -178,3 +178,38 @@ test("a companion that fails is never retried or guessed at", async () => {
     assert.equal(khata.got.length, 1);
   }
 });
+
+const MONDAY = Date.parse("2026-12-28T03:00Z"), SUNDAY = Date.parse("2027-04-04T03:00Z"), ME = { OWNER_ID: "42" };
+test("the morning report uses the dashboard's amount and leaves the dashboard alone", async () => {
+  const chat = new Chat({ env: ME, files: rateFiles({ now: MONDAY }) }), board = await chat.type_("/dashboard 5000"), m = await chat.morning(MONDAY);
+  has(m, "Monday 28 December", "Sending €5,000, student rate", "BRAC Bank is cheapest", "🥉 EBL  ৳134.93", "Sonali Bank  ৳135.42 (normal rate)");
+  assert.ok(!/⚠️|🚨|💤|🗓|undefined|NaN/.test(m.text), m.text);
+  assert.deepEqual(chat.pins, [board.message_id]);
+  has(await chat.tap("Open my dashboard"), "Your dashboard", "€5,000");
+  assert.ok(chat.messages.has(m.message_id));
+  fine(chat);
+});
+test("the morning report says what is old, late or missing", async () => {
+  const chat = new Chat({ env: ME, files: rateFiles({ now: MONDAY, old: ["BRAC"], late: ["CITY"], missing: ["EBL"] }) });
+  const m = await chat.morning(MONDAY);
+  has(m, "City Bank is cheapest", "BRAC Bank isn't ranked", "City Bank couldn't be read last time", "no rates for EBL right now");
+  assert.ok(!m.text.includes("🚨"));
+  fine(chat);
+});
+test("the morning report warns when updates stop, and when nothing loads", async () => {
+  has(await new Chat({ env: ME, files: rateFiles({ now: MONDAY, hoursOld: 30 }) }).morning(MONDAY), "🚨 The rates haven't been updated since 27 Dec");
+  has(await new Chat({ env: ME, files: rateFiles({ fails: true }) }).morning(MONDAY), "no morning report today");
+});
+test("old charges are brought up on Sundays only, and strangers get no report", async () => {
+  const at = async (now, env = ME) => new Chat({ env, files: rateFiles({ now }) }).morning(now);
+  has(await at(SUNDAY), "check the student file charges again for", "Prime Bank");
+  assert.ok(!(await at(SUNDAY + 864e5)).text.includes("🗓"));
+  assert.equal(await at(MONDAY, {}), null);
+});
+test("a missing bank is named on the dashboard, and charts show the student rate", async () => {
+  const chat = new Chat({ files: rateFiles({ missing: ["BRAC"] }) });
+  has(await chat.type_("/dashboard"), "City Bank is cheapest", "no rates for BRAC Bank right now");
+  has(await chat.type_("/history"), "City Bank, student rate, last 10 days");
+  has(await chat.type_("/student"), "We last checked these charges in");
+  fine(chat);
+});

@@ -5,14 +5,17 @@ import { forgetRates } from "../../worker/telegram-worker/src/bot.js";
 const BANKS = { EBL: [131.24, 136.12, { rate: 134.9258 }], CITY: [132.1783, 134.8086, { rate: 134.81 }], BRAC: [131.7212, 135.6887, { rate: 134.6721 }], PRIME: [132.365, 135.3731, { rate: 135.3731 }], SONALI: [132.9513, 135.4244] };
 const iso = (ms) => new Date(ms).toISOString();
 
-export function rateFiles({ old = [], fails = false } = {}) {
-  const now = Date.now(), files = {};
-  files["exports/latest.json"] = JSON.stringify({ generated_at: iso(now), last_good: [], summary: null, banks: Object.entries(BANKS).map(([bank, [buy, sell, student]]) => ({
-    bank, buy, sell, student, rate_date: iso(now - (old.includes(bank) ? 400 : 0) * 864e5).slice(0, 10), source_url: `https://bank.example/${bank}?a=1&b=2` })) });
-  for (const [bank, [buy, sell]] of Object.entries(BANKS)) {
-    files[`history/${bank}.csv`] = "date,time,currency,buy,sell\n" + Array.from({ length: 14 }, (_, i) => `${iso(now - (13 - i) * 864e5).slice(0, 10)},00:00:01,EUR,${i === 13 ? buy : buy + Math.sin(i) / 5},${i === 13 ? sell : sell + Math.sin(i) / 5}`).join("\n");
-  }
-  return (path) => (fails ? null : files[path]);
+// late: banks that failed in the last run. missing: banks without any rate. hoursOld: since the last run.
+export function rateFiles({ old = [], late = [], missing = [], hoursOld = 0, now = Date.now(), fails = false } = {}) {
+  const read = now - hoursOld * 36e5, history = {};
+  const entries = Object.entries(BANKS).filter(([bank]) => !missing.includes(bank)).map(([bank, [buy, sell, student]]) => {
+    const wave = (i) => (i === 13 ? 0 : Math.sin(i) / 5);
+    history[bank] = Array.from({ length: 14 }, (_, i) => [iso(read - (13 - i) * 864e5).slice(0, 10), buy + wave(i), sell + wave(i), student ? student.rate + wave(i) : null]);
+    return { bank, buy, sell, student, read_at: iso(read), rate_date: iso(read - (old.includes(bank) ? 400 : 0) * 864e5).slice(0, 10), source_url: `https://bank.example/${bank}?a=1&b=2` };
+  });
+  const latest = JSON.stringify({ generated_at: iso(read), summary: null, usd: { buy: 124.45, sell: 125.45, banks: 5 }, history,
+    banks: entries.filter((e) => !late.includes(e.bank)), last_good: entries.filter((e) => late.includes(e.bank)) });
+  return (path) => (!fails && path === "exports/latest.json" ? latest : null);
 }
 
 // Telegram's own rules for HTML messages, as far as the bot uses them.
@@ -81,6 +84,8 @@ export class Chat {
   async send(update, headers = this.headers) {
     return worker.fetch(new Request("https://bot.example/telegram", { method: "POST", headers, body: JSON.stringify(update) }), this.env);
   }
+  // Cloudflare's timer going off.
+  async morning(now = Date.now()) { const before = this.last; await worker.scheduled({ scheduledTime: now }, this.env); return this.last === before ? null : this.last; }
   async type_(text, extra = {}) {
     const m = { message_id: this.next++, from: { id: 42, is_bot: false }, chat: { id: this.id, type: this.type }, text, ...extra };
     this.messages.set(m.message_id, m);

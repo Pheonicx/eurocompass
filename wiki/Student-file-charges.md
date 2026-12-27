@@ -17,7 +17,7 @@ The amounts are on the [website](https://eurocompass.pages.dev/#student) and in 
 | EBL | Its published schedule, in force from 1 November 2026. The SWIFT message and the bank in the middle are **our estimates**, because EBL charges its actual cost |
 | Sonali Bank | A schedule from November 2021. It leaves out VAT and the bank in the middle, so **the real total is higher** |
 
-City Bank's, EBL's and Sonali Bank's were last checked on 27 December 2026.
+City Bank's, EBL's and Sonali Bank's were last checked on 27 December 2026. The website and the bot show the month under each bank's receipt, and the bot reminds the owner when it is over three months ago.
 
 The lists of papers for BRAC Bank and Prime Bank come from the bank. For the other three it is a general list, so ask the branch.
 

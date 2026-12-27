@@ -1,9 +1,10 @@
-import { parseAmount } from "../../site/js/format.js";
 // Run with: node --test "tests/site/*.test.mjs"
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rankBanks, transferCost, isOutOfDate, marketGap, forecast, studentRate, hasStudentRate } from "../../site/js/calculations.js";
-import { parseHistory, buildBanks, dropBadReadings } from "../../site/js/dataLoader.js";
+import { rankBanks, transferCost, isOutOfDate, marketGap, forecast, pastRates, studentRate, hasStudentRate } from "../../site/js/calculations.js";
+import { parseAmount } from "../../site/js/format.js";
+import { REF_USD_BDT } from "../../site/js/config.js";
+import { readRates } from "../../site/js/dataLoader.js";
 
 const NOW = Date.parse("2026-12-26T15:00Z");
 const bank = (key, buy, sell, extra = {}) => ({ key, name: key, buy, sell, readAt: NOW, sheetDate: null, outOfDate: false, student: null, ...extra });
@@ -52,28 +53,51 @@ test("student files rank by the student rate, and a bank without one keeps its n
   assert.deepEqual(banks.map(hasStudentRate), [true, false, true, true]);
   assert.ok(Math.abs(marketGap(banks, {}, "student").today - 1.1139) < 1e-9);
 });
+const entry = (key, more = {}) => ({ bank: key, buy: 131.9, sell: 134.58, rate_date: "2026-12-26", read_at: "2026-12-26T14:00:00+00:00", ...more });
+const published = (more) => readRates({ generated_at: "2026-12-26T14:00:00+00:00", banks: [], ...more }, NOW);
 test("the sheet link is the bank's PDF when we have it, and its rate page when we don't", () => {
-  const h = { CITY: [{ date: "2026-12-26", time: "07:52:53", buy: 131.9, sell: 134.58 }] };
-  const read = (banks) => buildBanks({ banks }, h, NOW)[0].missed;
-  assert.equal(read([]), true); // failed this run: not the same as having no student rate
-  assert.equal(read([{ bank: "CITY" }]), false);
-  const kept = buildBanks({ banks: [], last_good: [{ bank: "CITY", rate_date: "2026-12-24", student: { rate: 134 } }] }, h, NOW)[0];
-  assert.equal(kept.missed, false);
-  assert.equal(kept.student.rate, 134);
-  assert.equal(new Date(kept.sheetDate).toISOString().slice(0, 10), "2026-12-24"); // its own date, not today's
-  const link = (source_url) => buildBanks({ banks: [{ bank: "CITY", source_url }] }, h, NOW)[0].sheetUrl;
+  const link = (source_url) => published({ banks: [entry("CITY", { source_url })] }).banks[0].sheetUrl;
   assert.equal(link("https://citybankplc.com/a.pdf"), "https://citybankplc.com/a.pdf");
   assert.equal(link(undefined), "https://www.citybankplc.com/exchange-rates");
   assert.equal(link("javascript:alert(1)"), "https://www.citybankplc.com/exchange-rates");
 });
-test("history keeps the last reading of each day and skips broken rows", () => {
-  const h = parseHistory("Date,Time,Currency,Buy,Sell\n2026-12-25,08:00:00,EUR,1,2\n2026-12-25,20:00:00,EUR,3,4\n2026-12-26,08:00:00,EUR,x,5\n");
-  assert.deepEqual(h, [{ date: "2026-12-25", time: "20:00:00", buy: 3, sell: 4 }]);
+test("a bank that failed this time keeps its last sheet, with that sheet's own date", () => {
+  const { banks } = published({ last_good: [entry("CITY", { rate_date: "2026-12-24", read_at: "2026-12-24T09:00:00+00:00", student: { rate: 134 } })] });
+  assert.equal(banks[0].student.rate, 134);
+  assert.equal(banks[0].late, true);
+  assert.equal(new Date(banks[0].sheetDate).toISOString().slice(0, 10), "2026-12-24");
+  assert.equal(new Date(banks[0].readAt).toISOString().slice(0, 10), "2026-12-24");
 });
-test("a bank missing from latest.json keeps its last good reading", () => {
-  const banks = buildBanks({ banks: [] }, { CITY: [{ date: "2026-12-26", time: "07:52:53", buy: 131.9, sell: 134.58 }] }, NOW);
-  assert.equal(banks[0].sell, 134.58);
-  assert.equal(banks[0].outOfDate, false);
+test("a bank without history still counts, and a bank without any rate is named as missing", () => {
+  const r = published({ banks: [entry("BRAC"), entry("CITY", { sell: null })] });
+  assert.deepEqual(r.banks.map((b) => b.key), ["BRAC"]);
+  assert.deepEqual(r.missing, ["City Bank", "Sonali Bank", "Prime Bank", "EBL"]);
+  assert.deepEqual(pastRates(r.banks[0], r.history, "send").points, [{ date: "2026-12-26", value: 134.58 }]);
+});
+test("an unreadable student rate isn't the same as having none", () => {
+  const missed = (student) => published({ banks: [entry("CITY")], history: { CITY: [["2026-12-25", 131, 134, student]] } }).banks[0].missed;
+  assert.equal(missed(134), true);
+  assert.equal(missed(null), false);
+});
+test("charts use student rates once there are enough, and normal ones before that", () => {
+  const days = (n) => Array.from({ length: 10 }, (_, i) => [`2026-12-${11 + i}`, 131, 135 + i / 10, i < n ? 134 : null]);
+  const past = (n, mode, student = { rate: 134 }) => { const r = published({ banks: [entry("CITY", { student })], history: { CITY: days(n) } }); return pastRates(r.banks[0], r.history, mode); };
+  assert.equal(past(10, "student").isStudent, true);
+  assert.equal(past(10, "student").points[9].value, 134);
+  assert.equal(past(2, "student").isStudent, false);
+  assert.equal(past(10, "student", null).isStudent, false);
+  assert.equal(past(10, "send").points[9].value, 135.9);
+  assert.equal(past(10, "back").points[9].value, 131);
+});
+test("dollar costs use the banks' rate, or the fixed one when there is none", () => {
+  const cost = (usd) => transferCost({ eur: 0, rate: 135, charges: [{ amount: 100, currency: "USD" }], usd }).total;
+  assert.equal(cost(126), 12600);
+  assert.equal(cost(null), 100 * REF_USD_BDT);
+});
+test("the usual gap at student rates compares student rates", () => {
+  const day = (sell, student) => [{ date: "2026-12-26", buy: 1, sell, student }];
+  const g = marketGap([bank("A", 1, 136, { student: { rate: 134 } }), bank("B", 1, 135)], { A: day(136, 134), B: day(135, null) }, "student");
+  assert.equal(g.usual, 1); assert.equal(g.level, "usual");
 });
 test("market gap ignores out-of-date banks", () => {
   const d = (sell) => [{ date: "2026-12-26", buy: 1, sell }];
@@ -99,12 +123,6 @@ test("forecast doesn't call a direction on a drift no bigger than normal daily m
   const city = days([135.3892, 135.4267, 134.8142, 134.8142, 134.0893, 134.0893, 134.0893, 133.9375, 134.3772, 134.497, 134.6134, 134.5758]);
   assert.equal(forecast(city).direction, "unclear");
 });
-test("BRAC's wrong December readings are skipped, its real ones kept", () => {
-  const days = [{ date: "2026-12-26", sell: 143.3802 }, { date: "2026-12-27", sell: 135.4858 }];
-  assert.deepEqual(dropBadReadings("BRAC", days).map((d) => d.date), ["2026-12-27"]);
-  assert.equal(dropBadReadings("CITY", days).length, 2);
-});
-
 test("amounts are read the way people type them", () => {
   const read = { "12,131": 12131, "12.131": 12131, "1.212.131": 1212131, "12.5": 12.5, "0.125": 0.125, "১২,১৩১": 12131, "৭০০০": 7000, "€500": 500, "": 0, abc: 0 };
   for (const [typed, value] of Object.entries(read)) assert.equal(parseAmount(typed), value, typed);

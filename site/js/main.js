@@ -1,7 +1,7 @@
 import { DEFAULT_AMOUNT_EUR, HISTORY_DAYS } from "./config.js";
 import { loadRates } from "./dataLoader.js";
-import { isOutOfDate, rankBanks, rateFor, hasStudentRate, marketGap, forecast } from "./calculations.js";
-import { taka, euro, day, dayOf, clock, parseAmount, chips, store, sheetLink } from "./format.js";
+import { isOutOfDate, rankBanks, rateFor, hasStudentRate, pastRates, marketGap, forecast } from "./calculations.js";
+import { taka, euro, day, dayOf, clock, parseAmount, chips, store, sheetLink, listOf } from "./format.js";
 import { drawHistory, drawForecast } from "./charts.js";
 import { renderStudent, wireStudent } from "./student.js";
 import { vessel } from "./art.js";
@@ -17,7 +17,8 @@ const rateKind = () => (ui.mode === "back" ? "back" : ui.kind === "normal" ? "se
 const kindName = (bank) => (ui.mode === "back" ? "Normal buying rate" : rateKind() === "student" && hasStudentRate(bank) ? "Student rate" : "Normal rate");
 const sheetDay = (bank) => (bank.sheetDate ? day(bank.sheetDate) : null);
 const amount = () => parseAmount($("amt").value);
-const seriesFor = (key) => data.history[key].map((d) => ({ date: d.date, value: ui.mode === "send" ? d.sell : d.buy }));
+const pastOf = (bank) => pastRates(bank, data.history, rateKind());
+const pastName = (isStudent) => (ui.mode === "back" ? "normal buying" : isStudent ? "student" : "normal");
 // Redraw a chart only when what it shows has changed, so typing doesn't restart its animation.
 const changed = (name, key) => ui.drawn[name] !== key && ((ui.drawn[name] = key), true);
 
@@ -30,10 +31,12 @@ function renderHero(ranked) {
   const when = `updated ${day(data.generatedAt)} at ${clock(data.generatedAt)}, Dhaka time.`;
   $("kind").hidden = !send;
   $("kind").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kind === (ui.kind === "normal" ? "normal" : "student")));
-  $("older").hidden = true;
+  const warnings = data.missing?.length ? [`We have no rates for ${listOf(data.missing)} right now, so this only compares the others.`] : [];
   $("fine").textContent = `${data.saved ? "Saved copy of rates" : "Rates"} ${when}`;
   $("stampt").textContent = `Rates updated ${day(data.generatedAt, { day: "numeric", month: "long", year: "numeric" })}.`;
+  const warn = () => { $("older").hidden = !warnings.length; $("older").textContent = warnings.join(" "); };
   if (!best) {
+    warn();
     $("save").textContent = $("cargo-t").textContent = $("cargo-e").textContent = $("pigt").textContent = ""; $("tot").textContent = "৳?";
     $("now").textContent = "Every rate sheet we have is out of date.";
     $("win").textContent = "We can't recommend a bank until a newer sheet arrives.";
@@ -43,10 +46,8 @@ function renderHero(ranked) {
   $("fine").innerHTML = `${kindName(best)} from the bank's own sheet${sheetDay(best) ? " of " + sheetDay(best) : ""}, before bank charges.<br>${data.saved ? "Saved copy," : "We last looked"} ${day(data.generatedAt)} at ${clock(data.generatedAt)}, Dhaka time.`;
   // A cheap rate can simply be an old one, so say when the winner's sheet lags behind the others.
   const newest = Math.max(...fresh.map((b) => b.sheetDate ?? 0));
-  if (best.sheetDate && newest - best.sheetDate >= 2 * 864e5) {
-    $("older").hidden = false;
-    $("older").textContent = `${best.name}'s newest sheet is from ${sheetDay(best)}, older than the others. Ask for today's rate before you decide.`;
-  }
+  if (best.sheetDate && newest - best.sheetDate >= 2 * 864e5) warnings.push(`${best.name}'s newest sheet is from ${sheetDay(best)}, older than the others. Ask for today's rate before you decide.`);
+  warn();
   $("now").innerHTML = `<span class="hl">${sheetLink(best)}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro<small>${send ? (rateKind() !== "student" ? "normal rate, without a student file" : hasStudentRate(best) ? "with a student file" : "normal rate, no student rate found") : "normal rate for euro coming in"}</small>`;
   $("win").innerHTML = send ? `At <strong>${sheetLink(best)}</strong> that costs` : `<strong>${sheetLink(best)}</strong> would pay you`;
   $("tot").textContent = taka(Math.round(eur * rate));
@@ -105,15 +106,15 @@ function stopSwim() {
 }
 
 // The best bank whose recent record is long enough to draw.
-const withHistory = (ranked) => ranked.find((b) => !b.outOfDate && forecast(seriesFor(b.key))) ?? ranked[0];
+const withHistory = (ranked) => ranked.find((b) => !b.outOfDate && forecast(pastOf(b).points)) ?? ranked[0];
 
 function renderHistory(ranked) {
   ui.historyBank ??= withHistory(ranked).key;
   const send = ui.mode === "send";
   $("hh").textContent = send ? "Low water, cheap euro" : "High water, better pay";
-  const bank = ranked.find((b) => b.key === ui.historyBank), points = seriesFor(bank.key).slice(-HISTORY_DAYS), v = points.map((p) => p.value);
-  $("hp").textContent = `The river is ${bank.name}'s ${send ? "normal" : "normal buying"} rate over its last ${points.length} days on record. Every duckling is one day. Tap one and the mother duck swims there to read it.${Date.parse(points.at(-1).date) - Date.parse(points[0].date) >= points.length * 864e5 ? " Wide stretches are days we couldn't read." : ""}${rateKind() === "student" ? " Banks' past student rates aren't on record yet." : ""}`;
-  if (changed("history", bank.key + ui.mode + data.generatedAt + $("chart").clientWidth)) {
+  const bank = ranked.find((b) => b.key === ui.historyBank), past = pastOf(bank), points = past.points.slice(-HISTORY_DAYS), v = points.map((p) => p.value);
+  $("hp").textContent = `The river is ${bank.name}'s ${pastName(past.isStudent)} rate over its last ${points.length === 1 ? "day" : points.length + " days"} on record. Every duckling is one day. Tap one and the mother duck swims there to read it.${Date.parse(points.at(-1).date) - Date.parse(points[0].date) >= points.length * 864e5 ? " Wide stretches are days we couldn't read." : ""}${rateKind() === "student" && !past.isStudent ? ` We don't have enough of ${bank.name}'s past student rates to show those.` : ""}`;
+  if (changed("history", bank.key + rateKind() + data.generatedAt + $("chart").clientWidth)) {
     chips($("hb"), ranked, bank.key, (key) => { ui.historyBank = key; render(); });
     stopSwim();
     ui.swim = drawHistory($("chart"), points, v.indexOf(send ? Math.min(...v) : Math.max(...v)), send ? "cheapest" : "best");
@@ -123,26 +124,26 @@ function renderHistory(ranked) {
   ui.signs["#history"] = bank.outOfDate ? "old sheet" : size < 0.005 ? "no change" : `${taka(size, 2)} ${diff < 0 ? "cheaper" : "dearer"}`;
   $("say").textContent = bank.outOfDate ? `${bank.name}'s sheet is out of date, so don't read anything into this line.`
     : size < 0.005 ? `${bank.name} ended the period exactly where it started.`
-    : `At the normal rate, a euro at ${bank.name} is ${taka(size, 2)} ${diff < 0 ? "cheaper" : "dearer"} than it was on ${dayOf(points[0].date)}.${amount() ? ` On ${euro(amount())} that's ${taka(Math.round(size * amount()))}.` : ""}`;
+    : `At the ${pastName(past.isStudent)} rate, a euro at ${bank.name} is ${taka(size, 2)} ${diff < 0 ? "cheaper" : "dearer"} than it was on ${dayOf(points[0].date)}.${amount() ? ` On ${euro(amount())} that's ${taka(Math.round(size * amount()))}.` : ""}`;
 }
 
 function renderAhead(ranked) {
   const fresh = ranked.filter((b) => !b.outOfDate), send = ui.mode === "send";
   if (!fresh.length) { ui.signs["#wait"] = "old sheets"; $("ahead").innerHTML = ""; $("verdict").textContent = "We need a fresh rate sheet before looking ahead."; return; }
   if (!fresh.some((b) => b.key === ui.aheadBank)) ui.aheadBank = withHistory(fresh).key;
-  const bank = fresh.find((b) => b.key === ui.aheadBank), f = forecast(seriesFor(bank.key));
-  if (changed("ahead", bank.key + ui.mode + data.generatedAt + $("ahead").clientWidth)) {
+  const bank = fresh.find((b) => b.key === ui.aheadBank), past = pastOf(bank), f = forecast(past.points);
+  if (changed("ahead", bank.key + rateKind() + data.generatedAt + $("ahead").clientWidth)) {
     chips($("fb"), fresh, bank.key, (key) => { ui.aheadBank = key; render(); });
     if (f) drawForecast($("ahead"), f); else $("ahead").innerHTML = "";
   }
   ui.signs["#wait"] = !f ? "not enough days yet" : { up: "euro climbing", down: "euro falling", unclear: "no clear direction" }[f.direction];
   if (!f) { $("verdict").textContent = `Not enough history at ${bank.name} to look ahead yet.`; return; }
   const end = f.points[f.points.length - 1], money = taka(Math.round(Math.abs(f.change) * amount()));
-  $("ahead").setAttribute("aria-label", `${bank.name}: ${f.recent[f.recent.length - 1].value.toFixed(2)} now, about ${end.value.toFixed(2)} by ${dayOf(end.date)}, likely between ${end.low.toFixed(2)} and ${end.high.toFixed(2)}`);
+  $("ahead").setAttribute("aria-label", `${bank.name}, ${pastName(past.isStudent)} rate: ${f.recent[f.recent.length - 1].value.toFixed(2)} now, about ${end.value.toFixed(2)} by ${dayOf(end.date)}, likely between ${end.low.toFixed(2)} and ${end.high.toFixed(2)}`);
   const waitingHelps = send ? f.direction === "down" : f.direction === "up";
   $("verdict").textContent = f.direction === "unclear"
-    ? `No clear direction at ${bank.name}. By ${dayOf(end.date)} it could be anywhere from ${taka(end.low, 2)} to ${taka(end.high, 2)}, so pick the day that suits you.`
-    : `${bank.name} has been ${f.direction === "up" ? "climbing" : "falling"}. If that carries on, waiting until ${dayOf(end.date)} could ${waitingHelps ? "save" : "cost"} you about ${money}. Rates often break a run like this, so treat it as a hint.`;
+    ? `No clear direction in ${bank.name}'s ${pastName(past.isStudent)} rate. By ${dayOf(end.date)} it could be anywhere from ${taka(end.low, 2)} to ${taka(end.high, 2)}, so pick the day that suits you.`
+    : `${bank.name}'s ${pastName(past.isStudent)} rate has been ${f.direction === "up" ? "climbing" : "falling"}. If that carries on, waiting until ${dayOf(end.date)} could ${waitingHelps ? "save" : "cost"} you about ${money}. Rates often break a run like this, so treat it as a hint.`;
 }
 
 function renderGap() {
@@ -163,7 +164,7 @@ function render() {
   if (!data) return;
   const ranked = rankBanks(data.banks, rateKind());
   renderHero(ranked); renderBoard(ranked); renderHistory(ranked); renderAhead(ranked); renderGap();
-  renderStudent(data.banks, amount());
+  renderStudent(data.banks, amount(), data.usd);
   ui.signs["#rates"] = ranked[0].outOfDate ? "old sheets" : `${ranked[0].name} leads`;
   ui.signs["#top"] = amount() ? $("tot").textContent : "type an amount";
   signs();

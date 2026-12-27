@@ -18,11 +18,18 @@ Every rate comes from the bank's own published exchange rate sheet or rate page.
 
 ## How often
 
-The reading job is scheduled every hour. GitHub, which runs it, skips many scheduled runs, so in practice it was four or five times a day in late December 2026. The site shows the time of the last reading, in Dhaka time.
+The reading job is scheduled twice an hour. GitHub, which runs it, skips many scheduled runs, so expect several readings a day. The site shows the time of the last reading, in Dhaka time.
 
 ## When a rate is not trusted
 
-- A reading is rejected if it is outside ৳100 to ৳200, if selling is below buying, or if the two are more than ৳10 apart.
+A reading is held back, and the bank's last good one stays, when:
+
+- it is outside ৳100 to ৳200, selling is below buying, or the two are more than ৳10 apart
+- its sheet is more than 7 days old, or older than the sheet we already have
+- it is more than 2.5% away from the middle of the other banks. Correct rates in our record were never more than 1.3% away
+
+Besides that:
+
 - A bank is not ranked if we haven't managed to read it for more than 4 days, or if its sheet is more than 7 days old.
 - If the cheapest bank's sheet is at least two days older than the newest one, the page tells you to ask for today's rate.
 
@@ -32,4 +39,4 @@ Some bank websites turn away the computer a run happens to land on. City Bank an
 
 ## A known mistake
 
-From 15 to 27 December 2026 an old BRAC Bank sheet, from October 2025, was read as if it were current. The cause is fixed. The wrong readings are still in the history file, and the website and the bot skip them.
+From 15 to 27 December 2026 an old BRAC Bank sheet, from October 2025, was read as if it were current. The cause is fixed. The wrong readings have been taken out of the history file, and the checks above would now stop such a sheet.

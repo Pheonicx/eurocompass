@@ -23,18 +23,16 @@ Try one bank without saving anything:
 python -c "from collectors import prime; print(prime.get_rate())"
 ```
 
-`python main.py` does the full run. **It also uploads the results to GitHub**, so it needs the settings below and writes to whichever repository they name. Use your own fork.
+`python main.py` does the full run. It changes the files in `exports/` and `history/` on your computer and uploads nothing. Undo it with `git checkout exports history`.
 
 ## Settings
 
-Copy `.env.example` to `.env`. Never commit `.env`.
+Only the warning in `scripts/check_bank_staleness.py` needs these, as environment variables. Never commit them.
 
 | Name | What it is |
 |---|---|
-| `GITHUB_TOKEN` | A token that may write to the repository |
-| `GITHUB_USERNAME`, `GITHUB_REPO` | Which repository to write to |
-| `TELEGRAM_BOT_TOKEN` | The bot's token, for the report and the warnings |
-| `TELEGRAM_CHAT_ID` | Who gets them |
+| `TELEGRAM_BOT_TOKEN` | The bot's token |
+| `TELEGRAM_CHAT_ID` | Who gets the warning |
 
 On GitHub the same values are repository secrets whose names start with `EUROCOMPASS_`.
 
@@ -46,26 +44,24 @@ npm ci
 npx wrangler dev       # try it locally
 ```
 
-The bot's token is a Cloudflare secret, set with `npx wrangler secret put TELEGRAM_BOT_TOKEN`.
+The bot's token is a Cloudflare secret, set with `npx wrangler secret put TELEGRAM_BOT_TOKEN`. `OWNER_ID` is set the same way: it is the chat that gets the morning report.
 
 Cloudflare puts the bot live by itself when `worker/telegram-worker/` or `site/js/` changes on `main`. It watches `site/js/` because the bot carries a copy of the website's charges and calculations.
 
 ## Tests
 
 ```bash
-node --test "tests/site/*.test.mjs"
-node --test "tests/bot/*.test.mjs"
-node --test "tests/docs/*.test.mjs"
-python -m unittest discover -s tests/collectors
+node --test "tests/**/*.test.mjs"
+pip install pytest && python -m pytest tests/collectors
 ```
 
 The Node tests need Node 22 and no packages.
 
 ## Common changes
 
-- **A charge or a paper changed:** edit `STUDENT_FILE` in `site/js/config.js` and note the source and its date in the comment above it.
+- **A charge or a paper changed:** edit `STUDENT_FILE` in `site/js/config.js`, note the source in the comment above it, and set `checked` to this month.
 - **A bank changed its website:** fix its file in `collectors/`, and add the case to `tests/collectors/`.
-- **A new bank:** start from `collectors/template.py`, add it to `config/banks.py`, then to `BANKS`, `BANK_PAGES` and `STUDENT_FILE` in `site/js/config.js`.
+- **A new bank:** copy `collectors/prime.py`, the simplest one, add it to `config/banks.py`, then to `BANKS`, `BANK_PAGES` and `STUDENT_FILE` in `site/js/config.js`.
 
 ## Changing this wiki
 

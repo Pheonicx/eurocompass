@@ -1,237 +1,87 @@
-from statistics import mean
+"""Reads every bank once and updates exports/ and history/. Saving them to GitHub is the workflow's job."""
+import sys
+from datetime import datetime, timedelta, timezone
 
 from rich.console import Console
 from rich.table import Table
-from rich.panel import Panel
-from dotenv import load_dotenv
 
 from config.banks import BANKS
-from utils.csv_handler import save_rate
-from utils.exporter import export_csv, export_json
-from utils.history_sync import sync_history, sync_latest
-from utils.history_restore import restore_history
-from utils.rate_validator import is_plausible_rate
 from utils import collector_status
-
-
-def _date_cell(rate):
-    """
-    Formats the Rate Date column: shows the date the bank's PDF is
-    actually for, and flags it clearly when it isn't today's rate.
-    """
-    rate_date = rate.get("rate_date") if rate else None
-
-    if not rate_date:
-        return "-"
-
-    if rate.get("is_stale"):
-        return f"[yellow]{rate_date} (stale)[/yellow]"
-
-    return rate_date
-
-load_dotenv()
+from utils.checks import drop_odd_dollars, problem, recent
+from utils.exporter import export_json, previous_entries
+from utils.history import recent_days, save_rate, student_of
 
 console = Console()
 
 
-def main():
+def name_of(collector):
+    return collector.__name__.split(".")[-1].upper()
 
-    # Restore previous history before collecting new data
-    restore_history()
 
-    console.print(
-        Panel.fit(
-            "[bold cyan]🧭 EuroCompass[/bold cyan]\n"
-            "EUR Exchange Rate Intelligence for Bangladesh",
-            border_style="cyan",
-        )
-    )
+def ask(collector):
+    """Returns (rate, reason). One bank's trouble never stops the others."""
+    try:
+        rate = collector.get_rate()
+    except Exception as e:
+        return None, f"{type(e).__name__}: {e}"
+    if rate:
+        return rate, None
+    reason = getattr(collector, "get_last_error", lambda: None)()
+    return None, reason or "The collector found no rate"
 
-    table = Table(show_header=True, header_style="bold green")
 
-    table.add_column("Bank", style="cyan", justify="center")
-    table.add_column("Currency", justify="center")
-    table.add_column("Buy", justify="right")
-    table.add_column("Sell", justify="right")
-    table.add_column("Rate Date", justify="center")
-    table.add_column("Status", justify="center")
+def check(outcomes, previous, today):
+    """Turns every reading that can't be trusted into a failure."""
+    read = {bank: rate for bank, (rate, _) in outcomes.items() if rate}
+    checked = {}
+    for bank, (rate, reason) in outcomes.items():
+        if rate:
+            others = [r["sell"] for b, r in read.items() if b != bank and r.get("sell")]
+            if len(others) < 2:
+                missing = [e for b, e in previous.items() if b != bank and b not in read]
+                others += [e["sell"] for e in recent(missing, today)]
+            odd = problem(rate, others, previous.get(bank), today)
+            if odd:
+                rate, reason = None, f"Held back: {odd}"
+        checked[bank] = (rate, reason)
+    drop_odd_dollars([rate for rate, _ in checked.values() if rate])
+    return checked
 
-    results = []
 
-    for collector in BANKS:
-
-        try:
-
-            rate = collector.get_rate()
-
-            rejected = False
-
-            if rate:
-
-                valid, reason = is_plausible_rate(rate)
-
-                if not valid:
-
-                    console.print(
-                        f"[red]{rate['bank']} REJECTED: {reason}[/red]"
-                    )
-
-                    table.add_row(
-                        rate["bank"],
-                        rate.get("currency", "-"),
-                        f'{rate["buy"]:.4f}' if rate.get("buy") is not None else "-",
-                        f'{rate["sell"]:.4f}' if rate.get("sell") is not None else "-",
-                        _date_cell(rate),
-                        "[red]REJECTED[/red]",
-                    )
-
-                    collector_status.record(rate["bank"], ok=False, reason=f"Rejected: {reason}")
-
-                    rate = None
-                    rejected = True
-
-            if rate:
-
-                save_rate(rate)
-
-                results.append(rate)
-
-                table.add_row(
-                    rate["bank"],
-                    rate["currency"],
-                    f'{rate["buy"]:.4f}',
-                    f'{rate["sell"]:.4f}',
-                    _date_cell(rate),
-                    "[green]OK[/green]",
-                )
-
-                collector_status.record(rate["bank"], ok=True, buy=rate["buy"], sell=rate["sell"])
-
-            elif not rejected:
-
-                bank_name = collector.__name__.split(".")[-1].upper()
-
-                table.add_row(
-                    bank_name,
-                    "-",
-                    "-",
-                    "-",
-                    "-",
-                    "[red]FAILED[/red]",
-                )
-
-                specific_reason = None
-                if hasattr(collector, "get_last_error"):
-                    specific_reason = collector.get_last_error()
-
-                collector_status.record(
-                    bank_name,
-                    ok=False,
-                    reason=specific_reason or "Collector returned no data",
-                )
-
-        except Exception as e:
-
-            bank_name = collector.__name__.split(".")[-1].upper()
-
-            table.add_row(
-                bank_name,
-                "-",
-                "-",
-                "-",
-                "-",
-                "[red]ERROR[/red]",
-            )
-
-            collector_status.record(bank_name, ok=False, reason=str(e))
-
-            console.print(f"[red]{e}[/red]")
-
+def show(outcomes):
+    table = Table(header_style="bold green")
+    for column in ("Bank", "Buy", "Sell", "Student", "Dollar", "Sheet", "Result"):
+        table.add_column(column)
+    for bank, (rate, reason) in outcomes.items():
+        if rate:
+            student, usd = student_of(rate), rate.get("usd")
+            table.add_row(bank, str(rate["buy"]), str(rate["sell"]), str(student or "-"), str(usd["sell"]) if usd else "-", rate.get("rate_date") or "-", "[green]OK[/green]")
+        else:
+            table.add_row(bank, "-", "-", "-", "-", "-", "[red]FAILED[/red]")
+            console.print(f"{bank}: {reason}", style="red", markup=False)
     console.print(table)
 
-    collector_status.sync()
+
+def main():
+    now = datetime.now(timezone.utc)
+    today = (now + timedelta(hours=6)).date()  # Dhaka
+    previous = previous_entries()
+
+    outcomes = check({name_of(c): ask(c) for c in BANKS}, previous, today)
+    results = [rate for rate, _ in outcomes.values() if rate]
+    show(outcomes)
+    collector_status.record(outcomes, now)
 
     if not results:
-        console.print("\n[bold red]No bank data collected.[/bold red]")
-        return
+        console.print("No bank could be read, so the last rates stay as they are.", style="bold red")
+        return 1
 
-    best_buy = min(results, key=lambda x: x["buy"])
-    highest_buy = max(results, key=lambda x: x["buy"])
-
-    best_sell = min(results, key=lambda x: x["sell"])
-    highest_sell = max(results, key=lambda x: x["sell"])
-
-    avg_buy = mean(r["buy"] for r in results)
-    avg_sell = mean(r["sell"] for r in results)
-
-    summary = {
-        "banks_processed": len(results),
-        "lowest_buy": {
-            "bank": best_buy["bank"],
-            "value": best_buy["buy"],
-        },
-        "highest_buy": {
-            "bank": highest_buy["bank"],
-            "value": highest_buy["buy"],
-        },
-        "lowest_sell": {
-            "bank": best_sell["bank"],
-            "value": best_sell["sell"],
-        },
-        "highest_sell": {
-            "bank": highest_sell["bank"],
-            "value": highest_sell["sell"],
-        },
-        "average_buy": avg_buy,
-        "average_sell": avg_sell,
-    }
-
-    export_json(results, summary)
-    export_csv(results)
-
-    sync_latest()
-    sync_history()
-
-    stats = Table(show_header=False)
-
-    stats.add_column(style="bold cyan")
-    stats.add_column()
-
-    stats.add_row("Banks Processed", str(len(results)))
-    stats.add_row(
-        "Lowest Buy",
-        f'{best_buy["bank"]} ({best_buy["buy"]:.4f})',
-    )
-    stats.add_row(
-        "Highest Buy",
-        f'{highest_buy["bank"]} ({highest_buy["buy"]:.4f})',
-    )
-    stats.add_row(
-        "Lowest Sell",
-        f'{best_sell["bank"]} ({best_sell["sell"]:.4f})',
-    )
-    stats.add_row(
-        "Highest Sell",
-        f'{highest_sell["bank"]} ({highest_sell["sell"]:.4f})',
-    )
-    stats.add_row(
-        "Average Buy",
-        f"{avg_buy:.4f}",
-    )
-    stats.add_row(
-        "Average Sell",
-        f"{avg_sell:.4f}",
-    )
-
-    console.print()
-    console.print(
-        Panel.fit(
-            stats,
-            title="Market Statistics",
-            border_style="green",
-        )
-    )
+    for rate in results:
+        rate["read_at"] = now.isoformat()
+        save_rate(rate, now)
+    export_json(results, previous, {bank: recent_days(bank, now) for bank in outcomes}, now)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

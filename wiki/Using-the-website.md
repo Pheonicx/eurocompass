@@ -13,7 +13,7 @@ The bank can change when you switch between student and normal, so pick the one 
 
 **Today's boat race.** Each bank is a boat. The better its rate, the further ahead it is. Tap a bank's name to open its official rate sheet.
 
-**Last 10 days.** The water level is the bank's normal rate, day by day. Past student rates are not on record.
+**Last 10 days.** The water level is the bank's rate, day by day. It shows the student rate when you compare student rates and the bank has one, and the normal rate otherwise.
 
 **Send now or wait?** A straight line through the last two weeks, carried one week ahead, with a range around it. It knows nothing about news, holidays or central bank decisions, so don't miss a deadline because of it. If the range is too wide to tell, the page says there is no clear direction.
 
@@ -23,5 +23,7 @@ The bank can change when you switch between student and normal, so pick the one 
 
 - Totals at the top are before bank charges. The student file section adds them.
 - A bank whose sheet is too old stays tied up at the shore and is not ranked.
+- If we have no rate at all for a bank, the page names it, because the comparison is then incomplete.
+- Costs you add in dollars use the middle of the banks' own dollar rates.
 - Your ticked papers and changed charges are kept in your own browser. There is no account.
 - The sun or moon in the corner switches between day and night. The button at the bottom of the first screen pauses the animation.
