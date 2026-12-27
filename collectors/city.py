@@ -10,6 +10,7 @@ from utils.pdf_utils import (
     find_student_rate,
     is_plausible_student_rate,
     is_stale,
+    parse_date_loose,
 )
 from utils.city_api import get_exchange_rates, get_last_api_error
 
@@ -19,6 +20,20 @@ EXCHANGE_RATES_PAGE = "https://www.citybankplc.com/exchange-rates"
 # reason to collector_status.json instead of a generic "no data" — no
 # need to dig through GitHub Actions logs to find out why City failed.
 _last_error = None
+
+# Date printed in the title of the sheet the browser step picked.
+_sheet_date = None
+
+
+def sheet_date_from_page(html, pdf_url):
+    """
+    City's PDF names are just numbers, and the first date inside the PDF is
+    from an old notice (31 Dec 2024), not the sheet's own. The list on the
+    page titles every sheet with its real date, so read it from there.
+    """
+    text = html.replace('\\"', '"').replace("\\/", "/")
+    match = re.search(r'"title":"([^"]*)","file":"' + re.escape(pdf_url) + '"', text)
+    return parse_date_loose(match.group(1)) if match else None
 
 
 def get_last_error():
@@ -95,6 +110,9 @@ def _get_latest_pdf_via_browser():
     JavaScript actually run and populate the reports list, the same way
     a person's browser does.
     """
+    global _sheet_date
+    _sheet_date = None
+
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -206,6 +224,7 @@ def _get_latest_pdf_via_browser():
                     html = page.content()
                     found = re.findall(city_pdf_pattern, html)
                     if found:
+                        _sheet_date = sheet_date_from_page(html, found[0])
                         browser.close()
                         return found[0]  # the data lists newest first, confirmed against real content
                     page.wait_for_timeout(2000)
@@ -284,7 +303,7 @@ def _get_rate_via_pdf():
 
     text = extract_text_from_pdf(pdf_bytes)
 
-    rate_date = extract_rate_date(text, filename_hint=pdf_url)
+    rate_date = _sheet_date or extract_rate_date(text, filename_hint=pdf_url)
     student = find_student_rate(text, "EUR")
 
     tables = extract_tables_from_pdf(pdf_bytes)
@@ -408,7 +427,7 @@ def get_rates(currencies=("EUR", "USD")):
 
         text = extract_text_from_pdf(pdf_bytes)
         tables = extract_tables_from_pdf(pdf_bytes)
-        rate_date = extract_rate_date(text, filename_hint=pdf_url)
+        rate_date = _sheet_date or extract_rate_date(text, filename_hint=pdf_url)
 
         results = []
         for currency in currencies:

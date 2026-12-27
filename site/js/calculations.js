@@ -1,156 +1,103 @@
-import { REF_USD_BDT, FORECAST_HISTORY_DAYS, FORECAST_AHEAD_DAYS, FORECAST_MIN_POINTS } from './config.js';
+// Every sum on the site happens here. No DOM access, so it can be tested with node.
+//
+// Direction matters:
+//   mode "send": you buy euros, so you pay the bank's TT selling rate and the LOWEST rate is best.
+//   mode "back": you sell euros, so you get the bank's TT buying rate and the HIGHEST rate is best.
 
-export function activeRate(state, b) {
-  return state.mode === 'buy' ? b.sell : b.buy;
+import {
+  REF_USD_BDT, MAX_DAYS_SINCE_READ, MAX_SHEET_AGE_DAYS,
+  FORECAST_HISTORY_DAYS, FORECAST_AHEAD_DAYS, FORECAST_MIN_POINTS,
+} from "./config.js";
+
+const DAY = 864e5;
+
+export const rateFor = (bank, mode) => (mode === "send" ? bank.sell : bank.buy);
+
+// The collectors publish a student rate either as {rate} or as {buy, sell}.
+export function studentRate(bank) {
+  return bank.student?.rate ?? bank.student?.sell ?? bank.sell;
 }
 
-// The rate the calculator should actually use for a bank: its student
-// file rate, if the toggle is on and that bank publishes one, otherwise
-// its normal rate. Student rates only make sense for sending money
-// (buy mode) — an education remittance context — so the toggle has no
-// effect in sell mode even if left on.
-export function effectiveRate(state, b) {
-  if (state.useStudentRate && state.mode === 'buy' && b.student) {
-    if (b.student.rate !== undefined) return b.student.rate;
-    if (b.student.sell !== undefined) return b.student.sell;
-  }
-  if (state.useStudentRate && state.mode === 'sell' && b.student && b.student.buy !== undefined) {
-    return b.student.buy;
-  }
-  return activeRate(state, b);
+export function isOutOfDate(bank, now) {
+  if (now - bank.readAt > MAX_DAYS_SINCE_READ * DAY) return true;
+  return Boolean(bank.sheetDate) && now - bank.sheetDate > MAX_SHEET_AGE_DAYS * DAY;
 }
 
-export function usingStudentRate(state, b) {
-  return effectiveRate(state, b) !== activeRate(state, b);
+// Fresh banks, best first, then the out-of-date ones.
+export function rankBanks(banks, mode) {
+  const by = mode === "send" ? (a, b) => a.sell - b.sell : (a, b) => b.buy - a.buy;
+  return [...banks].sort((a, b) => a.outOfDate - b.outOfDate || by(a, b));
 }
 
-export function rankedBanks(state) {
-  return [...state.banks].sort((a, b) =>
-    state.mode === 'buy' ? a.sell - b.sell : b.buy - a.buy
-  );
+export function chargeInBDT(charge, rate) {
+  const amount = Number(charge.amount) || 0;
+  if (charge.currency === "EUR") return amount * rate;
+  if (charge.currency === "USD") return amount * REF_USD_BDT;
+  return amount;
 }
 
-// Same idea as rankedBanks, but ranks by whatever rate the calculator
-// is actually going to use (student or normal) — so the "recommended
-// bank" reflects reality when the student toggle changes who's cheapest.
-export function rankedBanksForCalculator(state) {
-  return [...state.banks].sort((a, b) =>
-    state.mode === 'buy'
-      ? effectiveRate(state, a) - effectiveRate(state, b)
-      : effectiveRate(state, b) - effectiveRate(state, a)
-  );
+// Full taka cost of sending `eur`. vat = { percent, basis: "charges" | "transfer" }.
+export function transferCost({ eur, rate, charges = [], vat = { percent: 0, basis: "charges" } }) {
+  const exchange = eur * rate;
+  const flat = charges.reduce((sum, c) => sum + chargeInBDT(c, rate), 0);
+  const tax = ((Number(vat.percent) || 0) / 100) * (vat.basis === "transfer" ? exchange : flat);
+  return { exchange, charges: flat, vat: tax, total: exchange + flat + tax };
 }
 
-// Converts an amount typed in EUR, BDT, or USD into an EUR-equivalent
-// amount, using the given bank's own rate for the EUR<->BDT leg.
-export function toEURAmount(amount, currency, rate) {
-  if (currency === 'EUR') return amount;
-  if (currency === 'BDT') return amount / rate;
-  // USD -> BDT (reference rate) -> EUR (this bank's rate)
-  return (amount * REF_USD_BDT) / rate;
-}
+const spreadOf = (values) => Math.max(...values) - Math.min(...values);
 
-function flatFeesBDT(state, rate) {
-  return state.fees.reduce((sum, f) => {
-    const amt = parseFloat(f.amount) || 0;
-    if (f.currency === 'BDT') return sum + amt;
-    if (f.currency === 'EUR') return sum + amt * rate;
-    return sum + amt * REF_USD_BDT;
-  }, 0);
-}
-
-function vatBDT(state, rate, baseBDT, flatFeesTotalBDT) {
-  const pct = (parseFloat(state.vat.percent) || 0) / 100;
-  const basisAmount = state.vat.basis === 'transfer' ? baseBDT : flatFeesTotalBDT;
-  return basisAmount * pct;
-}
-
-export function feeTotalBDT(state, rate, baseBDT) {
-  const flat = flatFeesBDT(state, rate);
-  const vat = vatBDT(state, rate, baseBDT, flat);
-  return { flat, vat, total: flat + vat };
-}
-
-export function computeForBank(state, b, amountEUR) {
-  const rate = effectiveRate(state, b);
-  const baseBDT = amountEUR * rate;
-  const fees = feeTotalBDT(state, rate, baseBDT);
-  const totalBDT = state.mode === 'buy' ? baseBDT + fees.total : baseBDT - fees.total;
-  const totalEUR = totalBDT / rate;
-  return { rate, baseBDT, feesBDT: fees.total, feesFlat: fees.flat, feesVat: fees.vat, totalBDT, totalEUR, usedStudentRate: usingStudentRate(state, b) };
-}
-
-export function computeMarketIntelligence(state) {
-  const activeVals = state.banks.map(b => activeRate(state, b));
-  const todaySpread = Math.max(...activeVals) - Math.min(...activeVals);
-
-  const histSource = state.mode === 'buy' ? state.sellHistByBank : state.buyHistByBank;
-  const dateSet = new Set();
-  state.banks.forEach(b => (histSource[b.key] || []).forEach(d => dateSet.add(d.date)));
-  const dates = [...dateSet].sort().slice(-7);
-  const spreadsByDate = dates.map(date => {
-    const vals = state.banks.map(b => {
-      const rec = (histSource[b.key] || []).find(d => d.date === date);
-      return rec ? rec.value : null;
-    }).filter(v => v !== null);
-    if (vals.length < 2) return null;
-    return Math.max(...vals) - Math.min(...vals);
-  }).filter(v => v !== null);
-  const avgSpread = spreadsByDate.length ? spreadsByDate.reduce((a, b) => a + b, 0) / spreadsByDate.length : todaySpread;
-
-  const ratio = avgSpread > 0 ? (todaySpread - avgSpread) / avgSpread : 0;
-  const opportunityScore = Math.max(5, Math.min(95, Math.round(50 + ratio * 50)));
-
-  let health, healthClass;
-  if (todaySpread > avgSpread * 1.15) { health = 'Favorable'; healthClass = 'favorable'; }
-  else if (todaySpread < avgSpread * 0.85) { health = 'Tight'; healthClass = 'tight'; }
-  else { health = 'Normal'; healthClass = 'normal'; }
-
-  const banksProcessed = state.summary ? state.summary.banks_processed : state.banks.length;
-  const confidence = Math.round((banksProcessed / 5) * 100);
-
-  return { todaySpread, avgSpread, opportunityScore, health, healthClass, confidence, hasHistory: spreadsByDate.length > 0 };
-}
-
-// --- Forecast: simple linear regression over recent history ---
-
-function linearRegression(points) {
-  // points: [{x, y}]. Returns {slope, intercept}.
-  const n = points.length;
-  const sumX = points.reduce((s, p) => s + p.x, 0);
-  const sumY = points.reduce((s, p) => s + p.y, 0);
-  const sumXY = points.reduce((s, p) => s + p.x * p.y, 0);
-  const sumXX = points.reduce((s, p) => s + p.x * p.x, 0);
-  const denom = (n * sumXX - sumX * sumX);
-  if (denom === 0) return { slope: 0, intercept: sumY / n };
-  const slope = (n * sumXY - sumX * sumY) / denom;
-  const intercept = (sumY - slope * sumX) / n;
-  return { slope, intercept };
-}
-
-// Returns null if there isn't enough history to forecast responsibly.
-export function buildForecast(state, bankKey) {
-  const histSource = state.mode === 'buy' ? state.sellHistByBank : state.buyHistByBank;
-  const series = (histSource[bankKey] || []).slice(-FORECAST_HISTORY_DAYS);
-  if (series.length < FORECAST_MIN_POINTS) return null;
-
-  const points = series.map((d, i) => ({ x: i, y: d.value }));
-  const { slope, intercept } = linearRegression(points);
-
-  const lastDate = new Date(series[series.length - 1].date + 'T00:00:00');
-  const forecastPoints = [];
-  for (let i = 1; i <= FORECAST_AHEAD_DAYS; i++) {
-    const x = points.length - 1 + i;
-    const y = slope * x + intercept;
-    const d = new Date(lastDate);
-    d.setDate(d.getDate() + i);
-    forecastPoints.push({ date: d, value: y });
-  }
-
+// How much picking the right bank matters today, compared with the last week.
+// 50 = as usual, higher = banks are further apart than usual.
+export function marketGap(banks, history, mode, days = 7) {
+  const fresh = banks.filter((b) => !b.outOfDate);
+  if (fresh.length < 2) return null;
+  const today = spreadOf(fresh.map((b) => rateFor(b, mode)));
+  const field = mode === "send" ? "sell" : "buy";
+  const dates = [...new Set(fresh.flatMap((b) => history[b.key].map((d) => d.date)))].sort().slice(-days);
+  // Only days when every fresh bank was read: a missing bank would fake a narrow gap.
+  const past = dates
+    .map((date) => fresh.map((b) => history[b.key].find((d) => d.date === date)?.[field]))
+    .filter((row) => row.every((v) => v !== undefined))
+    .map(spreadOf);
+  const usual = past.length ? past.reduce((a, b) => a + b, 0) / past.length : null;
+  const ratio = usual ? (today - usual) / usual : 0;
   return {
-    history: series,
-    forecast: forecastPoints,
-    slopePerDay: slope,
-    direction: slope > 0.005 ? 'rising' : slope < -0.005 ? 'falling' : 'flat',
+    today, usual, daysCompared: past.length,
+    score: Math.max(5, Math.min(95, Math.round(50 + ratio * 50))),
+    level: ratio > 0.15 ? "wide" : ratio < -0.15 ? "narrow" : "usual",
   };
+}
+
+// Straight line through the last FORECAST_HISTORY_DAYS calendar days, with a rough 95% range.
+// The range is the wider of two estimates: scatter around the line, and how far rates drift
+// from day to day. Scatter alone is far too confident, because each day's rate follows the last.
+// Returns null when there isn't enough history to draw one.
+export function forecast(series) {
+  if (!series.length) return null;
+  const cutoff = Date.parse(series[series.length - 1].date) - FORECAST_HISTORY_DAYS * DAY;
+  const recent = series.filter((d) => Date.parse(d.date) > cutoff);
+  if (recent.length < FORECAST_MIN_POINTS) return null;
+  const t0 = Date.parse(recent[0].date);
+  const pts = recent.map((d) => ({ x: (Date.parse(d.date) - t0) / DAY, y: d.value }));
+  const n = pts.length;
+  const mx = pts.reduce((s, p) => s + p.x, 0) / n;
+  const my = pts.reduce((s, p) => s + p.y, 0) / n;
+  const sxx = pts.reduce((s, p) => s + (p.x - mx) ** 2, 0);
+  const slope = sxx ? pts.reduce((s, p) => s + (p.x - mx) * (p.y - my), 0) / sxx : 0;
+  const at = (x) => my + slope * (x - mx);
+  const se = Math.sqrt(pts.reduce((s, p) => s + (p.y - at(p.x)) ** 2, 0) / Math.max(1, n - 2));
+  // Typical daily move, after taking out the trend and allowing for gaps between readings.
+  const steps = pts.slice(1).map((p, i) => (p.y - pts[i].y - slope * (p.x - pts[i].x)) / Math.sqrt(p.x - pts[i].x));
+  const dailyMove = Math.sqrt(steps.reduce((s, d) => s + d * d, 0) / Math.max(1, steps.length - 1));
+  const last = pts[n - 1];
+  const points = Array.from({ length: FORECAST_AHEAD_DAYS }, (_, i) => {
+    const x = last.x + i + 1;
+    const scatter = se * Math.sqrt(1 + 1 / n + (sxx ? (x - mx) ** 2 / sxx : 0));
+    const half = 2.2 * Math.max(scatter, dailyMove * Math.sqrt(i + 1));
+    return { date: new Date(t0 + x * DAY).toISOString().slice(0, 10), value: at(x), low: at(x) - half, high: at(x) + half };
+  });
+  const end = points[points.length - 1];
+  // Only call it a direction when today's rate falls outside the range at the end.
+  const direction = last.y < end.low ? "up" : last.y > end.high ? "down" : "unclear";
+  return { recent, points, slope, direction, change: end.value - last.y };
 }
