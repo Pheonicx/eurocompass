@@ -8,7 +8,7 @@ EuroCompass automatically collects live EUR exchange rates, tracks historical tr
 
 ## 🚀 Live Site
 
-**Dashboard:** https://eurocompass.eurocompass.workers.dev
+**Dashboard:** https://eurocompass.pages.dev
 
 The site is a static page (`site/index.html`) hosted on Cloudflare, and reads
 `exports/latest.json` and `history/*.csv` directly from this repository on
@@ -177,7 +177,7 @@ This will:
 The dashboard is a static site — no local server needed. Either open
 `site/index.html` directly in a browser, or visit the live deployed version:
 
-https://eurocompass.eurocompass.workers.dev
+https://eurocompass.pages.dev
 
 ---
 

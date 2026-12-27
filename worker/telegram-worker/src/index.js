@@ -234,7 +234,7 @@ else if (text === "🌐 Dashboard") {
 
 Access the live dashboard here:
 
-https://eurocompass.eurocompass.workers.dev/#
+https://eurocompass.pages.dev/
 
 📊 Live rates
 📈 Analytics
