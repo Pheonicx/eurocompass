@@ -1,0 +1,14 @@
+{
+  "name": "EuroCompass",
+  "short_name": "EuroCompass",
+  "id": "/khata/",
+  "start_url": "/khata/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#b72b2f",
+  "theme_color": "#b72b2f",
+  "icons": [
+    { "src": "/assets/logo.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
