@@ -1,4 +1,5 @@
 import datetime
+import re
 
 from bs4 import BeautifulSoup
 from utils import http_client
@@ -9,6 +10,7 @@ from utils.pdf_utils import (
     find_student_rate,
     is_plausible_student_rate,
     is_stale,
+    parse_date_loose,
 )
 
 # EBL's dated rate-sheet PDF, confirmed to follow a predictable filename
@@ -19,6 +21,18 @@ from utils.pdf_utils import (
 PDF_URL_PATTERN = "https://www.ebl.com.bd/assets/other/exchange/Exchange_Rate_{day}_{month}_{year}.pdf"
 
 
+RATE_PAGE = "https://www.ebl.com.bd/forexrate"
+
+# Long enough to reach the last sheet over a weekend with a holiday next to it.
+STUDENT_SHEET_DAYS = 6
+
+
+def page_date(text):
+    """The rate page prints "As on 27 December, 2026" under its table."""
+    match = re.search(r"As on\s+(\d{1,2})\s+([A-Za-z]+),?\s+(\d{4})", text)
+    return parse_date_loose(" ".join(match.groups())) if match else None
+
+
 def _today_dhaka():
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     return (now_utc + datetime.timedelta(hours=6)).date()
@@ -27,7 +41,7 @@ def _today_dhaka():
 def _get_student_and_date(normal_buy, normal_sell):
     today = _today_dhaka()
 
-    for days_back in (0, 1, 2):
+    for days_back in range(STUDENT_SHEET_DAYS):
         d = today - datetime.timedelta(days=days_back)
         url = PDF_URL_PATTERN.format(day=d.day, month=d.strftime("%B"), year=d.year)
 
@@ -40,7 +54,7 @@ def _get_student_and_date(normal_buy, normal_sell):
         rate_date = extract_rate_date(text, filename_hint=url)
         student = find_student_rate(text, "EUR")
 
-        extras = {}
+        extras = {"source_url": url}
         if rate_date:
             extras["rate_date"] = rate_date.isoformat()
             extras["is_stale"] = is_stale(rate_date)
@@ -53,7 +67,7 @@ def _get_student_and_date(normal_buy, normal_sell):
 
 
 def get_rate():
-    url = "https://www.ebl.com.bd/forexrate"
+    url = RATE_PAGE
 
     response = http_client.get(url)
 
@@ -79,7 +93,14 @@ def get_rate():
                     "currency": "EUR",
                     "buy": float(buying),
                     "sell": float(selling),
+                    "source_url": RATE_PAGE,
                 }
+
+                # Replaced below by the PDF's own date when the PDF can be read.
+                shown = page_date(soup.get_text(" "))
+                if shown:
+                    result["rate_date"] = shown.isoformat()
+                    result["is_stale"] = is_stale(shown)
 
                 try:
                     extras = _get_student_and_date(result["buy"], result["sell"])

@@ -1,7 +1,8 @@
 // Every sum on the site happens here. No DOM access, so it can be tested with node.
 //
 // Direction matters:
-//   mode "send": you buy euros, so you pay the bank's TT selling rate and the LOWEST rate is best.
+//   mode "student": you buy euros through a student file, at the bank's student rate. LOWEST is best.
+//   mode "send": the same without a student file, at the bank's TT selling rate. LOWEST is best.
 //   mode "back": you sell euros, so you get the bank's TT buying rate and the HIGHEST rate is best.
 
 import {
@@ -11,9 +12,11 @@ import {
 
 const DAY = 864e5;
 
-export const rateFor = (bank, mode) => (mode === "send" ? bank.sell : bank.buy);
+export const rateFor = (bank, mode) => (mode === "back" ? bank.buy : mode === "student" ? studentRate(bank) : bank.sell);
 
 // The collectors publish a student rate either as {rate} or as {buy, sell}.
+// A bank that publishes none is counted at its normal rate; hasStudentRate tells the two apart.
+export const hasStudentRate = (bank) => Boolean(bank.student?.rate ?? bank.student?.sell);
 export function studentRate(bank) {
   return bank.student?.rate ?? bank.student?.sell ?? bank.sell;
 }
@@ -25,7 +28,7 @@ export function isOutOfDate(bank, now) {
 
 // Fresh banks, best first, then the out-of-date ones.
 export function rankBanks(banks, mode) {
-  const by = mode === "send" ? (a, b) => a.sell - b.sell : (a, b) => b.buy - a.buy;
+  const by = mode === "back" ? (a, b) => b.buy - a.buy : (a, b) => rateFor(a, mode) - rateFor(b, mode);
   return [...banks].sort((a, b) => a.outOfDate - b.outOfDate || by(a, b));
 }
 
@@ -52,6 +55,9 @@ export function marketGap(banks, history, mode, days = 7) {
   const fresh = banks.filter((b) => !b.outOfDate);
   if (fresh.length < 2) return null;
   const today = spreadOf(fresh.map((b) => rateFor(b, mode)));
+  // Past student rates aren't kept, so there is nothing to compare today's gap with.
+  // Two taka between banks fills the dial.
+  if (mode === "student") return { today, usual: null, daysCompared: 0, score: Math.max(5, Math.min(95, Math.round(today * 50))), level: "unknown" };
   const field = mode === "send" ? "sell" : "buy";
   const dates = [...new Set(fresh.flatMap((b) => history[b.key].map((d) => d.date)))].sort().slice(-days);
   // Only days when every fresh bank was read: a missing bank would fake a narrow gap.

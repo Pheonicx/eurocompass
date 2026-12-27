@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
-from collectors import brac, city, sonali  # noqa: E402
+from collectors import brac, city, ebl, sonali  # noqa: E402
 
 NEW = "https://bbplc-website.s3.ap-southeast-1.amazonaws.com/uploads/all/Daily_Exchange_Rate_as_on_Dec_22,_20266b2a3e986ea26.pdf"
 OLD = "https://brackweb.s3.ap-southeast-1.amazonaws.com/uploads/all/Daily_Exchange_Rate_as_on_30_Oct_20256902fcc45ae83.pdf"
@@ -55,6 +55,12 @@ class CityPage(unittest.TestCase):
 
     def test_unknown_sheet_has_no_date(self):
         self.assertIsNone(city.sheet_date_from_page(CITY_PAGE, "https://citybankplc.com/other.pdf"))
+
+
+class EblPage(unittest.TestCase):
+    def test_date_printed_under_the_table(self):
+        self.assertEqual(ebl.page_date("GBP 157.41 162.45 As on 27 December, 2026 View More"), datetime.date(2026, 12, 27))
+        self.assertIsNone(ebl.page_date("GBP 157.41 162.45"))
 
 
 class SonaliScan(unittest.TestCase):

@@ -1,4 +1,5 @@
 import re
+from urllib.parse import quote
 
 import requests
 
@@ -85,6 +86,7 @@ def get_rate():
             "sell": sell,
             "rate_date": rate_date.isoformat() if rate_date else None,
             "is_stale": is_stale(rate_date),
+            "source_url": quote(pdf_url, safe=":/%"),
         }
 
         if student and is_plausible_student_rate(student, result["buy"], result["sell"]):

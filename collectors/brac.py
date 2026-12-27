@@ -159,6 +159,7 @@ def _collect():
         "sell": sell,
         "rate_date": rate_date.isoformat() if rate_date else None,
         "is_stale": is_stale(rate_date),
+        "source_url": pdf_url or TREASURY_URL,
     }
 
     if student and is_plausible_student_rate(student, buy, sell):

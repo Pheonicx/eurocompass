@@ -1,9 +1,10 @@
 // Loads the published rates and turns them into one list of banks.
 //
 // exports/latest.json only holds the banks that were read in the most recent run, so a bank
-// that failed this hour would vanish. The history files keep its last good reading.
+// that failed this hour would vanish. Its previous sheet is kept under "last_good", and the
+// history files keep its last normal rate.
 
-import { REPO_RAW, BANKS, BAD_READINGS } from "./config.js";
+import { REPO_RAW, BANKS, BANK_PAGES, BAD_READINGS } from "./config.js";
 import { isOutOfDate } from "./calculations.js";
 
 async function get(path) {
@@ -28,12 +29,14 @@ export const dropBadReadings = (key, days) =>
 export function buildBanks(latest, history, now) {
   return Object.keys(BANKS).filter((key) => history[key]?.length).map((key) => {
     const last = history[key][history[key].length - 1];
-    const published = latest.banks.find((b) => b.bank === key);
+    const published = [...latest.banks, ...(latest.last_good ?? [])].find((b) => b.bank === key);
     const bank = {
       key, name: BANKS[key], buy: last.buy, sell: last.sell,
       readAt: Date.parse(`${last.date}T${last.time}Z`),
       sheetDate: published?.rate_date ? Date.parse(`${published.rate_date}T06:00Z`) : null,
       student: published?.student ?? null,
+      missed: !published, // no sheet on record, so only its last normal rate is known
+      sheetUrl: /^https:\/\//.test(published?.source_url) ? published.source_url : BANK_PAGES[key],
     };
     bank.outOfDate = isOutOfDate(bank, now);
     return bank;
