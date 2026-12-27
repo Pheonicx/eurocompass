@@ -1,0 +1,1 @@
+[Website](https://eurocompass.pages.dev) · [Code](https://github.com/Pheonicx/eurocompass) · These pages are copied from the [`wiki/`](https://github.com/Pheonicx/eurocompass/tree/main/wiki) folder. Change them there.
