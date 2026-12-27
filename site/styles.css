@@ -36,7 +36,7 @@ h2{font-size:clamp(40px,5vw,68px)}
 .plate::before{content:"";position:absolute;inset:0;background:var(--speck);pointer-events:none;opacity:.85}
 :root[data-theme=night] .plate::before{opacity:.2}
 .sheet{position:relative;color:var(--ink);--on:var(--ink);--onsoft:var(--soft);filter:drop-shadow(0 1px 0 rgba(42,26,22,.22)) drop-shadow(0 14px 18px rgba(42,26,22,.2))}
-.sheet>.in{background:var(--grain),var(--sheet);clip-path:var(--cut,polygon(0 .6%,22% 0,51% .5%,78% 0,100% .7%,99.7% 34%,100% 68%,99.5% 100%,70% 99.5%,38% 100%,.4% 99.4%,0 61%,.35% 30%))}
+.sheet>.in,.roll>.in{background:var(--grain),var(--sheet);clip-path:var(--cut,polygon(0 .6%,22% 0,51% .5%,78% 0,100% .7%,99.7% 34%,100% 68%,99.5% 100%,70% 99.5%,38% 100%,.4% 99.4%,0 61%,.35% 30%))}
 .tape{position:absolute;z-index:3;width:104px;height:30px;background:rgba(214,196,164,.86);clip-path:polygon(0 8%,3% 24%,0 42%,3% 60%,0 80%,2% 100%,98% 96%,100% 78%,97% 60%,100% 40%,97% 22%,100% 0);transform:rotate(var(--r,-3deg))}
 .btn{display:inline-flex;align-items:center;min-height:54px;padding:2px 24px 0;background:#face68;color:#2a1a16;border:3px solid #2a1a16;border-radius:13px 10px 14px 9px/10px 14px 9px 13px;box-shadow:0 5px 0 #2a1a16;font:900 22px/1.1 var(--f);letter-spacing:.015em;text-decoration:none;white-space:nowrap;transition:transform .12s,box-shadow .12s}
 @media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #2a1a16}}.btn:active{transform:translateY(5px);box-shadow:0 0 0 #2a1a16}
@@ -197,6 +197,19 @@ nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline;text
 .old :is(.rower,.oar,.man,.punt){display:none}.old .rt{text-decoration:line-through;text-decoration-thickness:3px;opacity:.7}
 .stamp{display:inline-block;border:3px solid var(--red);background:var(--sheet);color:var(--red);font:900 17px/1 var(--f);padding:5px 9px;transform:rotate(-4deg);letter-spacing:.03em;border-radius:3px;margin-top:5px}
 
+/* the drummer calls the race */
+.call{display:grid;grid-template-columns:128px minmax(0,1fr) 150px;gap:20px;align-items:center;width:min(610px,100%);margin:-10px auto -134px;position:relative;z-index:2;min-height:170px}
+.drum{color:var(--on);font:20px/1 var(--h);text-align:center}.drum span{display:block}.drum svg{display:block;width:100%;overflow:visible}.drum .art{filter:var(--art);margin-bottom:6px}
+.drum>span:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.drum:active .art{transform:scale(.95)}
+.stick{transform-box:fill-box}.stick.l{transform-origin:100% 100%}.stick.r{transform-origin:0 100%}.drum:hover .stick.l,.beating .stick.l{animation:beat .31s ease-in infinite alternate}.drum:hover .stick.r,.beating .stick.r{animation:beat .31s -.31s ease-in infinite alternate}
+@keyframes beat{from{transform:translateY(-12px) rotate(9deg)}to{transform:none}}
+.bubble{position:relative;margin:0;padding:15px 18px 13px;background:#fffcf7;color:#2a1a16;border:3px solid #2a1a16;border-radius:18px 15px 19px 14px/15px 19px 14px 18px;font:22px/1.2 var(--h)}
+.bubble::before{content:"";position:absolute;width:18px;height:18px;background:inherit;border:solid #2a1a16;border-width:0 0 3px 3px;left:-11px;top:calc(50% - 9px);transform:rotate(45deg) skew(12deg,12deg)}
+.photo{background:#fffcf7;color:#2a1a16;padding:8px 8px 10px;box-shadow:0 6px 12px rgba(42,26,22,.35);text-align:center;opacity:0;transform:translateY(-30px) rotate(-14deg) scale(1.25)}
+.photo div{background:linear-gradient(#a9d3ee 58%,#4b9fb5 58%);border:2px solid #2a1a16;padding:22px 10px 8px;margin-bottom:7px}.photo b,.photo small{display:block;font:900 17px/1.1 var(--f)}.photo small{font:450 11.5px/1.3 var(--m);font-stretch:80%}
+.shot .photo{opacity:1;transform:rotate(4deg);transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .15s}.shot .photo::after{content:"";position:absolute;inset:-6px;background:#fff;animation:flash .5s ease-out both}.photo{position:relative}
+@keyframes flash{from{opacity:.95}to{opacity:0}}
+
 /* a bank's name opens its own rate sheet */
 .bk{text-decoration-thickness:2px;text-decoration-color:currentColor;padding:6px 0}
 .nm .bk{display:inline-block;padding:8px 0;margin:-8px 0}
@@ -224,7 +237,6 @@ nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline;text
 
 /* student file */
 .stu{--c:var(--pink);overflow:clip}
-.pack{display:flex;align-items:center;gap:30px}
 .case{position:relative;width:290px;aspect-ratio:340/300;flex:none}
 .case svg{position:absolute;left:0;bottom:0;width:100%;overflow:visible}
 .case img{position:absolute;left:calc(50% + var(--i)*31% - 15%);bottom:36%;width:30%;opacity:0;transform:translateY(-130%) rotate(calc(var(--i)*14deg));transition:transform .5s cubic-bezier(.5,0,.6,1.2),opacity .2s}
@@ -276,6 +288,15 @@ summary::-webkit-details-marker{display:none}
 summary svg{flex:none;width:22px;margin-top:3px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}details[open] summary svg{transform:rotate(135deg)}
 details p{margin:0 30px 4px 0;color:var(--onsoft)}
 
+/* the tea stall: every answer you open fills a glass */
+.tong .bubble{margin:34px 0 26px;max-width:350px}.tong .bubble::before{left:62%;top:auto;bottom:-12px;border-width:0 3px 3px 0}
+.stall{max-width:380px;filter:var(--art)}.stall svg{display:block;width:100%;overflow:visible}.stall text{font:700 38px var(--f);fill:#fffcf7}
+.tea,.steam{opacity:0;transition:opacity .4s}.tea{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s,opacity .2s}.full .tea{opacity:1;transform:none}
+.full .steam{opacity:.8;stroke-dasharray:14 12;animation:steam 1.8s linear infinite}@keyframes steam{to{stroke-dashoffset:26}}
+.pour{transition:transform .35s ease-out}.stream{opacity:0}.kettle{transform-origin:35px -10px}.go .kettle{animation:tilt 1.3s ease-in-out}.go .stream{animation:stream 1.3s}
+@keyframes tilt{25%,70%{transform:rotate(-24deg)}}@keyframes stream{0%,28%,72%,100%{opacity:0}32%,68%{opacity:1}}
+.seller{animation:nod 4s ease-in-out infinite;transform-origin:246px 216px}@keyframes nod{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+
 /* footer */
 footer{--c:var(--sky);overflow:hidden}
 .torn{position:absolute;left:0;top:-1px;width:100%;height:44px;fill:var(--mint);transition:fill .6s;z-index:1}
@@ -310,6 +331,34 @@ footer{--c:var(--sky);overflow:hidden}
 @keyframes walk2{0%,31%,37%,75%,96%,100%{transform:none}33%,78%,84%,90%{transform:rotate(-16deg)}35%,81%,87%,93%{transform:rotate(16deg)}}
 
 @media(max-width:1080px){nav{gap:20px;white-space:nowrap}.copy{max-width:calc(100% - 420px)}.cta{gap:16px}.bank-l{width:400px}.calc{width:390px;right:0}.two{grid-template-columns:minmax(0,1fr)}.rec{max-width:460px}}
+.small-btn{margin-top:18px;min-height:46px;font-size:18px;position:relative;z-index:1}
+.kid{animation:paddle 3s ease-in-out infinite}@keyframes paddle{0%,100%{transform:rotate(-5deg)}50%{transform:translateY(3px) rotate(5deg)}}
+.brood>g{transition:opacity .25s}.brood>.under{opacity:0}.nod{transform-box:fill-box}.float.left .nod>g{transform:scaleX(-1)}.float .nod>g{animation:none}
+
+.fog{opacity:calc(.12 + var(--thick)*.28);fill:#d9cfe6;pointer-events:none}.bank{animation:fog 13s ease-in-out infinite alternate}@keyframes fog{from{transform:translateX(-26px)}to{transform:translateX(22px)}}
+.moored{animation:bob 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%;filter:var(--art)}
+/* the verdict comes out of a bottle */
+.letter{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center;margin-top:20px}.letter svg{width:62px;transform:rotate(-12deg);overflow:visible}
+.letter+.small{margin-top:18px}.letter .verdict{margin:0;padding:20px 24px;color:#2a1a16;background:var(--grain),var(--sheet);clip-path:polygon(0 2%,30% 0,62% 2%,100% 0,99% 48%,100% 98%,64% 100%,34% 98%,0 100%,1% 52%)}
+.letter.read svg{animation:tip .9s ease-in-out}.letter.read .verdict{animation:unroll .8s .15s cubic-bezier(.4,0,.3,1) both}
+@keyframes tip{40%{transform:rotate(38deg)}}@keyframes unroll{from{clip-path:polygon(0 2%,3% 0,6% 2%,8% 0,7% 48%,8% 98%,6% 100%,3% 98%,0 100%,1% 52%)}}
+.same{font-size:13px;text-align:center;color:var(--soft)}
+.arm{transform-origin:150px 58px;transform:rotate(calc(var(--t,0)*1deg))}.pan{transform:translateY(calc(var(--t,0)*1.47px))}.pan.up{transform:translateY(calc(var(--t,0)*-1.47px))}.arm,.pan{transition:transform 1.1s cubic-bezier(.3,1.9,.5,1)}
+.tags text{font:18px var(--h);fill:#2a1a16}.tags .v{font:900 21px var(--f)}
+
+/* the airport scanner */
+.pack{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 34px;align-items:end}
+.xray{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:26px;padding:16px 16px 44px;background:#0b2a2c;border:6px solid #2a1a16;border-radius:14px 12px 15px 11px;overflow:hidden;box-shadow:inset 0 0 0 4px #8c93b0}
+.xray i{display:grid;place-items:center;aspect-ratio:1.15;border:2px dashed rgba(127,232,214,.5);border-radius:7px;transition:background .3s}.xray img{width:62%;opacity:.34;filter:grayscale(1) invert(1);transition:opacity .4s}
+.xray .in{border:2px solid #7fe8d6;background:rgba(127,232,214,.16)}.xray .in img{opacity:1;filter:grayscale(1) invert(1) sepia(1) hue-rotate(115deg) saturate(3.2)}
+.xray b{position:absolute;left:18px;bottom:13px;font:900 21px/1 var(--f);letter-spacing:.04em;color:#face68}.xray b::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:#dc4a37;margin-right:9px;animation:blink 1.2s steps(2) infinite}
+.xray.ok b{color:#8ef0a8}.xray.ok b::before{background:#47d16c;animation:none}@keyframes blink{50%{opacity:.25}}
+.xray::after{content:"";position:absolute;top:0;bottom:0;left:0;width:26%;background:linear-gradient(90deg,#0000,rgba(127,232,214,.3) 92%,#c9fff4 96%,#0000);animation:scan 4.2s ease-in-out infinite}@keyframes scan{0%{transform:translateX(-110%)}70%,100%{transform:translateX(420%)}}
+.belt{grid-column:1/-1;height:24px;margin-top:-6px;border:4px solid #2a1a16;border-radius:14px;background:radial-gradient(circle at 50% 50%,#fffcf7 3px,#6b5d63 3.5px 7px,#2a1a16 7.5px 9.500px,#0000 10px) 0 50%/28px 24px repeat-x,#4a3a42;animation:belt 1.6s linear infinite}@keyframes belt{to{background-position-x:28px}}
+.pack .prog{grid-column:1/-1;margin-top:12px}
+/* the receipt comes out of a printer */
+.slot{position:relative;z-index:2;height:24px;margin:0 -12px -12px;background:#4a3a42;border:4px solid #2a1a16;border-radius:12px}.slot::after{content:"";position:absolute;right:14px;top:4px;width:8px;height:8px;border-radius:50%;background:#47d16c}
+.print{animation:print 1.1s steps(16) both}@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.dr{stroke-dashoffset:0}.path{display:none}html{scroll-behavior:auto}}
 
 /* send now or wait */

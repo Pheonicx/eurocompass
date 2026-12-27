@@ -89,8 +89,15 @@ h2{font-size:clamp(36px,11.4vw,58px)}
 .pigt{margin:10px auto 0;text-align:center}
 
 /* student file; boxes are 16px so iPhones don't zoom in when tapped */
-.pack{position:sticky;top:0;z-index:4;gap:14px;margin:0 -18px;padding:8px 18px;background:var(--pink)}
-.case{width:132px}
+.call{grid-template-columns:86px minmax(0,1fr) 98px;gap:16px;margin:0 0 4px;min-height:128px}
+.drum{font-size:16px}.call .bubble{font-size:18px;padding:10px 12px}.photo{padding:5px 5px 7px}.photo div{padding:12px 5px 4px}.photo b{font-size:14px}.photo small{font-size:10px}
+.small-btn{margin-top:14px}
+.letter{grid-template-columns:44px minmax(0,1fr);gap:10px}.letter svg{width:44px}.letter .verdict{padding:16px 18px}
+.pack{position:sticky;top:0;z-index:4;grid-template-columns:112px minmax(0,1fr);gap:0 14px;margin:0 -18px;padding:10px 18px 8px;background:var(--pink)}
+.xray{gap:4px;padding:8px 8px 25px;border-width:4px;margin-bottom:12px}.xray i{border-width:1.5px;aspect-ratio:1.5}.xray img{width:44%}.xray b{font-size:14px;left:12px;bottom:8px}.xray b::before{width:9px;height:9px;margin-right:6px}
+.belt{height:15px;border-width:3px;margin-top:-4px;background-size:20px 15px}.pack .prog{margin-top:5px}
+.tong{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}.tong h2{grid-column:1/-1}.stall{order:-1}.tong h2{order:-2}.tong .bubble{margin:0;font-size:19px}.tong .bubble::before{left:-11px;top:calc(50% - 9px);bottom:auto;border-width:0 0 3px 3px}
+.case{width:112px}
 .case b{font-size:17px;padding:4px 7px;border-width:3px}
 .prog{font-size:22px}
 .two{gap:40px;margin-top:22px}

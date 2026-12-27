@@ -4,11 +4,11 @@
 const INK = "#2a1a16";
 const HULL = { CITY: "#dc4a37", SONALI: "#f2b53c", PRIME: "#4a78cc", EBL: "#2f9a63", BRAC: "#dd4b99" };
 const SHIRTS = ["#fffcf7", "#face68", "#f6accf", "#b2d8ba"];
-const ink = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+export const ink = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 // Printed dots, to match the painted pictures. #dots is defined in index.html.
 const shade = (d) => `<path d="${d}" fill="url(#dots)"/>`;
 
-const person = (x, y, shirt, cls = "rower") => `<g class="${cls}"><path d="M${x - 9} ${y + 22}C${x - 8} ${y + 8} ${x - 1} ${y + 3} ${x + 5} ${y + 6}S${x + 10} ${y + 18} ${x + 9} ${y + 22}Z" fill="${shirt}" ${ink(3)}/>
+export const person = (x, y, shirt, cls = "rower") => `<g class="${cls}"><path d="M${x - 9} ${y + 22}C${x - 8} ${y + 8} ${x - 1} ${y + 3} ${x + 5} ${y + 6}S${x + 10} ${y + 18} ${x + 9} ${y + 22}Z" fill="${shirt}" ${ink(3)}/>
   <circle cx="${x + 5}" cy="${y - 3}" r="7" fill="#9a5b3c" ${ink(3)}/><path d="M${x - 2} ${y - 4}C${x - 1} ${y - 12} ${x + 10} ${y - 13} ${x + 12} ${y - 5} ${x + 7} ${y - 7} ${x + 2} ${y - 7} ${x - 2} ${y - 4}Z" fill="${INK}"/></g>`;
 const oar = (x) => `<g class="oar" style="transform-origin:${x + 6}px 58px"><path d="M${x + 10} 52 ${x - 12} 88" ${ink(4.5)}/><path d="M${x - 8} 80 ${x - 17} 98 ${x - 8} 98 ${x - 3} 84Z" fill="#fffcf7" ${ink(3)}/></g>`;
 
@@ -73,8 +73,9 @@ export const GATE = `<svg viewBox="0 0 360 170" aria-hidden="true"><path d="M20 
   <path d="M192 22C192 10 200 6 206 10L210 22M212 22C212 8 220 4 226 9L230 22M234 22H256M244 22V4M238 10H250" fill="#5fae8d" ${ink(4)}/><circle cx="244" cy="0" r="5" fill="#5fae8d" ${ink(3)}/>
   <path d="M84 122V58" ${ink(5)}/><g class="wave-flag" ${ink(3)}><path d="M84 58C70 52 60 64 42 58V68C60 74 70 62 84 68Z" fill="${INK}"/><path d="M84 68C70 62 60 74 42 68V78C60 84 70 72 84 78Z" fill="#dc4a37"/><path d="M84 78C70 72 60 84 42 78V88C60 94 70 82 84 88Z" fill="#face68"/></g></svg>`;
 
-// A river buoy that marks the chosen day. Its waterline is at 0,0.
-export const BUOY = `<g ${ink(3.5)}><path d="M-9 -34 -16 -8H16L9 -34Z" fill="#fffcf7"/><path d="M-26 -8H26C24 8 14 15 0 15S-24 8 -26 -8Z" fill="#dc4a37"/><path d="M-12 -23H12" stroke="#dc4a37" stroke-width="6"/><path d="M-9 -34H9V-46H-9Z" fill="#face68"/><path d="M-12 -46H12"/></g>`;
+// The mother duck marks the chosen day and each duckling is one day. Their waterline is at 0,0.
+export const DUCK = `<g ${ink(3.5)}><path d="M-34-20C-26-8-8-14 4-14 6-24 2-30 4-38 8-52 30-50 30-34 30-24 24-20 26-10 28 6 14 13-4 13S-32 6-34-20Z" fill="#fffcf7"/><path d="M29-38 44-33 29-29Z" fill="#f2b53c"/><circle cx="20" cy="-37" r="2.5" fill="${INK}" stroke="none"/><path d="M-18-4C-10-10 4-10 10-5 4 5-10 6-18-4Z" fill="#c9d3dc"/><path d="M5-24C12-20 20-20 27-23" stroke="#2f9a63" stroke-width="5"/></g>`;
+export const DUCKLING = `<g ${ink(3)}><path d="M-15-9C-11-4-4-6 1-6 0-19 17-20 16-8 15-3 15 6 2 6S-14 2-15-9Z" fill="#face68"/><path d="M15-11 22-8 15-6Z" fill="#dc4a37"/><circle cx="10" cy="-11" r="1.6" fill="${INK}" stroke="none"/></g>`;
 
 // The far end of the trip: a German city, with a train to catch.
 export const CITYLINE = `<svg viewBox="0 0 1100 330" aria-hidden="true"><g ${ink(4)}>

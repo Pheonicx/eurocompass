@@ -62,7 +62,8 @@
 <main>
 <section class="rates plate sec" id="rates">
   <div class="w">
-    <div class="head"><h2>Today's boat race</h2><p><span id="rh"></span> <span id="tip"></span> <button class="link" id="again">Race again</button></p></div>
+    <div class="head"><h2>Today's boat race</h2><p><span id="rh"></span> <span id="tip"></span></p></div>
+    <div class="call" id="call"><button class="drum" id="again"><span class="art"></span><span>Beat the drum</span></button><p class="bubble" id="caller" aria-live="polite">Beat the drum to start the race!</p><div class="photo" id="photo" aria-hidden="true"></div></div>
   </div>
   <div class="race">
     <div class="scene hill l" id="ghat"></div><div class="scene hill r" id="gate"></div>
@@ -77,23 +78,24 @@
     <div class="head"><h2 id="hh">Low water, cheap euro</h2><p id="hp"></p></div>
     <div class="chips" id="hb" role="group" aria-label="Choose a bank"></div>
     <p class="say" id="say"></p>
+    <button class="btn small-btn" id="play">Play the days</button>
   </div>
   <svg class="chart tide" id="chart" role="slider" tabindex="0" aria-label="Day"></svg>
 </section>
 
 <section class="wait plate sec" id="wait">
   <div class="w">
-    <div class="head"><h2 id="wh">Send now or wait?</h2><p>The lighthouse stands on today. Its beam lights up where the rate could be a week from now. A wide beam means nobody can really tell.</p></div>
+    <div class="head"><h2 id="wh">Send now or wait?</h2><p>The lighthouse stands on today. Its beam lights up where the rate could be a week from now. The wider the beam and the thicker the fog, the less anyone can really tell.</p></div>
     <div class="duo">
       <div>
         <div class="chips" id="fb" role="group" aria-label="Choose a bank to look ahead"></div>
         <svg class="chart" id="ahead" viewBox="0 0 760 330" role="img"></svg>
-        <p class="verdict" id="verdict"></p>
+        <div class="letter" id="letter"><svg viewBox="0 0 70 130" aria-hidden="true"><g stroke="#2a1a16" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M26 8H44V22H26Z" fill="#b9753a"/><path d="M25 22H45V42C62 50 62 62 62 74V112C62 124 8 124 8 112V74C8 62 8 50 25 42Z" fill="#8fd0c4" fill-opacity=".85"/><path d="M18 74V104" stroke="#fffcf7"/></g></svg><p class="verdict" id="verdict"></p></div>
         <p class="small">The beam follows a straight line through the last two weeks of the bank's normal rate. It doesn't know about news, holidays or central bank decisions, so don't miss a deadline because of it.</p>
       </div>
       <div>
         <div class="dial sheet"><div class="tape" style="left:36%;top:-14px;--r:3deg"></div><div class="in"><h3>Does the bank matter today?</h3>
-          <svg viewBox="0 0 300 176" role="img" id="dial" aria-label=""><g fill="none" stroke-width="30"><path d="M40 146A110 110 0 0 1 95 50.700" stroke="#b2d8ba"/><path d="M95 50.700A110 110 0 0 1 205 50.700" stroke="#face68"/><path d="M205 50.700A110 110 0 0 1 260 146" stroke="#f086b0"/></g><g fill="none" stroke="#2a1a16" stroke-width="3.500" filter="url(#wob)"><path d="M25 146A125 125 0 0 1 275 146"/><path d="M55 146A95 95 0 0 1 245 146"/></g><g class="needle" id="needle"><path d="M150 38 158 146 150 158 142 146Z" fill="#e0428f" stroke="#2a1a16" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="146" r="12" fill="#face68" stroke="#2a1a16" stroke-width="4"/></g><g font-size="13" fill="#2a1a16" style="font-family:var(--h)"><text x="40" y="172" text-anchor="middle">hardly</text><text x="260" y="172" text-anchor="middle">a lot</text></g></svg>
+          <p class="same">The same €1, weighed in taka</p><svg viewBox="0 0 300 272" role="img" id="dial" aria-label=""></svg>
           <p id="gap"></p><p id="fresh"></p></div></div>
         <button class="pig" id="pig" aria-describedby="pigt"><img class="drop" src="assets/coin.webp" alt=""><img class="body" src="assets/pig.webp" alt="Drop a coin in the piggy bank" loading="lazy"></button><p class="pigt" id="pigt"></p>
       </div>
@@ -106,14 +108,14 @@
     <div class="head"><h2>Pack your student file</h2><p>Pick a bank, tick off the papers you already have, and correct any charge the branch quotes you differently.</p></div>
     <div class="chips" id="sb" role="group" aria-label="Choose a bank for your student file"></div>
     <div class="two">
-      <div><div class="pack"><div class="case" id="case" aria-hidden="true"></div><p class="prog" id="prog" aria-live="polite"></p></div><ul class="docs" id="docs"></ul></div>
-      <div class="rec sheet"><div class="tape" style="left:38%;top:-14px;--r:2deg"></div><div class="in" id="rec"></div></div>
+      <div><div class="pack"><div class="case" id="case" aria-hidden="true"></div><div class="xray" id="xray" aria-hidden="true"></div><div class="belt" aria-hidden="true"></div><p class="prog" id="prog" aria-live="polite"></p></div><ul class="docs" id="docs"></ul></div>
+      <div class="rec sheet"><div class="slot" aria-hidden="true"></div><div class="roll" id="roll"><div class="in" id="rec"></div></div></div>
     </div>
   </div>
 </section>
 
 <section class="qs plate sec" id="questions"><div class="w g">
-  <h2>Fair questions</h2>
+  <div class="tong"><h2>Fair questions</h2><p class="bubble" id="teller" aria-hidden="true">Pick a question and I'll pour you some tea.</p><div class="stall" id="stall"></div></div>
   <div>
     <details open><summary>Why is the lowest rate the best one?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><div class="an"><svg class="dood" viewBox="0 0 170 100" aria-hidden="true"><g fill="none" stroke="#2a1a16" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M20 88q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M20 79q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M20 70q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 88q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 79q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 70q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 61q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 52q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 43q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 34q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path class="dr" pathLength="1" d="M14 52C26 40 60 44 66 62" stroke="#17764a"/><path class="dr" pathLength="1" d="M27 38 36 48 54 22" stroke="#17764a" stroke-width="6"/></g></svg><p>When you send money to Germany you are buying euros, so a lower rate means each euro costs you fewer taka. When you bring euros home it flips, and the highest rate wins.</p></div></details>
     <details><summary>Which rate do you compare?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><div class="an"><svg class="dood" viewBox="0 0 170 100" aria-hidden="true"><g fill="none" stroke="#2a1a16" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M8 88H52M12 88V54H48V88M6 54 30 34 54 54ZM22 62V80M38 62V80" fill="#fffcf7"/><path d="M118 88H162M122 88V54H158V88M116 54 140 34 164 54ZM132 62V80M148 62V80" fill="#fffcf7"/><path class="dr" pathLength="1" d="M34 26C56 2 112 2 134 24M134 24 132 11M134 24 121 21" stroke="#e0428f" stroke-width="4.500"/></g></svg><p>You choose. "Student rate" is the special rate some banks give when you send money through a student file. "Normal rate" is the TT rate for any other transfer. Sonali Bank doesn't print a student rate, so we count its normal one and say so. Cash and card rates are different.</p></div></details>

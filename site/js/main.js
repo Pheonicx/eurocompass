@@ -8,7 +8,7 @@ import { vessel } from "./art.js";
 
 const $ = (id) => document.getElementById(id);
 const ui = { mode: "send", kind: store.get("kind", "student"), historyBank: null, aheadBank: null, boardSeen: false, drawn: {}, signs: {} };
-let data = null, station = null;
+let data = null, station = null, scenes = null;
 
 // Which of a bank's rates is being compared: "student", "send" (normal) or "back".
 const rateKind = () => (ui.mode === "back" ? "back" : ui.kind === "normal" ? "send" : "student");
@@ -64,7 +64,7 @@ function renderBoard(ranked) {
     : send ? `Every boat is headed for Germany. The cheaper the bank's euro, the further ahead it gets, and ${fresh[0].name} is in front.`
     : `Every boat is headed home to Bangladesh. The more taka a bank pays for your euro, the further ahead it gets, and ${fresh[0].name} is in front.`;
   $("tip").textContent = `Tap a bank's name to open its official rate sheet, and look for EUR ${!send ? 'under "TT clean", on the buying side' : rateKind() === "student" ? 'under "student files" (at Sonali, "TT" selling)' : 'under "TT", on the selling side'}.`;
-  $("again").hidden = fresh.length < 2;
+  ui.fleet = fresh.map((b) => ({ key: b.key, name: b.name, rate: rateFor(b, rateKind()) }));
   const changedOrder = changed("board", rateKind() + ranked.map((b) => b.key + b.outOfDate));
   if (changedOrder) {
     rows.innerHTML = ranked.map((b) => `<li class="row"><div class="nm"></div><div class="lane"><div class="run"><div class="bt">${vessel(b.key)}<b class="rk" aria-hidden="true"></b></div></div></div><div class="val"><span class="rt"></span><span class="ex"></span></div></li>`).join("");
@@ -93,7 +93,13 @@ function race() {
   void board.offsetWidth; // apply the start line before the next change
   board.classList.add("rowing");
   rows.forEach((r) => r.style.setProperty("--x", r.dataset.x));
+  scenes?.callRace(ui.fleet, taka);
   ui.racing = setTimeout(() => { board.classList.remove("rowing"); board.classList.add("done"); }, 3200);
+}
+
+function stopSwim() {
+  ui.stopSwim?.(); ui.stopSwim = null;
+  $("play").textContent = "Play the days";
 }
 
 // The best bank whose recent record is long enough to draw.
@@ -104,10 +110,11 @@ function renderHistory(ranked) {
   const send = ui.mode === "send";
   $("hh").textContent = send ? "Low water, cheap euro" : "High water, better pay";
   const bank = ranked.find((b) => b.key === ui.historyBank), points = seriesFor(bank.key).slice(-HISTORY_DAYS), v = points.map((p) => p.value);
-  $("hp").textContent = `The river is ${bank.name}'s ${send ? "normal" : "normal buying"} rate over its last ${points.length} days on record. Move the buoy to read any day.${Date.parse(points.at(-1).date) - Date.parse(points[0].date) >= points.length * 864e5 ? " Wide stretches are days we couldn't read." : ""}${rateKind() === "student" ? " Banks' past student rates aren't on record yet." : ""}`;
+  $("hp").textContent = `The river is ${bank.name}'s ${send ? "normal" : "normal buying"} rate over its last ${points.length} days on record. Every duckling is one day. Tap one and the mother duck swims there to read it.${Date.parse(points.at(-1).date) - Date.parse(points[0].date) >= points.length * 864e5 ? " Wide stretches are days we couldn't read." : ""}${rateKind() === "student" ? " Banks' past student rates aren't on record yet." : ""}`;
   if (changed("history", bank.key + ui.mode + data.generatedAt + $("chart").clientWidth)) {
     chips($("hb"), ranked, bank.key, (key) => { ui.historyBank = key; render(); });
-    drawHistory($("chart"), points, v.indexOf(send ? Math.min(...v) : Math.max(...v)), send ? "cheapest" : "best");
+    stopSwim();
+    ui.swim = drawHistory($("chart"), points, v.indexOf(send ? Math.min(...v) : Math.max(...v)), send ? "cheapest" : "best");
     $("chart").setAttribute("aria-label", `${bank.name}, taka per euro by day`);
   }
   const diff = v[v.length - 1] - v[0], size = Math.abs(diff);
@@ -141,7 +148,8 @@ function renderGap() {
   $("fresh").textContent = `${fresh} of ${data.banks.length} banks have an up-to-date sheet.`;
   if (!g) { $("gap").textContent = "We need at least two up-to-date banks to tell."; return; }
   const worth = taka(Math.round(g.today * amount()));
-  $("needle").style.transform = `rotate(${(g.score - 50) * 1.7}deg)`;
+  const weighed = data.banks.filter((b) => !b.outOfDate).map((b) => ({ name: b.name, rate: rateFor(b, rateKind()) })).sort((a, b) => a.rate - b.rate);
+  scenes?.weigh(weighed[0], weighed[weighed.length - 1], g.score, taka);
   const compared = g.usual === null ? "" : g.level === "wide" ? ` That gap is wider than the past week's ${taka(g.usual, 2)}, so comparing pays off more than usual.`
     : g.level === "narrow" ? ` That gap is narrower than the past week's ${taka(g.usual, 2)}, so the choice matters less than usual.` : ` That's about the same as the past week.`;
   $("gap").textContent = `Best and worst bank are ${taka(g.today, 2)} apart${amount() ? `, worth ${worth} on ${euro(amount())}` : ""}.${compared}`;
@@ -185,7 +193,14 @@ function wire() {
     ui.boardSeen = true; observer.disconnect();
     race();
   }, { threshold: [0, 0.2, 0.4, 0.6, 0.8] }).observe($("rows"));
-  $("again").addEventListener("click", race);
+  $("again").addEventListener("click", () => { if (data) { ui.boardSeen = true; race(); } });
+  $("play").addEventListener("click", () => {
+    if (ui.stopSwim) return stopSwim();
+    $("play").textContent = "Stop";
+    ui.stopSwim = ui.swim?.(stopSwim);
+  });
+  $("chart").addEventListener("pointerdown", stopSwim);
+  $("fb").addEventListener("click", () => { $("letter").classList.remove("read"); void $("letter").offsetWidth; $("letter").classList.add("read"); });
   $("pig").addEventListener("click", ({ currentTarget: pig }) => {
     pig.classList.remove("fed"); void pig.offsetWidth; pig.classList.add("fed");
   });
@@ -197,6 +212,7 @@ function wire() {
   $("student").addEventListener("click", signs);
   // The pictures are extra: loaded on their own, so the rates still show if they fail.
   import("./scenery.js").then((m) => m.wireScenery()).catch((err) => console.error(err));
+  import("./scenes.js").then((m) => { m.wireRace(); m.wireStall(); scenes = m; if (data) renderGap(); }).catch((err) => console.error(err));
   import("./station.js").then((m) => { station = m.wireStation(document.querySelector("footer")); signs(); }).catch((err) => console.error(err));
 }
 
