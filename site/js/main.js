@@ -4,7 +4,6 @@ import { isOutOfDate, rankBanks, rateFor, hasStudentRate, marketGap, forecast } 
 import { taka, euro, day, dayOf, clock, parseAmount, chips, store, sheetLink } from "./format.js";
 import { drawHistory, drawForecast } from "./charts.js";
 import { renderStudent, wireStudent } from "./student.js";
-import { wireScenery } from "./scenery.js";
 import { vessel } from "./art.js";
 
 const $ = (id) => document.getElementById(id);
@@ -182,8 +181,8 @@ function wire() {
   let width = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; render(); } });
   wireStudent();
-  // The pictures are extra: if they can't be set up, the rates must still show.
-  try { wireScenery(); } catch (err) { console.error(err); }
+  // The pictures are extra: loaded on their own, so the rates still show if they fail.
+  import("./scenery.js").then((m) => m.wireScenery()).catch((err) => console.error(err));
 }
 
 async function start() {
