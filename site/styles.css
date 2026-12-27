@@ -28,6 +28,7 @@ h1,h2{font:900 1em/.95 var(--f);letter-spacing:.012em;margin:0;color:var(--paint
 h1{font-size:clamp(46px,6.9vw,98px)}
 h2{font-size:clamp(40px,5vw,68px)}
 .hl{background:var(--mark) 0 78%/100% .62em no-repeat;padding:0 .3em 0 .12em;margin-left:-.12em;font-weight:640;color:var(--ink)}
+:root[data-theme=night] :is(.c1,.c2,.c3){filter:brightness(.36) saturate(1.1)}
 :root[data-theme=night] .hl{color:#fff;background-size:100% .3em;background-position:0 98%}
 
 /* paper and plates */

@@ -22,6 +22,8 @@ const changed = (name, key) => ui.drawn[name] !== key && ((ui.drawn[name] = key)
 
 function renderHero(ranked) {
   const fresh = ranked.filter((b) => !b.outOfDate), best = fresh[0], worst = fresh[fresh.length - 1], eur = amount(), send = ui.mode === "send";
+  $("aim").textContent = send ? "Pay fewer taka" : "Get more taka";
+  $("does").textContent = send ? "what your transfer to Germany will cost at each one" : "how much taka each one would pay for the euros you bring home";
   $("amtl").textContent = send ? "I need to send" : "I'm bringing back";
   const when = `updated ${day(data.generatedAt)} at ${clock(data.generatedAt)}, Dhaka time.`;
   $("kind").hidden = !send;
