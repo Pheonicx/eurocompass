@@ -43,7 +43,7 @@ function renderHero(ranked) {
     $("older").hidden = false;
     $("older").textContent = `${best.name}'s newest sheet is from ${sheetDay(best)}, older than the others. Ask for today's rate before you decide.`;
   }
-  $("now").innerHTML = `<span class="hl">${sheetLink(best)}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro<small>${send ? (rateKind() === "student" ? "with a student file" : "normal rate, without a student file") : "normal rate for euro coming in"}</small>`;
+  $("now").innerHTML = `<span class="hl">${sheetLink(best)}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro<small>${send ? (rateKind() !== "student" ? "normal rate, without a student file" : hasStudentRate(best) ? "with a student file" : "its normal rate, as we have no student rate for it") : "normal rate for euro coming in"}</small>`;
   $("win").innerHTML = send ? `At <strong>${sheetLink(best)}</strong> that costs` : `<strong>${sheetLink(best)}</strong> would pay you`;
   $("tot").textContent = taka(Math.round(eur * rate));
   $("tot").classList.toggle("long", $("tot").textContent.length > 12);
@@ -74,7 +74,7 @@ function renderBoard(ranked) {
     row.dataset.x = b.outOfDate ? 0 : 1 - gap / range;
     at(".rk").textContent = b.outOfDate ? "" : i + 1;
 const dated = b.sheetDate ? "sheet of " + day(b.sheetDate, b.outOfDate ? { day: "numeric", month: "short", year: "numeric" } : undefined) : "seen " + day(b.readAt);
-    at(".nm").innerHTML = `${sheetLink(b)}<small>${dated}${rateKind() === "student" && !hasStudentRate(b) ? "<br>normal, no student rate listed" : ""}</small>`;
+    at(".nm").innerHTML = `${sheetLink(b)}<small>${dated}${rateKind() === "student" && !hasStudentRate(b) ? `<br>normal, ${b.missed ? "we couldn't read today's student rate" : "no student rate listed"}` : ""}</small>`;
     at(".rt").textContent = taka(rateFor(b, rateKind()), 2);
     at(".ex").innerHTML = b.outOfDate ? '<span class="stamp">OUT OF DATE</span>'
       : i ? `<b>${taka(Math.round(gap * eur))}</b> ${send ? "more" : "less"}` : `<b>${send ? "cheapest" : "pays most"}</b>`;

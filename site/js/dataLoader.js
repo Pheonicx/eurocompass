@@ -34,6 +34,7 @@ export function buildBanks(latest, history, now) {
       readAt: Date.parse(`${last.date}T${last.time}Z`),
       sheetDate: published?.rate_date ? Date.parse(`${published.rate_date}T06:00Z`) : null,
       student: published?.student ?? null,
+      missed: !published, // the latest run couldn't read this bank, so only its last normal rate is known
       sheetUrl: /^https:\/\//.test(published?.source_url) ? published.source_url : BANK_PAGES[key],
     };
     bank.outOfDate = isOutOfDate(bank, now);

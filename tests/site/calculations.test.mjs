@@ -53,6 +53,9 @@ test("student files rank by the student rate, and a bank without one keeps its n
 });
 test("the sheet link is the bank's PDF when we have it, and its rate page when we don't", () => {
   const h = { CITY: [{ date: "2026-12-26", time: "07:52:53", buy: 131.9, sell: 134.58 }] };
+  const read = (banks) => buildBanks({ banks }, h, NOW)[0].missed;
+  assert.equal(read([]), true); // failed this run: not the same as having no student rate
+  assert.equal(read([{ bank: "CITY" }]), false);
   const link = (source_url) => buildBanks({ banks: [{ bank: "CITY", source_url }] }, h, NOW)[0].sheetUrl;
   assert.equal(link("https://citybankplc.com/a.pdf"), "https://citybankplc.com/a.pdf");
   assert.equal(link(undefined), "https://www.citybankplc.com/exchange-rates");
