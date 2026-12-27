@@ -10,6 +10,8 @@
 	"observability": {
 		"enabled": true
 	},
+	// Secrets, set with "wrangler secret put": TELEGRAM_BOT_TOKEN, and TELEGRAM_SECRET (optional, the
+	// secret_token the webhook was registered with; once it is set, calls without it are refused).
 	"upload_source_maps": true,
 	"compatibility_flags": [
 		"nodejs_compat"
