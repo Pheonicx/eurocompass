@@ -30,7 +30,7 @@ export function wireScenery() {
   const rest = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "80px" });
   document.querySelectorAll("header,main>section,footer").forEach((el) => rest.observe(el));
 
-  const tabs = [...document.querySelectorAll("#bar a")];
+  const tabs = [...document.querySelectorAll('#bar a[href^="#"]')];
   const current = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) tabs.forEach((a) => a.hash === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   }), { rootMargin: "-45% 0px -54% 0px" });
