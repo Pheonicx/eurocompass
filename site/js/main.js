@@ -146,6 +146,7 @@ function renderAhead(ranked) {
 function renderGap() {
   const g = marketGap(data.banks, data.history, rateKind()), fresh = data.banks.filter((b) => !b.outOfDate).length;
   $("fresh").textContent = `${fresh} of ${data.banks.length} banks have an up-to-date sheet.`;
+  $("dial").style.display = g ? "" : "none";
   if (!g) { $("gap").textContent = "We need at least two up-to-date banks to tell."; return; }
   const worth = taka(Math.round(g.today * amount()));
   const weighed = data.banks.filter((b) => !b.outOfDate).map((b) => ({ name: b.name, rate: rateFor(b, rateKind()) })).sort((a, b) => a.rate - b.rate);

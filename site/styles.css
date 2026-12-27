@@ -199,6 +199,7 @@ nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline;text
 
 /* the drummer calls the race */
 .call{display:grid;grid-template-columns:128px minmax(0,1fr) 150px;gap:20px;align-items:center;width:min(610px,100%);margin:-10px auto -134px;position:relative;z-index:2;min-height:170px}
+@media(max-width:1000px){.call{margin-bottom:0}}
 .drum{color:var(--on);font:20px/1 var(--h);text-align:center}.drum span{display:block}.drum svg{display:block;width:100%;overflow:visible}.drum .art{filter:var(--art);margin-bottom:6px}
 .drum>span:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.drum:active .art{transform:scale(.95)}
 .stick{transform-box:fill-box}.stick.l{transform-origin:100% 100%}.stick.r{transform-origin:0 100%}.drum:hover .stick.l,.beating .stick.l{animation:beat .31s ease-in infinite alternate}.drum:hover .stick.r,.beating .stick.r{animation:beat .31s -.31s ease-in infinite alternate}

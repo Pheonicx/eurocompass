@@ -55,7 +55,7 @@ export function weigh(light, heavy, score, taka) {
 }
 
 /* ---------- the tea stall ---------- */
-const GLASSES = [96, 134, 172, 210];
+const GLASSES = [64, 100, 136, 172];
 const STALL = `<svg viewBox="0 0 360 330" aria-hidden="true"><g ${ink(4)}>
   <path d="M40 96V316M320 96V316" stroke-width="12"/><path d="M40 96V316M320 96V316" stroke="#b9753a" stroke-width="5"/>
   <path d="M44 100H316V214H44Z" fill="#8a4b22"/><path d="M58 142H190M58 142V108M190 142V108" stroke-width="5"/><g fill="#face68"><path d="M66 118h20v22H66Z"/><path d="M94 112h18v28H94Z" fill="#dc4a37"/><path d="M120 120h24v20h-24Z" fill="#78a2dc"/><path d="M152 114h18v26h-18Z" fill="#b2d8ba"/></g>
