@@ -1,3 +1,4 @@
+import { parseAmount } from "../../site/js/format.js";
 // Run with: node --test "tests/site/*.test.mjs"
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -102,4 +103,9 @@ test("BRAC's wrong December readings are skipped, its real ones kept", () => {
   const days = [{ date: "2026-12-26", sell: 143.3802 }, { date: "2026-12-27", sell: 135.4858 }];
   assert.deepEqual(dropBadReadings("BRAC", days).map((d) => d.date), ["2026-12-27"]);
   assert.equal(dropBadReadings("CITY", days).length, 2);
+});
+
+test("amounts are read the way people type them", () => {
+  const read = { "12,131": 12131, "12.131": 12131, "1.212.131": 1212131, "12.5": 12.5, "0.125": 0.125, "১২,১৩১": 12131, "৭০০০": 7000, "€500": 500, "": 0, abc: 0 };
+  for (const [typed, value] of Object.entries(read)) assert.equal(parseAmount(typed), value, typed);
 });

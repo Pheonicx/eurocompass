@@ -25,12 +25,17 @@ function drawDocs() {
   // The same papers again, waiting to drop into the suitcase.
   const papers = STUDENT_FILE[selected].docs, middle = (papers.length - 1) / 2;
   $("case").innerHTML = CASE_BACK + papers.map(([icon], i) => `<img src="assets/i-${icon}.webp" alt="" style="--i:${((i - middle) / middle).toFixed(2)};--up:${i % 2}">`).join("") + CASE_FRONT + "<b>PACKED</b>";
+  // The scanner shows every paper the bank wants: solid once it's in the case, an empty outline while it's missing.
+  $("xray").innerHTML = papers.map(([icon]) => `<i><img src="assets/i-${icon}.webp" alt=""></i>`).join("") + "<b></b>";
   drawProgress();
 }
 function drawProgress() {
   const boxes = [...document.querySelectorAll("#docs input")], n = boxes.filter((b) => b.checked).length;
   document.querySelectorAll("#case img").forEach((p, i) => p.classList.toggle("in", boxes[i].checked));
   $("case").classList.toggle("full", n === boxes.length);
+  $("xray").classList.toggle("ok", n === boxes.length);
+  document.querySelectorAll("#xray i").forEach((p, i) => p.classList.toggle("in", boxes[i].checked));
+  $("xray").lastChild.textContent = n === boxes.length ? "ALL CLEAR" : `${boxes.length - n} MISSING`;
   $("prog").textContent = n === boxes.length ? `All ${n} papers packed. Off to the branch!` : n ? `${n} of ${boxes.length} papers packed` : `${boxes.length} papers to pack`;
 }
 
@@ -68,6 +73,7 @@ function drawTotals() {
     const total = costAt(b).total;
     if (bank.outOfDate) return `<div>${label}<span>${taka(Math.round(total))}</span></div>`;
     const diff = Math.round(total - cost.total);
+    if (!diff) return `<div>${label}<span>about the same</span></div>`;
     return `<div>${label}<span class="${diff > 0 ? "more" : "less"}">${taka(Math.abs(diff))} ${diff > 0 ? "more" : "less"}</span></div>`;
   }).join("");
 }
@@ -75,6 +81,7 @@ function drawTotals() {
 function redraw() {
   chips($("sb"), context.banks.filter((b) => STUDENT_FILE[b.key]).sort((a, b) => Object.keys(STUDENT_FILE).indexOf(a.key) - Object.keys(STUDENT_FILE).indexOf(b.key)), selected, (key) => {
     selected = key; store.set("bank", key); redraw();
+    $("roll").classList.remove("print"); void $("roll").offsetWidth; $("roll").classList.add("print");
   });
   drawDocs(); drawReceipt(); drawTotals();
 }

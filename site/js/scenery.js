@@ -1,14 +1,28 @@
 // Day/night, pause and the bottom menu.
 import { store } from "./format.js";
-import { GHAT, GATE, CITYLINE, TRAIN } from "./art.js";
+import { wireMoon } from "./moon.js";
+import { wireSky } from "./sky.js";
+import { GHAT, GATE } from "./art.js";
 
 export function wireScenery() {
   const root = document.documentElement;
-  for (const [id, art] of Object.entries({ ghat: GHAT, gate: GATE, cityline: CITYLINE, train: TRAIN })) document.getElementById(id).innerHTML = art;
-  document.getElementById("theme").onclick = () => {
-    root.dataset.theme = root.dataset.theme === "night" ? "day" : "night";
+  for (const [id, art] of Object.entries({ ghat: GHAT, gate: GATE })) document.getElementById(id).innerHTML = art;
+  const theme = document.getElementById("theme");
+  const words = document.getElementById("phase");
+  // Just after an update, a browser may still hold the older page, which has no place for the moon.
+  const moon = words ? wireMoon(theme, words) : { show() {}, rise() {}, month() {}, set() {} };
+  const night = () => root.dataset.theme === "night";
+  wireSky(document.getElementById("top"));
+  wireSky(document.querySelector("footer"));
+  if (night()) moon.rise();
+  theme.onclick = () => {
+    root.dataset.theme = night() ? "day" : "night";
     store.set("theme", root.dataset.theme);
+    if (night()) moon.rise(); else moon.set();
   };
+  theme.onpointerenter = (e) => { if (night() && e.pointerType === "mouse") moon.month(); };
+  // A page left open for days still shows the right moon when someone comes back to it.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) moon.show(); });
   document.getElementById("pause").onclick = (e) => {
     e.currentTarget.setAttribute("aria-pressed", document.body.classList.toggle("still"));
   };
