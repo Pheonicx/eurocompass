@@ -56,6 +56,10 @@ test("the sheet link is the bank's PDF when we have it, and its rate page when w
   const read = (banks) => buildBanks({ banks }, h, NOW)[0].missed;
   assert.equal(read([]), true); // failed this run: not the same as having no student rate
   assert.equal(read([{ bank: "CITY" }]), false);
+  const kept = buildBanks({ banks: [], last_good: [{ bank: "CITY", rate_date: "2026-12-24", student: { rate: 134 } }] }, h, NOW)[0];
+  assert.equal(kept.missed, false);
+  assert.equal(kept.student.rate, 134);
+  assert.equal(new Date(kept.sheetDate).toISOString().slice(0, 10), "2026-12-24"); // its own date, not today's
   const link = (source_url) => buildBanks({ banks: [{ bank: "CITY", source_url }] }, h, NOW)[0].sheetUrl;
   assert.equal(link("https://citybankplc.com/a.pdf"), "https://citybankplc.com/a.pdf");
   assert.equal(link(undefined), "https://www.citybankplc.com/exchange-rates");

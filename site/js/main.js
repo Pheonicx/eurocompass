@@ -74,7 +74,7 @@ function renderBoard(ranked) {
     row.dataset.x = b.outOfDate ? 0 : 1 - gap / range;
     at(".rk").textContent = b.outOfDate ? "" : i + 1;
 const dated = b.sheetDate ? "sheet of " + day(b.sheetDate, b.outOfDate ? { day: "numeric", month: "short", year: "numeric" } : undefined) : "seen " + day(b.readAt);
-    at(".nm").innerHTML = `${sheetLink(b)}<small>${dated}${rateKind() === "student" && !hasStudentRate(b) ? `<br>normal, ${b.missed ? "we couldn't read today's student rate" : "no student rate listed"}` : ""}</small>`;
+    at(".nm").innerHTML = `${sheetLink(b)}<small>${dated}${rateKind() === "student" && !hasStudentRate(b) ? `<br>normal, ${b.missed ? "we couldn't read its student rate" : "no student rate listed"}` : ""}</small>`;
     at(".rt").textContent = taka(rateFor(b, rateKind()), 2);
     at(".ex").innerHTML = b.outOfDate ? '<span class="stamp">OUT OF DATE</span>'
       : i ? `<b>${taka(Math.round(gap * eur))}</b> ${send ? "more" : "less"}` : `<b>${send ? "cheapest" : "pays most"}</b>`;
