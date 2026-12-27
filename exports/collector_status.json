@@ -1,38 +1,38 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-26T23:09:25.489792+00:00",
+    "last_checked_at": "2026-12-27T02:55:53.000927+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-26T23:09:25.489792+00:00",
+    "last_success_at": "2026-12-27T02:55:53.000927+00:00",
     "last_buy": 131.04,
     "last_sell": 135.88,
     "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-26T23:09:29.223432+00:00",
+    "last_checked_at": "2026-12-27T02:55:56.837682+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-26T23:09:29.223432+00:00",
+    "last_success_at": "2026-12-27T02:55:56.837682+00:00",
     "last_buy": 131.9478,
     "last_sell": 134.5758,
     "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-26T23:09:31.457093+00:00",
+    "last_checked_at": "2026-12-27T02:55:59.334965+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-26T23:09:31.457093+00:00",
+    "last_success_at": "2026-12-27T02:55:59.334965+00:00",
     "last_buy": 140.9701,
     "last_sell": 143.3802
   },
   "PRIME": {
-    "last_checked_at": "2026-12-26T23:09:37.012370+00:00",
+    "last_checked_at": "2026-12-27T02:56:05.570560+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-26T23:09:37.012370+00:00",
+    "last_success_at": "2026-12-27T02:56:05.570560+00:00",
     "last_buy": 132.1252,
     "last_sell": 135.131,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-26T23:09:45.916723+00:00",
+    "last_checked_at": "2026-12-27T02:56:18.789411+00:00",
     "last_status": "failed",
     "last_success_at": "2026-12-24T03:45:43.714894+00:00",
     "last_buy": 132.6419,
