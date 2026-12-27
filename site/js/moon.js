@@ -28,15 +28,32 @@ export function litShape(angle) {
   return `M0 -${R}A${R} ${R} 0 0 ${growing ? 1 : 0} 0 ${R}A${edge} ${R} 0 0 ${growing === more ? 1 : 0} 0 -${R}Z`;
 }
 
-const star = (x, y, s) => `<path class="tw" d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y} ${x} ${y} ${x} ${y + s} ${x} ${y} ${x - s} ${y} ${x} ${y} ${x} ${y - s}Z"/>`;
-const SEAS = `<path d="M-19 -22C-9 -31 3 -25 1 -16S-15 -5 -21 -10 -25 -18 -19 -22ZM9 -20C17 -26 27 -17 24 -9S10 -7 8 -12 5 -17 9 -20ZM-27 4C-20 -1 -10 4 -12 12S-26 19 -29 13 -31 7 -27 4Z"/><circle cx="12" cy="7" r="5"/><circle cx="4" cy="26" r="6.5"/><circle cx="23" cy="17" r="3.5"/>`;
+const SEAS = `<circle cx="-25" cy="-16" r="6"/><circle cx="22" cy="-24" r="7"/><circle cx="-4" cy="-31" r="4"/><circle cx="29" cy="12" r="4.5"/><circle cx="-18" cy="27" r="5"/><circle cx="13" cy="30" r="4"/>`;
+// Asleep, but one eye opens now and then to check on you.
+const FACE = `<path d="M-20-2Q-13 6-6-2M-5 14Q2 20 9 13"/><path class="shut" d="M8-3Q15 5 22-3"/><g class="open"><circle cx="15" cy="-1" r="5.5"/></g>`;
 const MOON = `<svg viewBox="-60 -60 120 120" aria-hidden="true"><defs><clipPath id="lit"><path/></clipPath></defs>
-  <circle class="glow" r="50"/>${star(-49, -37, 8)}${star(50, 36, 6)}${star(46, -46, 5)}
-  <g class="ball"><circle r="${R}" fill="#4b4378"/><g fill="#3b3462">${SEAS}</g>
-  <g clip-path="url(#lit)"><circle r="${R}" fill="#fde7ae"/><g fill="#e9b04f">${SEAS}</g><circle r="${R}" fill="url(#dots)"/></g>
+  <circle class="glow" r="50"/><g class="zz"><text x="-42" y="-34">z</text><text x="-42" y="-34">z</text><text x="-42" y="-34">z</text></g>
+  <g class="ball"><circle r="${R}" fill="#4b4378"/><g fill="#3b3462">${SEAS}</g><g class="face" stroke="#a79bd6">${FACE}</g>
+  <g clip-path="url(#lit)"><circle r="${R}" fill="#fde7ae"/><g fill="#efbe67">${SEAS}</g><circle r="${R}" fill="url(#dots)"/>
+  <g fill="#f08cb4"><circle cx="-22" cy="9" r="4.5"/><circle cx="25" cy="7" r="4.5"/></g><g class="face" stroke="#2a1a16">${FACE}</g></g>
   <circle r="${R}" fill="none" stroke="#2a1a16" stroke-width="5"/></g></svg>`;
 
-// Returns { show, play }: show draws today's shape, play runs through the shapes up to it.
+// Rises over the hut on the Bangladesh side, crosses the sky and stops at the button.
+function cross(button, ms) {
+  const hero = button.closest("header").getBoundingClientRect(), spot = button.getBoundingClientRect();
+  const x = hero.left - spot.left + hero.width * 0.06, y = Math.min(hero.height - 260, innerHeight * 0.8) - (spot.top - hero.top);
+  const top = -(spot.top - hero.top) * 0.5; // the highest point of the arc
+  const frames = Array.from({ length: 25 }, (_, i) => {
+    const k = i / 24, back = 1 - k;
+    return { transform: `translate(${x * back ** 1.4}px,${y * back ** 3 + top * 3 * k * back}px) rotate(${-300 * back}deg)` };
+  });
+  button.classList.add("rising");
+  const trip = button.querySelector(".mo").animate(frames, { duration: ms, easing: "cubic-bezier(.45,.05,.4,1)" });
+  trip.onfinish = trip.oncancel = () => button.classList.remove("rising");
+  return trip;
+}
+
+// Returns { show, rise, month, set }.
 export function wireMoon(button, words) {
   button.querySelector(".mo").innerHTML = MOON;
   const lit = button.querySelector("#lit path"), glow = button.querySelector(".glow");
@@ -53,12 +70,9 @@ export function wireMoon(button, words) {
     const [size, way] = moonWords(now).split(", ");
     words.innerHTML = size + (way ? `<i>, ${way}</i>` : "");
   };
-  // A whole month ends on the same shape it started from, so it can follow the mouse without a jump.
-  const play = (wholeMonth) => {
-    if (frame && wholeMonth) return;
-    show();
-    if (document.body.classList.contains("still") || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-    const from = wholeMonth ? now.angle - 360 : 0, span = now.angle - from, ms = 900 + span * 5;
+  const calm = () => document.body.classList.contains("still") || matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const run = (from, ms) => {
+    const span = now.angle - from;
     let start;
     const step = (t) => {
       start ??= t;
@@ -69,6 +83,20 @@ export function wireMoon(button, words) {
     draw(from);
     frame = requestAnimationFrame(step);
   };
+  let trip;
+  const set = () => { trip?.cancel(); trip = null; };
+  const rise = () => {
+    show(); set();
+    if (calm()) return;
+    trip = cross(button, 3600);
+    run(0, 4000);
+  };
+  // A whole month ends on the shape it started from, so there is no jump.
+  const month = () => {
+    if (frame || calm()) return;
+    show();
+    run(now.angle - 360, 2700);
+  };
   show();
-  return { show, play };
+  return { show, rise, month, set };
 }

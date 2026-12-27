@@ -59,9 +59,28 @@ nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline;text
 .sun .r{animation:spin 40s linear infinite}.sun:hover .r{animation-duration:6s}
 .sun .mo{position:absolute;inset:0;opacity:0;transform:translate(-34px,96px) rotate(-70deg);transition:transform .5s ease-in,opacity .35s .1s}.sun .fa,.sun .r{transition:opacity .5s}
 .sun .mo svg{width:100%;height:100%;overflow:visible}
-.ball{animation:rock 9s ease-in-out infinite}@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-3px) rotate(7deg)}}
-.glow{fill:#fde7ae}.tw{fill:#fde7ae;transform-box:fill-box;transform-origin:center;animation:twinkle 3.4s ease-in-out infinite}.tw:nth-of-type(2){animation-delay:-1.2s}.tw:nth-of-type(3){animation-delay:-2.3s}@keyframes twinkle{50%{transform:scale(.35) rotate(45deg);opacity:.5}}
-:root[data-theme=night] .sun .mo{opacity:1;transform:none;transition:transform 1.5s cubic-bezier(.2,1.25,.4,1),opacity .4s}:root[data-theme=night] .sun :is(.fa,.r){opacity:0}
+.ball{animation:rock 9s ease-in-out infinite}@keyframes rock{0%,100%{transform:rotate(-9deg)}50%{transform:translateY(-3px) rotate(6deg) scale(1.04)}}
+.glow{fill:#fde7ae}.face{fill:none;stroke-width:3.6;stroke-linecap:round}
+.shut{animation:peek 9s step-end infinite}.open{opacity:0;animation:peek2 9s step-end infinite}.open circle{fill:#2a1a16;stroke:#fffcf7;stroke-width:3}
+@keyframes peek{70%{opacity:0}84%{opacity:1}}@keyframes peek2{70%{opacity:1}84%{opacity:0}}
+.sun:hover .shut{animation:none;opacity:0}.sun:hover .open{animation:none;opacity:1}
+.zz text{font:20px/1 var(--h);fill:#fde7ae;opacity:0;animation:snore 4.5s linear infinite}.zz text+text{animation-delay:1.5s}.zz text+text+text{animation-delay:3s}
+@keyframes snore{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translate(-20px,-30px);opacity:0}}
+/* behind the headline while it crosses */
+.sun.rising{z-index:1}.sun.rising :is(.zz,.ph){opacity:0!important;animation:none}
+
+/* night sky: the stars come out behind the moon as it crosses */
+.sky{filter:none;inset:0;width:100%;height:100%;pointer-events:none}
+.strip{fill:#fffcf7;opacity:0;transition:opacity .3s}:root[data-theme=night] .strip{opacity:1;transition:opacity .8s calc(.3s + var(--i)*.24s)}
+.sky .t0{fill:#face68}.sky .t1{fill:#f6accf}
+.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{transform:scale(.4) rotate(45deg);opacity:.45}}
+.plough{fill:#fffcf7;opacity:0;transition:opacity .3s}:root[data-theme=night] .plough{opacity:1;transition:opacity .8s 1.8s}
+.plough path:not(.tw){fill:none;stroke:#fffcf7;stroke-width:1.8;opacity:.5}.plough .tw{fill:#face68}.plough text{font:19px/1 var(--h);fill:#face68}
+.join{stroke-dasharray:1;stroke-dashoffset:1}:root[data-theme=night] .join{stroke-dashoffset:0;transition:stroke-dashoffset 2s 2.4s}
+.point{stroke-dasharray:3 8;stroke-linecap:round}
+.shoot{opacity:0;fill:#face68}.shoot path:first-child{opacity:.55}:root[data-theme=night] .shoot{animation:shoot 11s 5s linear infinite}
+@keyframes shoot{0%{transform:translate(5vw,60px);opacity:0}1%{opacity:1}9%{transform:translate(85vw,240px);opacity:1}10%,100%{transform:translate(92vw,256px);opacity:0}}
+:root[data-theme=night] .sun .mo{opacity:1;transform:none;transition:opacity .3s}:root[data-theme=night] .sun :is(.fa,.r){opacity:0}
 .sun span{position:absolute;right:88%;top:62%;font:17px/1 var(--h);white-space:nowrap;opacity:0;transform:translateX(8px);transition:.25s;color:var(--on)}
 .sun .ph{top:36%;right:96%;text-align:right;line-height:1.15}.sun .ph b{display:block;font-weight:inherit}.sun .ph i{font-style:inherit}
 .sun:is(:hover,:focus-visible) .ask,:root[data-theme=night] .sun .ph{opacity:1;transform:none}:root[data-theme=night] .sun .ask{opacity:0}
