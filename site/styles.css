@@ -57,10 +57,14 @@ nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline;text
 .sun{position:absolute;z-index:4;width:104px;height:104px;right:-14px;top:76px;border-radius:50%}
 .sun img{position:absolute;inset:0;width:100%;height:100%}
 .sun .r{animation:spin 40s linear infinite}.sun:hover .r{animation-duration:6s}
-.sun .mo{opacity:0;transform:rotate(-50deg);transition:.5s}.sun .fa,.sun .r{transition:opacity .5s}
-:root[data-theme=night] .sun .mo{opacity:1;transform:none}:root[data-theme=night] .sun :is(.fa,.r){opacity:0}
-.sun span{position:absolute;right:88%;top:62%;font:17px/1 var(--h);white-space:nowrap;opacity:0;transform:translateX(8px);transition:.25s}
-.sun:is(:hover,:focus-visible) span{opacity:1;transform:none}
+.sun .mo{position:absolute;inset:0;opacity:0;transform:translate(-34px,96px) rotate(-70deg);transition:transform .5s ease-in,opacity .35s .1s}.sun .fa,.sun .r{transition:opacity .5s}
+.sun .mo svg{width:100%;height:100%;overflow:visible}
+.ball{animation:rock 9s ease-in-out infinite}@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-3px) rotate(7deg)}}
+.glow{fill:#fde7ae}.tw{fill:#fde7ae;transform-box:fill-box;transform-origin:center;animation:twinkle 3.4s ease-in-out infinite}.tw:nth-of-type(2){animation-delay:-1.2s}.tw:nth-of-type(3){animation-delay:-2.3s}@keyframes twinkle{50%{transform:scale(.35) rotate(45deg);opacity:.5}}
+:root[data-theme=night] .sun .mo{opacity:1;transform:none;transition:transform 1.5s cubic-bezier(.2,1.25,.4,1),opacity .4s}:root[data-theme=night] .sun :is(.fa,.r){opacity:0}
+.sun span{position:absolute;right:88%;top:62%;font:17px/1 var(--h);white-space:nowrap;opacity:0;transform:translateX(8px);transition:.25s;color:var(--on)}
+.sun .ph{top:36%;right:96%;text-align:right;line-height:1.15}.sun .ph b{display:block;font-weight:inherit}.sun .ph i{font-style:inherit}
+.sun:is(:hover,:focus-visible) .ask,:root[data-theme=night] .sun .ph{opacity:1;transform:none}:root[data-theme=night] .sun .ask{opacity:0}
 
 /* the calculator is a ferry ticket: notched edges and a tear-off stub */
 .kind{display:flex;margin-top:14px;border:2.5px solid #2a1a16;border-radius:11px 9px 12px 8px;overflow:hidden}

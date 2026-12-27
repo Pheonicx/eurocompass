@@ -21,7 +21,7 @@ h2{font-size:clamp(36px,11.4vw,58px)}
 .now small{font-size:13px;margin-top:3px}
 .now{margin-top:12px;font-size:clamp(11.5px,3.55vw,17px);font-stretch:75%}
 .sun{top:4px;right:-4px;width:72px;height:72px}
-.sun span{display:none}
+.sun .ask{display:none}.sun .ph{font-size:14px;top:30%;right:98%}@media(max-width:389px){.sun .ph i{display:none}}@media(max-width:349px){.sun .ph{display:none}}
 .calc{position:relative;top:auto;right:auto;width:auto;margin-top:24px;transform:rotate(.4deg)}
 .calc .in{padding:8px 26px 18px}
 .tabs{gap:8px;padding-bottom:0}
