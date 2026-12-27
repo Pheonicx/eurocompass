@@ -11,8 +11,10 @@
 <meta property="og:description" content="Compare what Bangladeshi banks charge for a euro, fees included, before you send money to Germany.">
 <meta property="og:image" content="https://pheonicx.github.io/eurocompass/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/coin.webp">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="preload" href="assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/londrina-solid.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="phone.css" media="(max-width:860px)">
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("ec.theme"))||(matchMedia("(prefers-color-scheme:dark)").matches?"night":"day")}catch{document.documentElement.dataset.theme="day"}</script>
@@ -21,39 +23,37 @@
 <noscript><p style="padding:20px">EuroCompass needs JavaScript to work out the rates. Please turn it on and reload.</p></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
-<symbol id="rose" viewBox="0 0 100 100"><g><path d="M50 1 58 42 99 50 58 58 50 99 42 58 1 50 42 42Z" fill="currentColor"/><path d="M50 1 58 42 50 50 42 42Z" fill="#d6328a"/><circle cx="50" cy="50" r="5" fill="#fffcf7"/></g></symbol>
+<pattern id="ripple" width="150" height="64" patternUnits="userSpaceOnUse"><path d="M12 16Q22 8 32 16T52 16M92 46Q102 38 112 46T132 46" fill="none" stroke="#fffcf7" stroke-width="3" stroke-linecap="round" opacity=".38"/></pattern>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="2" cy="2" r="1.3" fill="#2a1a16" opacity=".22"/></pattern>
 </defs></svg>
 
 <header class="hero plate" id="top">
-  <div class="ghost" id="ghost" aria-hidden="true"></div>
   <img class="scene c2" src="assets/cloud-a.webp" alt=""><img class="scene c1" src="assets/cloud-a.webp" alt="">
-  <img class="scene c3" src="assets/cloud-b.webp" alt=""><img class="scene c4" src="assets/cloud-c.webp" alt="">
+  <img class="scene c3" src="assets/cloud-b.webp" alt="">
   <img class="scene bank-l" src="assets/home.webp" alt=""><img class="scene bank-r" src="assets/away.webp" alt="">
   <div class="scene riv"></div>
-  <div class="scene sail"><img src="assets/boat.webp" alt=""></div>
+  <div class="scene sail" aria-hidden="true"><div class="hold"><p class="cargo"><span class="t" id="cargo-t"></span><span class="e" id="cargo-e"></span></p><img src="assets/boat.webp" alt=""></div></div>
   <div class="scene riv f"></div>
   <img class="scene lily" style="width:150px;left:3%;bottom:-150px" src="assets/shapla.webp" alt=""><img class="scene lily" style="width:112px;left:12.5%;bottom:-86px;animation-delay:-2s" src="assets/shapla2.webp" alt="">
-  <img class="scene lily" style="width:172px;right:2.5%;bottom:-150px;animation-delay:-3s" src="assets/shapla.webp" alt="">
-  <div class="fly taka path" style="--s:92px;--t:31s;offset-path:path('M-60 560C200 380 380 660 640 480S1000 120 1200 160 1500 60 1700 200')"><i></i><i></i><img src="assets/fly-body.webp" alt=""></div>
-  <div class="fly euro path" style="--s:70px;--t:38s;animation-delay:-19s;offset-path:path('M-60 420C160 540 460 420 620 560S900 640 1100 600 1400 420 1700 520')"><i></i><i></i><img src="assets/fly-body.webp" alt=""></div>
+  <div class="fly path" style="--s:88px;--t:34s;offset-path:path('M-60 560C200 380 380 660 640 480S1000 120 1200 160 1500 60 1700 200')"><span class="taka"><i></i><i></i></span><span class="euro"><i></i><i></i></span><img src="assets/fly-body.webp" alt=""></div>
   <div class="w" style="height:100%">
-    <nav aria-label="Main"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#rose"/></svg>EuroCompass</a><a href="#rates">Today's rates</a><a href="#history">Last 10 days</a><a href="#wait">Send or wait</a><a href="#student">Student file</a><a href="#questions">Questions</a></nav>
+    <nav aria-label="Main"><a class="logo" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#f2b53c" stroke="#2a1a16" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="#face68" stroke="#2a1a16" stroke-width="2.500"/><path d="M69 31A27 27 0 1 0 69 69" fill="none" stroke="#2a1a16" stroke-width="11" stroke-linecap="round"/><g class="ndl"><g transform="rotate(20 46 50)"><path d="M46 41 4 50 46 59Z" fill="#e0428f" stroke="#2a1a16" stroke-width="3" stroke-linejoin="round"/><path d="M46 41 78 50 46 59Z" fill="#fffcf7" stroke="#2a1a16" stroke-width="3" stroke-linejoin="round"/><circle cx="46" cy="50" r="3.500" fill="#2a1a16"/></g></g></svg>EuroCompass</a><a href="#rates">Today's race</a><a href="#history">Last 10 days</a><a href="#wait">Send or wait</a><a href="#student">Student file</a><a href="#questions">Questions</a></nav>
     <div class="copy">
-      <h1>Pay fewer taka<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>for every euro</span></h1>
+      <h1>Pay fewer taka <br>for every euro</h1>
       <p class="now" id="now">Reading today's rate sheets…</p>
       <p class="d">EuroCompass reads the rate sheets of five Bangladeshi banks through the day and works out what your transfer to Germany will cost at each one.</p>
-      <div class="cta"><a class="btn" href="#rates">Compare the banks</a><a href="#student">Get my student file ready</a></div>
+      <div class="cta"><a class="btn" href="#rates">Watch the banks race</a><a href="#student">Pack my student file</a></div>
     </div>
     <button class="sun" id="theme" aria-label="Switch between day and night"><img class="r" src="assets/sun-rays.webp" alt=""><img class="fa" src="assets/sun-face.webp" alt=""><img class="mo" src="assets/moon.webp" alt=""><span>day or night?</span></button>
-    <section class="calc sheet busy" id="calc" aria-label="Transfer calculator">
-      <div class="tape" style="left:38%;top:-14px"></div>
+    <section class="calc busy" id="calc" aria-label="Transfer calculator">
       <div class="in">
         <div class="tabs"><button data-mode="send" aria-pressed="true">Taka to euro</button><button data-mode="back" aria-pressed="false">Euro to taka</button></div>
+        <div class="kind" id="kind" role="group" aria-label="Which rate"><button data-kind="student">Student rate</button><button data-kind="normal">Normal rate</button></div>
         <div class="amt"><label for="amt" id="amtl"></label><b aria-hidden="true">€</b><input id="amt" maxlength="10" inputmode="numeric" enterkeyhint="done" value="12,131" autocomplete="off"></div>
         <div aria-live="polite"><p class="win" id="win"></p><div class="tot" id="tot">৳…</div><p class="save" id="save"></p></div>
+        <p class="older" id="older" hidden></p>
         <p class="fine" id="fine"></p>
       </div>
-      <div class="fly usd sit" style="--s:88px;z-index:6;right:-38px;top:-36px;transform:rotate(24deg)"><i></i><i></i><img src="assets/fly-body.webp" alt=""></div>
     </section>
   </div>
   <button class="pause" id="pause" aria-label="Pause the animation" aria-pressed="false"><svg class="s" viewBox="0 0 14 16"><path d="M1 0h4v16H1zM9 0h4v16H9z" fill="currentColor"/></svg><svg class="p" viewBox="0 0 14 16"><path d="M1 0 14 8 1 16Z" fill="currentColor"/></svg></button>
@@ -61,79 +61,83 @@
 
 <main>
 <section class="rates plate sec" id="rates">
-  <img loading="lazy" class="swirl" src="assets/sw2.webp" alt="" style="opacity:.55"><img loading="lazy" class="swirl" src="assets/sw1.webp" alt="">
   <div class="w">
-    <div class="head"><h2>Today's rates<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg><span id="rh">lowest wins</span></span></h2></div>
-    <div class="board sheet"><div class="tape" style="left:9%;top:-14px;--r:-5deg"></div><div class="tape" style="right:8%;top:-12px;--r:4deg"></div><div class="in"><div class="axis"><span></span><span></span><span id="ax"></span><span>Taka per euro</span><span id="axe"></span></div><div id="rows"></div></div></div>
+    <div class="head"><h2>Today's boat race</h2><p><span id="rh"></span> <span id="tip"></span> <button class="link" id="again">Race again</button></p></div>
+  </div>
+  <div class="race">
+    <div class="scene hill l" id="ghat"></div><div class="scene hill r" id="gate"></div>
+    <div class="land l" aria-hidden="true"></div><div class="land r" aria-hidden="true"></div>
+    <div class="signs" aria-hidden="true"><b>Bangladesh</b><b>Germany</b></div>
+    <ol id="rows"></ol>
   </div>
 </section>
 
-<section class="hist sec" id="history"><div class="w">
-  <div class="head"><h2>Last 10 days<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>bank by bank</span></h2><div class="chips" id="hb" role="group" aria-label="Choose a bank"></div></div>
-  <svg class="chart" id="chart" viewBox="0 0 1180 330" role="img"></svg>
-  <p class="say" id="say"></p>
-</div></section>
+<section class="hist plate sec" id="history">
+  <div class="w">
+    <div class="head"><h2 id="hh">Low water, cheap euro</h2><p id="hp"></p></div>
+    <div class="chips" id="hb" role="group" aria-label="Choose a bank"></div>
+    <p class="say" id="say"></p>
+  </div>
+  <svg class="chart tide" id="chart" role="slider" tabindex="0" aria-label="Day"></svg>
+</section>
 
 <section class="wait plate sec" id="wait">
-  <img class="scene moon" src="assets/moon.webp" alt="" loading="lazy">
   <div class="w">
-    <div class="head"><h2>Send now<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>or wait?</span></h2></div>
+    <div class="head"><h2>Send now or wait?</h2><p>The lighthouse stands on today. Its beam lights up where the rate could be a week from now. A wide beam means nobody can really tell.</p></div>
     <div class="duo">
       <div>
         <div class="chips" id="fb" role="group" aria-label="Choose a bank to look ahead"></div>
         <svg class="chart" id="ahead" viewBox="0 0 760 330" role="img"></svg>
         <p class="verdict" id="verdict"></p>
-        <p class="small">This is a straight line through the last two weeks, and the shaded area is where rates could reasonably land. It doesn't know about news, holidays or central bank decisions, so don't miss a deadline because of it.</p>
+        <p class="small">The beam follows a straight line through the last two weeks of the bank's normal rate. It doesn't know about news, holidays or central bank decisions, so don't miss a deadline because of it.</p>
       </div>
       <div>
         <div class="dial sheet"><div class="tape" style="left:36%;top:-14px;--r:3deg"></div><div class="in"><h3>Does the bank matter today?</h3>
-          <svg viewBox="0 0 300 176" role="img" id="dial" aria-label=""><g fill="none" stroke-width="30"><path d="M40 146A110 110 0 0 1 95 50.700" stroke="#b2d8ba"/><path d="M95 50.700A110 110 0 0 1 205 50.700" stroke="#face68"/><path d="M205 50.700A110 110 0 0 1 260 146" stroke="#f086b0"/></g><g fill="none" stroke="#2a1a16" stroke-width="3.500" filter="url(#wob)"><path d="M25 146A125 125 0 0 1 275 146"/><path d="M55 146A95 95 0 0 1 245 146"/></g><g class="needle" id="needle"><path d="M150 38 158 146 150 158 142 146Z" fill="#2a1a16"/><circle cx="150" cy="146" r="12" fill="#ec6eb0" stroke="#2a1a16" stroke-width="4"/></g><g font-size="13" fill="#2a1a16" style="font-family:var(--h)"><text x="40" y="172" text-anchor="middle">hardly</text><text x="260" y="172" text-anchor="middle">a lot</text></g></svg>
+          <svg viewBox="0 0 300 176" role="img" id="dial" aria-label=""><g fill="none" stroke-width="30"><path d="M40 146A110 110 0 0 1 95 50.700" stroke="#b2d8ba"/><path d="M95 50.700A110 110 0 0 1 205 50.700" stroke="#face68"/><path d="M205 50.700A110 110 0 0 1 260 146" stroke="#f086b0"/></g><g fill="none" stroke="#2a1a16" stroke-width="3.500" filter="url(#wob)"><path d="M25 146A125 125 0 0 1 275 146"/><path d="M55 146A95 95 0 0 1 245 146"/></g><g class="needle" id="needle"><path d="M150 38 158 146 150 158 142 146Z" fill="#e0428f" stroke="#2a1a16" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="146" r="12" fill="#face68" stroke="#2a1a16" stroke-width="4"/></g><g font-size="13" fill="#2a1a16" style="font-family:var(--h)"><text x="40" y="172" text-anchor="middle">hardly</text><text x="260" y="172" text-anchor="middle">a lot</text></g></svg>
           <p id="gap"></p><p id="fresh"></p></div></div>
-        <div class="pig scene" style="position:relative"><img src="assets/pig.webp" alt="" loading="lazy"><b>z</b><b>z</b></div>
+        <button class="pig" id="pig" aria-describedby="pigt"><img class="drop" src="assets/coin.webp" alt=""><img class="body" src="assets/pig.webp" alt="Drop a coin in the piggy bank" loading="lazy"></button><p class="pigt" id="pigt"></p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="stu plate sec" id="student">
-  <div class="side" aria-hidden="true">STUDENT FILE</div>
   <div class="w">
-    <div class="head"><h2>Open a student<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>file at a bank</span></h2><p>Pick a bank, tick off the papers you already have, and correct any charge the branch quotes you differently.</p></div>
+    <div class="head"><h2>Pack your student file</h2><p>Pick a bank, tick off the papers you already have, and correct any charge the branch quotes you differently.</p></div>
     <div class="chips" id="sb" role="group" aria-label="Choose a bank for your student file"></div>
     <div class="two">
-      <div><p class="prog" id="prog" aria-live="polite"></p><ul class="docs" id="docs"></ul></div>
+      <div><div class="pack"><div class="case" id="case" aria-hidden="true"></div><p class="prog" id="prog" aria-live="polite"></p></div><ul class="docs" id="docs"></ul></div>
       <div class="rec sheet"><div class="tape" style="left:38%;top:-14px;--r:2deg"></div><div class="in" id="rec"></div></div>
     </div>
   </div>
 </section>
 
 <section class="qs plate sec" id="questions"><div class="w g">
-  <h2>Fair<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>questions</span></h2>
+  <h2>Fair questions</h2>
   <div>
-    <details open><summary>Why is the lowest rate the best one?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><p>When you send money to Germany you are buying euros, so a lower rate means each euro costs you fewer taka. When you bring euros home it flips, and the highest rate wins.</p></details>
-    <details><summary>Which rate do you compare?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><p>The TT rate, the one banks use for transfers between accounts. Cash and card rates are different and usually worse.</p></details>
-    <details><summary>What happens when a bank's sheet is old?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><p>It stays on the board with a stamp, but it can't be ranked or recommended until a newer sheet arrives.</p></details>
-    <details><summary>Do you move my money?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><p>No. EuroCompass only compares published rates and isn't connected to any bank. Confirm the final rate with your branch before you sign.</p></details>
+    <details open><summary>Why is the lowest rate the best one?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><div class="an"><svg class="dood" viewBox="0 0 170 100" aria-hidden="true"><g fill="none" stroke="#2a1a16" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M20 88q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M20 79q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M20 70q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 88q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 79q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 70q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 61q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 52q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 43q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path d="M96 34q0 -7 19 -7t19 7 -19 7 -19 -7" fill="#face68"/><path class="dr" pathLength="1" d="M14 52C26 40 60 44 66 62" stroke="#17764a"/><path class="dr" pathLength="1" d="M27 38 36 48 54 22" stroke="#17764a" stroke-width="6"/></g></svg><p>When you send money to Germany you are buying euros, so a lower rate means each euro costs you fewer taka. When you bring euros home it flips, and the highest rate wins.</p></div></details>
+    <details><summary>Which rate do you compare?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><div class="an"><svg class="dood" viewBox="0 0 170 100" aria-hidden="true"><g fill="none" stroke="#2a1a16" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M8 88H52M12 88V54H48V88M6 54 30 34 54 54ZM22 62V80M38 62V80" fill="#fffcf7"/><path d="M118 88H162M122 88V54H158V88M116 54 140 34 164 54ZM132 62V80M148 62V80" fill="#fffcf7"/><path class="dr" pathLength="1" d="M34 26C56 2 112 2 134 24M134 24 132 11M134 24 121 21" stroke="#e0428f" stroke-width="4.500"/></g></svg><p>You choose. "Student rate" is the special rate some banks give when you send money through a student file. "Normal rate" is the TT rate for any other transfer. Sonali Bank doesn't print a student rate, so we count its normal one and say so. Cash and card rates are different.</p></div></details>
+    <details><summary>What happens when a bank's sheet is old?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><div class="an"><svg class="dood" viewBox="0 0 170 100" aria-hidden="true"><g fill="none" stroke="#2a1a16" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M48 12 116 8 122 88 54 92Z" fill="#fffcf7"/><path d="M60 28 104 25M61 40 92 38M62 52 106 49"/><g class="pop"><path d="M40 60 132 44 136 68 44 84Z" fill="#fbe3dc" stroke="#c93a28"/><text x="89" y="71" transform="rotate(-10 89 66)" text-anchor="middle" font-size="19" fill="#c93a28" stroke="none" style="font-family:var(--f)">OLD SHEET</text></g></g></svg><p>Its boat stays tied up with a stamp, but it can't be ranked or recommended until a newer sheet arrives.</p></div></details>
+    <details><summary>Do you move my money?<svg viewBox="0 0 22 22"><path d="M11 1v20M1 11h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></summary><div class="an"><svg class="dood" viewBox="0 0 170 100" aria-hidden="true"><g fill="none" stroke="#2a1a16" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54C42 14 104 14 132 54 104 92 42 92 14 54Z" fill="#fffcf7"/><circle class="look" cx="73" cy="54" r="18" fill="#78a2dc"/><circle class="look" cx="73" cy="54" r="7" fill="#2a1a16"/><path class="dr" pathLength="1" d="M34 20 27 9M73 12V1M112 20 119 9"/></g></svg><p>No. EuroCompass only compares published rates and isn't connected to any bank. Confirm the final rate with your branch before you sign.</p></div></details>
   </div>
 </div></section>
 </main>
 
 <footer class="plate">
   <svg class="torn" viewBox="0 0 1400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1400V24L1290 33 1160 22 1010 36 880 27 730 40 590 26 440 37 300 24 150 38 0 26Z"/></svg>
-  <img loading="lazy" class="scene" style="width:340px;left:-90px;top:120px" src="assets/cloud-b.webp" alt=""><img loading="lazy" class="scene" style="width:380px;right:-120px;top:70px" src="assets/cloud-b.webp" alt="">
-  <div class="foot sheet"><div class="in"><div><h2>Send it<span class="l2"><svg class="rose" aria-hidden="true"><use href="#rose"/></svg>wisely</span></h2><a class="btn" href="#top">Work out my transfer</a></div><div><p id="stampt"></p><p>Independent. Not affiliated with any bank.</p></div><nav aria-label="Footer"><a href="#rates">Today's rates</a><a href="#history">Last 10 days</a><a href="#wait">Send or wait</a><a href="#student">Student file</a><a href="https://github.com/Pheonicx/eurocompass">Source on GitHub</a></nav></div></div>
-  <img loading="lazy" class="scene field" src="assets/field.webp" alt="">
-  <img loading="lazy" class="scene fl lily" style="width:190px;left:7%;bottom:-120px" src="assets/shapla2.webp" alt=""><img loading="lazy" class="scene fl lily" style="width:210px;right:6%;bottom:-210px;animation-delay:-2s" src="assets/shapla.webp" alt="">
-  <div class="fly euro path" style="--s:128px;z-index:5;--t:30s;offset-path:path('M-80 420C240 300 420 560 700 430S1200 340 1700 470')"><i></i><i></i><img loading="lazy" src="assets/fly-body.webp" alt=""></div>
-  <div class="fly taka path" style="--s:92px;z-index:5;--t:36s;animation-delay:-14s;offset-path:path('M1700 300C1300 480 1000 320 700 520S200 420 -80 520')"><i></i><i></i><img loading="lazy" src="assets/fly-body.webp" alt=""></div>
+  <img loading="lazy" class="scene" style="width:380px;right:-120px;top:70px" src="assets/cloud-b.webp" alt="">
+  <div class="foot sheet"><div class="in"><div><h2>Gute Reise!</h2><p class="tr">That's German for "have a good trip".</p><a class="btn" href="#top">Work out my transfer</a></div><div><p id="stampt"></p><p>Independent. Not affiliated with any bank.</p></div><nav aria-label="Footer"><a href="#rates">Today's race</a><a href="#history">Last 10 days</a><a href="#wait">Send or wait</a><a href="#student">Student file</a><a href="https://github.com/Pheonicx/eurocompass">Source on GitHub</a></nav></div></div>
+  <div class="scene cityline" id="cityline"></div>
+  <div class="scene train" id="train"></div>
+  <div class="scene viaduct"></div>
 </footer>
 
 <nav class="bar" id="bar" aria-label="Sections">
   <a href="#top"><img src="assets/boat.webp" alt=""><span>Transfer</span></a>
-  <a href="#rates"><img src="assets/coin.webp" alt=""><span>Rates</span></a>
-  <a href="#history"><svg viewBox="0 0 44 34" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27 15 17 24 22 38 7" stroke="#f086b0" stroke-width="9"/><path d="M4 25 14 15 23 20 37 5" stroke="#2a1a16" stroke-width="4"/></svg><span>10 days</span></a>
-  <a href="#wait"><img class="mn" src="assets/moon.webp" alt=""><span>Wait?</span></a>
-  <a href="#student"><img src="assets/i-passport.webp" alt=""><span>Student</span></a>
+  <a href="#rates"><svg viewBox="0 0 44 34" aria-hidden="true"><g stroke="#2a1a16" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"><path d="M12 19V3L25 7 12 12" fill="#face68"/><path d="M2 14C8 21 34 21 42 11 41 25 34 30 22 30S4 25 2 14Z" fill="#dc4a37"/></g></svg><span>Race</span></a>
+  <a href="#history"><svg viewBox="0 0 44 34" aria-hidden="true"><g stroke="#2a1a16" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17Q9 9 15 17T28 17 41 14V31H3Z" fill="#4fa9b5"/><path d="M10 25h7M24 24h9" stroke="#fffcf7"/></g><circle cx="28" cy="9" r="6" fill="#face68" stroke="#2a1a16" stroke-width="2.800"/></svg><span>10 days</span></a>
+  <a href="#wait"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M17 9 43 1V19Z" fill="#face68"/><g stroke="#2a1a16" stroke-width="2.800" stroke-linejoin="round"><path d="M9 14H20L23 32H6Z" fill="#fffcf7"/><path d="M8 20H21L22 26H7Z" fill="#ec6eb0"/><path d="M8 7 14.500 1 21 7V14H8Z" fill="#dc4a37"/></g></svg><span>Wait?</span></a>
+  <a href="#student"><svg viewBox="0 0 44 34" aria-hidden="true"><g stroke="#2a1a16" stroke-width="2.800" stroke-linejoin="round"><path d="M16 9V3H28V9" fill="none"/><path d="M3 9H41V31H3Z" fill="#d08a48"/><path d="M10 9V31M34 9V31"/></g></svg><span>Student</span></a>
 </nav>
 
 <script type="module" src="js/main.js"></script>

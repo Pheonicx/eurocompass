@@ -1,42 +1,42 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-27T04:00:06.529104+00:00",
+    "last_checked_at": "2026-12-27T13:33:38.143449+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-27T04:00:06.529104+00:00",
-    "last_buy": 131.04,
-    "last_sell": 135.88,
+    "last_success_at": "2026-12-27T13:33:38.143449+00:00",
+    "last_buy": 131.24,
+    "last_sell": 136.12,
     "last_failure_reason": null
   },
   "CITY": {
-    "last_checked_at": "2026-12-27T04:00:10.178675+00:00",
+    "last_checked_at": "2026-12-27T13:33:41.973555+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-27T04:00:10.178675+00:00",
-    "last_buy": 131.9478,
-    "last_sell": 134.5758,
+    "last_success_at": "2026-12-27T13:33:41.973555+00:00",
+    "last_buy": 132.1783,
+    "last_sell": 134.8086,
     "last_failure_reason": null
   },
   "BRAC": {
-    "last_checked_at": "2026-12-27T04:00:12.513864+00:00",
+    "last_checked_at": "2026-12-27T13:33:44.377608+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-27T04:00:12.513864+00:00",
-    "last_buy": 131.52,
-    "last_sell": 135.4858
+    "last_success_at": "2026-12-27T13:33:44.377608+00:00",
+    "last_buy": 131.7212,
+    "last_sell": 135.6887
   },
   "PRIME": {
-    "last_checked_at": "2026-12-27T04:00:20.938091+00:00",
+    "last_checked_at": "2026-12-27T13:33:50.429611+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-27T04:00:20.938091+00:00",
-    "last_buy": 132.1252,
-    "last_sell": 135.131,
+    "last_success_at": "2026-12-27T13:33:50.429611+00:00",
+    "last_buy": 132.365,
+    "last_sell": 135.3731,
     "last_failure_reason": null
   },
   "SONALI": {
-    "last_checked_at": "2026-12-27T04:00:36.614489+00:00",
+    "last_checked_at": "2026-12-27T13:33:52.612337+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-27T04:00:36.614489+00:00",
-    "last_buy": 132.6791,
-    "last_sell": 135.1106,
+    "last_success_at": "2026-12-27T13:33:52.612337+00:00",
+    "last_buy": 132.9513,
+    "last_sell": 135.4244,
     "last_failure_reason": null
   }
 }

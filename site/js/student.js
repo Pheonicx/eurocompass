@@ -1,7 +1,8 @@
 // Student file: document checklist and the editable receipt.
 import { STUDENT_FILE, REF_USD_BDT } from "./config.js";
 import { studentRate, transferCost } from "./calculations.js";
-import { taka, euro, chips, store, parseAmount, escapeHtml } from "./format.js";
+import { CASE_BACK, CASE_FRONT } from "./art.js";
+import { taka, euro, chips, store, sheetLink, parseAmount, escapeHtml } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
 const TICK = `<svg class="tk" viewBox="0 0 92 92" aria-hidden="true"><path pathLength="1" d="M17 50C26 58 33 68 38 76 46 52 60 30 84 12" fill="none" stroke="#1e8c55" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)"/></svg>`;
@@ -21,11 +22,16 @@ function drawDocs() {
   $("docs").innerHTML = STUDENT_FILE[selected].docs.map(([icon, text], i) => `<li>
     <input type="checkbox" id="d${i}" ${done.includes(i) ? "checked" : ""}>
     <div class="sheet"><div class="in"><label for="d${i}"><img src="assets/i-${icon}.webp" alt=""><span>${text}</span></label></div></div>${TICK}</li>`).join("");
+  // The same papers again, waiting to drop into the suitcase.
+  const papers = STUDENT_FILE[selected].docs, middle = (papers.length - 1) / 2;
+  $("case").innerHTML = CASE_BACK + papers.map(([icon], i) => `<img src="assets/i-${icon}.webp" alt="" style="--i:${((i - middle) / middle).toFixed(2)};--up:${i % 2}">`).join("") + CASE_FRONT + "<b>PACKED</b>";
   drawProgress();
 }
 function drawProgress() {
   const boxes = [...document.querySelectorAll("#docs input")], n = boxes.filter((b) => b.checked).length;
-  $("prog").textContent = n === boxes.length ? `All ${n} papers ready. Off to the branch!` : n ? `${n} of ${boxes.length} papers ready` : `${boxes.length} papers to collect`;
+  document.querySelectorAll("#case img").forEach((p, i) => p.classList.toggle("in", boxes[i].checked));
+  $("case").classList.toggle("full", n === boxes.length);
+  $("prog").textContent = n === boxes.length ? `All ${n} papers packed. Off to the branch!` : n ? `${n} of ${boxes.length} papers packed` : `${boxes.length} papers to pack`;
 }
 
 function drawReceipt() {
@@ -57,7 +63,7 @@ function drawTotals() {
   $("r-exchange").textContent = taka(Math.round(cost.exchange));
   $("r-total").textContent = taka(Math.round(cost.total));
   $("vs").innerHTML = "<h3>Next to the others</h3>" + context.banks.filter((b) => STUDENT_FILE[b.key] && b.key !== selected).map((b) => {
-    const other = STUDENT_FILE[b.key], label = `<span>${b.name}${other.incomplete ? " (fees missing)" : other.estimated ? " (estimate)" : ""}</span>`;
+    const other = STUDENT_FILE[b.key], label = `<span>${sheetLink(b)}${other.incomplete ? " (fees missing)" : other.estimated ? " (estimate)" : ""}</span>`;
     if (b.outOfDate) return `<div>${label}<span>rate out of date</span></div>`;
     const total = costAt(b).total;
     if (bank.outOfDate) return `<div>${label}<span>${taka(Math.round(total))}</span></div>`;

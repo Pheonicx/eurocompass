@@ -10,6 +10,10 @@ export const clock = (value) =>
 export const parseAmount = (text) => Number(String(text).replace(/[^\d.]/g, "")) || 0;
 export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+// A bank's name, linked to the official sheet its rate came from.
+export const sheetLink = (bank) =>
+  `<a class="bk" href="${escapeHtml(bank.sheetUrl)}" target="_blank" rel="noopener" title="Open ${bank.name}'s rate sheet">${bank.name}</a>`;
+
 // Per-browser memory. Private windows can refuse it, so every call may fail quietly.
 export const store = {
   get(key, fallback) { try { return JSON.parse(localStorage.getItem("ec." + key)) ?? fallback; } catch { return fallback; } },

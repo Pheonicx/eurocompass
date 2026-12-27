@@ -1,74 +1,85 @@
 {
-    "generated_at": "2026-12-27T04:00:38.700261+00:00",
+    "generated_at": "2026-12-27T13:33:54.285610+00:00",
     "currency": "EUR",
     "summary": {
         "banks_processed": 5,
         "lowest_buy": {
             "bank": "EBL",
-            "value": 131.04
+            "value": 131.24
         },
         "highest_buy": {
             "bank": "SONALI",
-            "value": 132.6791
+            "value": 132.9513
         },
         "lowest_sell": {
             "bank": "CITY",
-            "value": 134.5758
+            "value": 134.8086
         },
         "highest_sell": {
             "bank": "EBL",
-            "value": 135.88
+            "value": 136.12
         },
-        "average_buy": 131.86242000000001,
-        "average_sell": 135.23664
+        "average_buy": 132.09116,
+        "average_sell": 135.48296
     },
     "banks": [
         {
             "bank": "EBL",
             "currency": "EUR",
-            "buy": 131.04,
-            "sell": 135.88
+            "buy": 131.24,
+            "sell": 136.12,
+            "source_url": "https://www.ebl.com.bd/assets/other/exchange/Exchange_Rate_27_December_2026.pdf",
+            "rate_date": "2026-12-27",
+            "is_stale": false,
+            "student": {
+                "rate": 134.9258
+            }
         },
         {
             "bank": "CITY",
             "currency": "EUR",
-            "buy": 131.9478,
-            "sell": 134.5758,
-            "rate_date": "2026-12-24",
-            "is_stale": true,
+            "buy": 132.1783,
+            "sell": 134.8086,
+            "rate_date": "2026-12-27",
+            "is_stale": false,
+            "source_url": "https://citybankplc.com/uploads/files//currency_files/17983517762443722.pdf",
             "student": {
-                "rate": 134.58
+                "rate": 134.81
             }
         },
         {
             "bank": "BRAC",
             "currency": "EUR",
-            "buy": 131.52,
-            "sell": 135.4858,
-            "rate_date": "2026-12-22",
-            "is_stale": true,
+            "buy": 131.7212,
+            "sell": 135.6887,
+            "rate_date": "2026-12-27",
+            "is_stale": false,
+            "source_url": "https://bbplc-website.s3.ap-southeast-1.amazonaws.com/uploads/all/Daily_Exchange_Rate_as_on_Dec_27,_20266b30d2baa41f0.pdf",
             "student": {
-                "rate": 134.3105
+                "rate": 134.6721
             }
         },
         {
             "bank": "PRIME",
             "currency": "EUR",
-            "buy": 132.1252,
-            "sell": 135.131,
-            "rate_date": "2026-12-24",
-            "is_stale": true,
+            "buy": 132.365,
+            "sell": 135.3731,
+            "rate_date": "2026-12-27",
+            "is_stale": false,
+            "source_url": "https://www.primebank.com.bd/assets/foreign-exchange/1798349892-Rate%20Sheet%2027%20Dec%202026.pdf",
             "student": {
-                "rate": 135.131
+                "rate": 135.3731
             }
         },
         {
             "bank": "SONALI",
             "currency": "EUR",
-            "buy": 132.6791,
-            "sell": 135.1106,
-            "rate_date": "2026-12-24",
-            "is_stale": true
+            "buy": 132.9513,
+            "sell": 135.4244,
+            "rate_date": "2026-12-27",
+            "is_stale": false,
+            "source_url": "https://www.sonalibank.com.bd/upload/fxrate-27-12-2026.pdf"
         }
-    ]
+    ],
+    "last_good": []
 }

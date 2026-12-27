@@ -10,6 +10,15 @@ export const BANKS = {
   BRAC: "BRAC Bank",
 };
 
+// Each bank's own rate page, used when we don't have a direct link to the sheet.
+export const BANK_PAGES = {
+  CITY: "https://www.citybankplc.com/exchange-rates",
+  SONALI: "https://www.sonalibank.com.bd/",
+  PRIME: "https://www.primebank.com.bd/exchange-rate",
+  EBL: "https://www.ebl.com.bd/forexrate",
+  BRAC: "https://www.bracbank.com/en/treasury/foreign-exchange",
+};
+
 // Used only to convert charges typed in USD. Not a live rate.
 export const REF_USD_BDT = 121.5;
 

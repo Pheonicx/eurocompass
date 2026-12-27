@@ -1,7 +1,9 @@
-// Hand-drawn style line charts, as inline SVG drawn at the size they are shown.
+// The river of past rates and the lighthouse looking ahead, drawn as SVG at the size they are shown.
 import { dayOf } from "./format.js";
+import { lighthouse, BUOY } from "./art.js";
 
 const COIN = "assets/coin.webp";
+const INK = "#2a1a16";
 const NARROW = 700;
 
 function curve(pts) {
@@ -11,76 +13,107 @@ function curve(pts) {
     return `${d}C${m} ${py} ${m} ${y} ${x} ${y}`;
   }, "");
 }
-const line = (d, colour, width, extra = "") =>
-  `<path class="ln" pathLength="1" d="${d}" fill="none" stroke="${colour}" stroke-width="${width}" stroke-linecap="round" filter="url(#wob)" ${extra}/>`;
 
-function size(svg, narrowHeight) {
-  const width = Math.round(svg.clientWidth) || 1100, narrow = width < NARROW, height = narrow ? narrowHeight : 330;
+function size(svg, wideHeight, narrowHeight) {
+  const width = Math.round(svg.clientWidth) || 1100, narrow = width < NARROW, height = narrow ? narrowHeight : wideHeight;
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   return { width, height, narrow };
 }
-// Keep a centred label inside the picture.
-const clamp = (x, width, half = 24) => Math.max(half, Math.min(width - half, x));
+const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
 
-// points: [{date, value}]; bestIndex gets the coin.
-// Wide screens label every day. Phones label the ones that matter and show the rest under your finger.
-export function drawHistory(svg, points, bestIndex) {
-  const { width, height, narrow } = size(svg, 250);
-  const side = narrow ? 16 : 46, bottom = height - 82, last = points.length - 1;
-  const v = points.map((p) => p.value), min = Math.min(...v), span = Math.max(Math.max(...v) - min, 0.4);
-  const pts = v.map((value, i) => [side + i * ((width - side * 2) / Math.max(1, last)), bottom - ((value - min) / span) * (bottom - (narrow ? 58 : 72))]);
-  const d = curve(pts);
-  // A coin at the bottom of the line gets its label underneath, clear of the line.
-  const offset = (i) => (i !== bestIndex ? -20 : v[i] === min && narrow ? 36 : narrow ? -26 : -32);
-  const label = (i) => {
-    const [x, y] = pts[i], cx = clamp(x, width);
-    return `<text class="v" text-anchor="middle" x="${cx}" y="${y + offset(i)}">${v[i].toFixed(2)}</text>
-      <text class="day" text-anchor="middle" x="${cx}" y="${height - 14}">${dayOf(points[i].date)}</text>`;
+const TIDE = `<g class="staff"></g><path class="water"/><path class="depth" fill="url(#ripple)"/><path class="shine"/><path class="edge"/>
+  <g class="days"></g><g class="best"><image href="${COIN}" x="-17" y="-17" width="34" height="34"/><text text-anchor="middle" y="40"></text></g>
+  <g class="float"><g class="tilt"><g class="nod">${BUOY}</g></g></g>
+  <g class="plaque"><path class="string"/><rect x="-62" y="-52" width="124" height="52" rx="4"/><text class="v" text-anchor="middle" y="-26"></text><text class="d" text-anchor="middle" y="-9"></text></g>`;
+
+// points: [{date, value}]. The water's height is the rate, a coin marks the best day,
+// and the buoy reads out whichever day it is moved to.
+export function drawHistory(svg, points, bestIndex, bestLabel) {
+  const { width, height, narrow } = size(svg, 430, 350);
+  if (!svg.querySelector(".water")) svg.innerHTML = TIDE;
+  const $ = (c) => svg.querySelector(c), last = points.length - 1;
+  const right = narrow ? 42 : Math.max(90, (width - 1180) / 2 + 60), left = narrow ? 74 : Math.max(130, (width - 1180) / 2 + 110);
+  const high = narrow ? 138 : 150, low = height - (narrow ? 104 : 130);
+  const v = points.map((p) => p.value), min = Math.min(...v), max = Math.max(...v), span = Math.max(max - min, 0.4);
+  const Y = (value) => low - ((value - min) / span) * (low - high);
+  const pts = v.map((value, i) => [left + i * ((width - right - left) / Math.max(1, last)), Y(value)]);
+  const surface = curve([[-20, pts[0][1]], ...pts, [width + 20, pts[last][1]]]);
+  // Browsers that can will let the water rise and fall between banks; the rest jump straight there.
+  const set = (c, d) => { $(c).setAttribute("d", d); $(c).style.d = `path("${d}")`; };
+  const body = `${surface}V${height + 10}H-20Z`;
+  set(".water", body); set(".depth", body); set(".edge", surface); set(".shine", surface);
+
+  // The measuring staff in the water doubles as the scale.
+  const sx = narrow ? 14 : left - 92, step = span > 1.6 ? 1 : span > 0.7 ? 0.5 : 0.2, marks = [];
+  for (let m = Math.ceil((min - step / 2) / step) * step; m <= max + step * 0.75; m += step) if (Y(m) < pts[0][1] - 10) marks.push(m);
+  if (!marks.length) marks.push(max);
+  const foot = height + 10, head = Y(marks[marks.length - 1]) - 22;
+  $(".staff").innerHTML = `<path d="M${sx - 7} ${head}h14V${foot}h-14Z" fill="#fffcf7" stroke="${INK}" stroke-width="3"/>` + marks.map((m) =>
+    `<path d="M${sx - 7} ${Y(m)}h14" stroke="#dc4a37" stroke-width="6"/><text x="${sx + 13}" y="${Y(m) - 6}">${m.toFixed(step < 1 ? 1 : 0)}</text>`).join("");
+
+  const shown = points.map((_, i) => i).filter((i) => !narrow || i === 0 || i === last || (i === Math.round(last / 2) && width > 340));
+  $(".days").innerHTML = shown.map((i) => `<text text-anchor="middle" x="${clamp(pts[i][0], 30, width - 30)}" y="${height - 22}">${dayOf(points[i].date)}</text>`).join("");
+  $(".best").style.transform = `translate(${pts[bestIndex][0]}px,${pts[bestIndex][1]}px)`;
+  $(".best text").textContent = bestLabel;
+
+  const h = narrow ? 48 : 62;
+  $(".nod").setAttribute("transform", `scale(${h / 48})`);
+  let now = -1;
+  const moveTo = (i) => {
+    if (i === now) return;
+    now = i;
+    const [x, y] = pts[i], a = pts[Math.max(0, i - 1)], b = pts[Math.min(last, i + 1)];
+    const slope = (Math.atan2(b[1] - a[1], b[0] - a[0] || 1) * 180) / Math.PI;
+    $(".float").style.transform = `translate(${x}px,${y}px)`;
+    $(".tilt").style.transform = `rotate(${clamp(slope * 0.6, -16, 16)}deg)`;
+    const px = clamp(x, 70, width - 70);
+    $(".plaque").style.transform = `translate(${px}px,${y - h - 12}px)`;
+    $(".string").setAttribute("d", `M${x - px} 0V20`);
+    $(".plaque .v").textContent = "৳" + v[i].toFixed(2);
+    $(".plaque .d").textContent = dayOf(points[i].date);
+    svg.setAttribute("aria-valuenow", i);
+    svg.setAttribute("aria-valuetext", `${dayOf(points[i].date)}: ${v[i].toFixed(2)} taka${i === bestIndex ? ", " + bestLabel : ""}`);
   };
-  let shown = points.map((_, i) => i);
-  if (narrow) {
-    shown = [last];
-    for (const i of [bestIndex, 0]) if (shown.every((s) => Math.abs(pts[s][0] - pts[i][0]) > 62)) shown.push(i);
-  }
-  const r = narrow ? 5.5 : 7, c = narrow ? 34 : 42;
-  svg.innerHTML = line(d, "var(--rose)", narrow ? 13 : 17, 'opacity=".55" transform="translate(4 6)"') + line(d, "var(--on)", narrow ? 4 : 5) +
-    pts.map(([x, y], i) => (i === bestIndex
-      ? `<image href="${COIN}" x="${x - c / 2}" y="${y - c / 2}" width="${c}" height="${c}"/>`
-      : `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--paper)" stroke="var(--on)" stroke-width="3"/>`)).join("") +
-    `<g class="labels">${shown.map(label).join("")}</g>` +
-    (narrow ? `<rect class="pick" width="${width}" height="${height}" fill="transparent"/>` : "");
-  svg.onpointerdown = svg.onpointermove = null;
-  if (!narrow) return;
-  const labels = svg.querySelector(".labels");
+  svg.setAttribute("aria-valuemin", 0); svg.setAttribute("aria-valuemax", last);
+  moveTo(last);
   svg.onpointerdown = svg.onpointermove = (e) => {
     const x = e.clientX - svg.getBoundingClientRect().left;
-    const i = pts.reduce((best, p, k) => (Math.abs(p[0] - x) < Math.abs(pts[best][0] - x) ? k : best), 0);
-    labels.innerHTML = `<path d="M${pts[i][0]} ${pts[i][1] + 12}V${height - 32}" stroke="var(--on)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
-      <circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="10" fill="none" stroke="var(--rose)" stroke-width="5"/>${label(i)}`;
+    moveTo(pts.reduce((best, p, k) => (Math.abs(p[0] - x) < Math.abs(pts[best][0] - x) ? k : best), 0));
+  };
+  svg.onkeydown = (e) => {
+    const to = { ArrowLeft: now - 1, ArrowDown: now - 1, ArrowRight: now + 1, ArrowUp: now + 1, Home: 0, End: last }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); moveTo(clamp(to, 0, last));
   };
 }
 
-// f: result of forecast()
+const star = (x, y, r) => `M${x} ${y - r}L${x + r * 0.28} ${y - r * 0.28} ${x + r} ${y} ${x + r * 0.28} ${y + r * 0.28} ${x} ${y + r} ${x - r * 0.28} ${y + r * 0.28} ${x - r} ${y} ${x - r * 0.28} ${y - r * 0.28}Z`;
+
+// f: result of forecast(). Past days are stars, today is the lighthouse, and its beam is the likely range.
 export function drawForecast(svg, f) {
-  const { width, height, narrow } = size(svg, 270);
+  const { width, height, narrow } = size(svg, 400, 330);
   const t0 = Date.parse(f.recent[0].date), end = f.points[f.points.length - 1], last = f.recent[f.recent.length - 1];
   const all = [...f.recent.map((d) => d.value), ...f.points.flatMap((p) => [p.low, p.high])];
   const min = Math.min(...all), span = Math.max(Math.max(...all) - min, 0.4);
-  const left = narrow ? 6 : 40, right = width - (narrow ? 58 : 70), base = height - 58;
+  const left = 10, right = width - (narrow ? 66 : 74), base = height - 96, sea = height - 44;
   const X = (date) => left + ((Date.parse(date) - t0) / (Date.parse(end.date) - t0)) * (right - left);
-  const Y = (value) => base - ((value - min) / span) * (base - (narrow ? 22 : 50));
-  const lastPt = [X(last.date), Y(last.value)];
-  const top = [lastPt, ...f.points.map((p) => [X(p.date), Y(p.high)])], low = [lastPt, ...f.points.map((p) => [X(p.date), Y(p.low)])];
-  const ex = X(end.date), ey = Y(end.value), c = narrow ? 34 : 40, path = (list) => list.map((p) => p.join(" ")).join("L");
-  svg.innerHTML = `<defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="2.3" fill="#f6accf"/></pattern></defs>
-    <path d="M${path(top)}L${path(low.reverse())}Z" fill="url(#dots)" opacity=".62"/>` +
-    line(curve(f.recent.map((d) => [X(d.date), Y(d.value)])), "var(--on)", narrow ? 4 : 5) +
-    `<path d="M${lastPt.join(" ")}L${f.points.map((p) => `${X(p.date)} ${Y(p.value)}`).join("L")}" fill="none" stroke="#face68" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>
-    <image href="${COIN}" x="${lastPt[0] - c / 2}" y="${lastPt[1] - c / 2}" width="${c}" height="${c}"/>
-    <circle cx="${ex}" cy="${ey}" r="8" fill="#3b2148" stroke="#face68" stroke-width="4"/>
-    <text class="v" text-anchor="end" x="${lastPt[0] + 8}" y="${lastPt[1] - 26}">${last.value.toFixed(2)}</text>
-    <text class="v" x="${ex + 12}" y="${ey + 5}">${end.value.toFixed(2)}</text>
-    <text class="day" x="${left}" y="${height - 14}">${dayOf(f.recent[0].date)}</text>
-    <text class="day" text-anchor="middle" x="${lastPt[0]}" y="${height - 14}">${dayOf(last.date)}</text>
-    <text class="day" text-anchor="middle" x="${ex}" y="${height - 14}">${dayOf(end.date)}</text>`;
+  const Y = (value) => base - ((value - min) / span) * (base - 26);
+  const stars = f.recent.map((d) => [X(d.date), Y(d.value)]), [lx, ly] = stars[stars.length - 1];
+  const ex = X(end.date), ey = Y(end.value), wave = (y) => `M-20 ${y}${"q11 -9 22 0t22 0".repeat(Math.ceil((width + 40) / 44))}V${height}H-20Z`;
+  svg.innerHTML = `<defs><linearGradient id="glow" gradientUnits="userSpaceOnUse" x1="${lx}" x2="${ex}" y1="0" y2="0"><stop stop-color="#face68"/><stop offset="1" stop-color="#face68" stop-opacity=".22"/></linearGradient>
+    ${["#5a76b8", "#3f5a9c"].map((c, i) => `<linearGradient id="sea${i}">${[[0, 0], [0.08, 1], [0.92, 1], [1, 0]].map(([at, o]) => `<stop offset="${at}" stop-color="${c}" stop-opacity="${o}"/>`).join("")}</linearGradient>`).join("")}</defs>
+    <path class="beam" style="transform-origin:${lx}px ${ly}px" d="M${lx} ${ly}L${ex} ${Y(end.high)}V${Y(end.low)}Z" fill="url(#glow)"/>
+    <path d="M${stars.map((p) => p.join(" ")).join("L")}" fill="none" stroke="#fbeee6" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".75"/>
+    <path d="${stars.slice(0, -1).map(([x, y]) => star(x, y, narrow ? 8 : 11)).join("")}" fill="#fffcf7"/>
+    <path d="M${lx + 20} ${ly + (ey - ly) * (20 / (ex - lx))}L${ex} ${ey}" stroke="#fffcf7" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="1 10"/>
+    <circle cx="${ex}" cy="${ey}" r="7" fill="#3b2148" stroke="#fffcf7" stroke-width="3.500"/>
+    <path fill="url(#sea0)" d="${wave(sea - 8)}"/>
+    <g transform="translate(${lx} ${ly})">${lighthouse(sea - ly - 8)}</g>
+    <path fill="url(#sea1)" d="${wave(sea)}"/>
+    <text class="v" text-anchor="end" x="${lx - 18}" y="${ly - 16}">${last.value.toFixed(2)}</text>
+    <text class="v" x="${ex + 13}" y="${ey + 5}">${end.value.toFixed(2)}</text>
+    <text x="${ex + 8}" y="${Y(end.high) + 4}">${end.high.toFixed(2)}</text><text x="${ex + 8}" y="${Y(end.low) + 4}">${end.low.toFixed(2)}</text>
+    <text x="${left + 16}" y="${height - 14}">${dayOf(f.recent[0].date)}</text>
+    <text text-anchor="middle" x="${lx}" y="${height - 14}">${dayOf(last.date)}</text>
+    <text text-anchor="middle" x="${ex}" y="${height - 14}">${dayOf(end.date)}</text>`;
 }
