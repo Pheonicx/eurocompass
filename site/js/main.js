@@ -43,7 +43,7 @@ function renderHero(ranked) {
     $("older").hidden = false;
     $("older").textContent = `${best.name}'s newest sheet is from ${sheetDay(best)}, older than the others. Ask for today's rate before you decide.`;
   }
-  $("now").innerHTML = `<span class="hl">${sheetLink(best)}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro<small>${send ? (rateKind() !== "student" ? "normal rate, without a student file" : hasStudentRate(best) ? "with a student file" : "its normal rate, as we have no student rate for it") : "normal rate for euro coming in"}</small>`;
+  $("now").innerHTML = `<span class="hl">${sheetLink(best)}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro<small>${send ? (rateKind() !== "student" ? "normal rate, without a student file" : hasStudentRate(best) ? "with a student file" : "normal rate, no student rate found") : "normal rate for euro coming in"}</small>`;
   $("win").innerHTML = send ? `At <strong>${sheetLink(best)}</strong> that costs` : `<strong>${sheetLink(best)}</strong> would pay you`;
   $("tot").textContent = taka(Math.round(eur * rate));
   $("tot").classList.toggle("long", $("tot").textContent.length > 12);
