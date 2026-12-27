@@ -25,11 +25,11 @@ export const store = {
 };
 
 export function chips(el, banks, selected, onPick) {
-  const scrolled = el.scrollLeft, first = !el.children.length; // phones show these in one row that swipes sideways
+  const scrolled = el.scrollLeft; // phones show these in one row that swipes sideways
   el.innerHTML = banks.map((b) => `<button data-k="${b.key}" aria-pressed="${b.key === selected}">${b.name}</button>`).join("");
   el.scrollLeft = scrolled;
   const on = el.querySelector('[aria-pressed="true"]');
-  if (first && on) el.scrollLeft = on.offsetLeft - el.offsetLeft - 60; // start with the chosen bank in view
+  if (on && on.getBoundingClientRect().right > el.getBoundingClientRect().right) el.scrollLeft = on.offsetLeft - el.offsetLeft - 60; // keep the chosen bank in view
   el.onclick = (e) => {
     const key = e.target.dataset.k;
     if (!key) return;
