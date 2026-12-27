@@ -1,10 +1,10 @@
 ```mermaid
 flowchart LR
-    B[Five banks' rate sheets] --> C[Python collectors<br>on GitHub Actions]
-    C --> D[(exports/latest.json<br>history/*.csv)]
-    D --> S[Website<br>Cloudflare Pages]
-    D --> T[Telegram bot<br>Cloudflare Worker]
-    D --> R[Morning report<br>and warnings]
+    B[Bank sheets] --> C[Collectors<br>on GitHub]
+    C --> D[(Saved rates<br>on GitHub)]
+    D --> S[Website]
+    D --> T[Telegram bot]
+    D --> R[Daily report]
 ```
 
 Everything runs on free plans. There is no server and no database: the repository holds the data.
