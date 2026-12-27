@@ -1,4 +1,4 @@
-// Day/night, pause, bottom menu, and compass needles that point at the cursor.
+// Day/night, pause and the bottom menu.
 import { store } from "./format.js";
 
 export function wireScenery() {
@@ -19,23 +19,4 @@ export function wireScenery() {
     if (e.isIntersecting) tabs.forEach((a) => a.hash === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   }), { rootMargin: "-45% 0px -54% 0px" });
   tabs.forEach((a) => current.observe(document.querySelector(a.hash)));
-
-  if (!matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) return;
-  const needles = [...document.querySelectorAll(".rose,.logo svg")].map((el) => {
-    el.style.transition = "transform .3s cubic-bezier(.3,1.5,.5,1)";
-    return { el, angle: 0 };
-  });
-  let frame = 0;
-  addEventListener("pointermove", (e) => {
-    frame ||= requestAnimationFrame(() => {
-      frame = 0;
-      for (const n of needles) {
-        const r = n.el.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) continue;
-        const target = (Math.atan2(e.clientX - r.x - r.width / 2, r.y + r.height / 2 - e.clientY) * 180) / Math.PI;
-        n.angle += ((target - n.angle) % 360 + 540) % 360 - 180; // shortest way round
-        n.el.style.transform = `rotate(${n.angle}deg)`;
-      }
-    });
-  });
 }

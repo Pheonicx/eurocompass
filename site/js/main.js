@@ -5,9 +5,9 @@ import { taka, euro, day, dayOf, clock, parseAmount, chips, store } from "./form
 import { drawHistory, drawForecast } from "./charts.js";
 import { renderStudent, wireStudent } from "./student.js";
 import { wireScenery } from "./scenery.js";
+import { raceBoat } from "./art.js";
 
 const $ = (id) => document.getElementById(id);
-const COIN = '<em></em><img src="assets/coin.webp" alt="">';
 const ui = { mode: "send", historyBank: null, aheadBank: null, boardSeen: false, drawn: {} };
 let data = null;
 
@@ -23,56 +23,71 @@ function renderHero(ranked) {
   $("fine").textContent = `Exchange only, before bank charges. ${data.saved ? "Saved copy of rates" : "Rates"} ${when}`;
   $("stampt").textContent = `Rates updated ${day(data.generatedAt, { day: "numeric", month: "long", year: "numeric" })}.`;
   if (!best) {
-    $("ghost").textContent = $("save").textContent = ""; $("tot").textContent = "৳?";
+    $("save").textContent = $("cargo-t").textContent = $("cargo-e").textContent = $("pigt").textContent = ""; $("tot").textContent = "৳?";
     $("now").textContent = "Every rate sheet we have is out of date.";
     $("win").textContent = "We can't recommend a bank until a newer sheet arrives.";
     return;
   }
   const rate = rateFor(best, ui.mode), gap = Math.abs(rateFor(worst, ui.mode) - rate) * eur;
-  $("ghost").textContent = rate.toFixed(2);
   $("now").innerHTML = `<span class="hl">${best.name}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro`;
   $("win").innerHTML = send ? `At <strong>${best.name}</strong> that costs` : `<strong>${best.name}</strong> would pay you`;
   $("tot").textContent = taka(Math.round(eur * rate));
   $("tot").classList.toggle("long", $("tot").textContent.length > 12);
+  // The paper boat carries the money: taka on the Bangladeshi side, euro on the German side.
+  $("cargo-t").textContent = taka(Math.round(eur * rate)); $("cargo-e").textContent = euro(eur);
+  document.querySelector(".sail").style.setProperty("--load", Math.min(1, Math.log10(eur + 1) / 6).toFixed(2));
+  document.documentElement.dataset.mode = ui.mode;
+  $("pigt").textContent = fresh.length > 1 && eur ? `${taka(Math.round(gap))} stays in the pig when you pick ${best.name} over ${worst.name}.` : "";
   $("save").textContent = !eur ? "Type an amount to compare" : fresh.length > 1 ? `${taka(Math.round(gap))} ${send ? "less" : "more"} than ${worst.name}` : "";
 }
 
 function renderBoard(ranked) {
   const fresh = ranked.filter((b) => !b.outOfDate), eur = amount(), send = ui.mode === "send", rows = $("rows");
   const top = fresh[0] ? rateFor(fresh[0], ui.mode) : 0, range = fresh[0] ? Math.abs(rateFor(fresh[fresh.length - 1], ui.mode) - top) || 1 : 1;
-  $("rh").textContent = send ? "lowest wins" : "highest wins";
-  $("ax").innerHTML = send ? "<span>cheapest</span><span>dearest</span>" : "<span>pays most</span><span>pays least</span>";
-  $("axe").textContent = `On ${euro(eur)}`;
-  if (rows.children.length !== ranked.length) {
-    rows.innerHTML = ranked.map(() => `<div class="row"><div class="rk"></div><div class="nm"></div><div class="track" style="--x:0">${COIN}</div><div class="rt"></div><div class="ex"></div></div>`).join("");
+  $("rh").textContent = !fresh.length ? "Nobody is racing until a newer rate sheet arrives."
+    : send ? `Every boat is headed for Germany. The cheaper the bank's euro, the further ahead it gets, and ${fresh[0].name} is in front.`
+    : `Every boat is headed home to Bangladesh. The more taka a bank pays for your euro, the further ahead it gets, and ${fresh[0].name} is in front.`;
+  $("again").hidden = fresh.length < 2;
+  const changedOrder = changed("board", ui.mode + ranked.map((b) => b.key + b.outOfDate));
+  if (changedOrder) {
+    rows.innerHTML = ranked.map((b) => `<li class="row"><div class="nm"></div><div class="lane"><div class="run"><div class="bt">${raceBoat(b.key)}<b class="rk" aria-hidden="true"></b></div></div></div><div class="val"><span class="rt"></span><span class="ex"></span></div></li>`).join("");
   }
   ranked.forEach((b, i) => {
-    const row = rows.children[i], [rank, name, track, rate, extra] = row.children;
+    const row = rows.children[i], at = (c) => row.querySelector(c), gap = Math.abs(rateFor(b, ui.mode) - top);
     row.className = "row" + (b.outOfDate ? " old" : i ? "" : " best");
-    rank.textContent = b.outOfDate ? "" : i + 1;
-    name.innerHTML = `${b.name}<small>${b.outOfDate && b.sheetDate ? "sheet dated " + day(b.sheetDate, { day: "numeric", month: "short", year: "numeric" }) : "read " + day(b.readAt)}</small>`;
-    rate.textContent = taka(rateFor(b, ui.mode), 2);
-    track.classList.toggle("no", b.outOfDate);
-    if (b.outOfDate) {
-      track.innerHTML = '<span class="stamp" style="margin-top:4px">OUT OF DATE</span>';
-      extra.textContent = "not ranked";
-      return;
-    }
-    if (!track.querySelector("em")) track.innerHTML = COIN;
-    const gap = Math.abs(rateFor(b, ui.mode) - top);
-    track.dataset.x = gap / range;
-    if (ui.boardSeen) track.style.setProperty("--x", track.dataset.x);
-    extra.innerHTML = i ? `<b>${taka(Math.round(gap * eur))}</b> ${send ? "more" : "less"} <span>than ${fresh[0].name}</span>` : `<b>${send ? "cheapest" : "pays most"}</b>`;
+    // 1 is the far shore, 0 is the start. An out-of-date bank never leaves the start.
+    row.dataset.x = b.outOfDate ? 0 : 1 - gap / range;
+    at(".rk").textContent = b.outOfDate ? "" : i + 1;
+    at(".nm").innerHTML = `${b.name}<small>${b.outOfDate && b.sheetDate ? "sheet dated " + day(b.sheetDate, { day: "numeric", month: "short", year: "numeric" }) : "read " + day(b.readAt)}</small>`;
+    at(".rt").textContent = taka(rateFor(b, ui.mode), 2);
+    at(".ex").innerHTML = b.outOfDate ? '<span class="stamp">OUT OF DATE</span>'
+      : i ? `<b>${taka(Math.round(gap * eur))}</b> ${send ? "more" : "less"}` : `<b>${send ? "cheapest" : "pays most"}</b>`;
   });
+  if (changedOrder && ui.boardSeen) race();
+}
+
+// Line the boats up at the start, then let them row to their places.
+function race() {
+  const board = $("rows"), rows = [...board.children];
+  clearTimeout(ui.racing);
+  board.classList.remove("rowing", "done");
+  rows.forEach((r) => r.style.setProperty("--x", 0));
+  void board.offsetWidth; // apply the start line before the next change
+  board.classList.add("rowing");
+  rows.forEach((r) => r.style.setProperty("--x", r.dataset.x));
+  ui.racing = setTimeout(() => { board.classList.remove("rowing"); board.classList.add("done"); }, 3200);
 }
 
 function renderHistory(ranked) {
   ui.historyBank ??= ranked[0].key;
+  const send = ui.mode === "send";
+  $("hh").textContent = send ? "Low water, cheap euro" : "High water, better pay";
   const bank = ranked.find((b) => b.key === ui.historyBank), points = seriesFor(bank.key).slice(-HISTORY_DAYS), v = points.map((p) => p.value);
+  $("hp").textContent = `The river is ${bank.name}'s rate over the last 10 days. Move the boat to read any day.`;
   if (changed("history", bank.key + ui.mode + data.generatedAt + $("chart").clientWidth)) {
     chips($("hb"), ranked, bank.key, (key) => { ui.historyBank = key; render(); });
-    drawHistory($("chart"), points, v.indexOf(ui.mode === "send" ? Math.min(...v) : Math.max(...v)));
-    $("chart").setAttribute("aria-label", `${bank.name}, taka per euro: ` + points.map((p) => `${dayOf(p.date)} ${p.value.toFixed(2)}`).join(", "));
+    drawHistory($("chart"), points, v.indexOf(send ? Math.min(...v) : Math.max(...v)), send ? "cheapest" : "best");
+    $("chart").setAttribute("aria-label", `${bank.name}, taka per euro by day`);
   }
   const diff = v[v.length - 1] - v[0], size = Math.abs(diff);
   $("say").textContent = bank.outOfDate ? `${bank.name}'s sheet is out of date, so don't read anything into this line.`
@@ -127,12 +142,16 @@ function wire() {
     document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === ui.mode));
     render();
   });
-  // Coins roll the first time the board comes into view.
+  // The race starts the first time the board comes into view.
   new IntersectionObserver((entries, observer) => {
     if (!entries[0].isIntersecting || !data) return;
     ui.boardSeen = true; observer.disconnect();
-    document.querySelectorAll(".track[data-x]").forEach((t, i) => setTimeout(() => t.style.setProperty("--x", t.dataset.x), i * 110));
+    race();
   }, { threshold: [0, 0.2, 0.4, 0.6, 0.8] }).observe($("rows"));
+  $("again").addEventListener("click", race);
+  $("pig").addEventListener("click", ({ currentTarget: pig }) => {
+    pig.classList.remove("fed"); void pig.offsetWidth; pig.classList.add("fed");
+  });
   // Charts are drawn to fit, so redraw them when the width changes (turning the phone).
   let width = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; render(); } });
