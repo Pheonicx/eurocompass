@@ -73,14 +73,6 @@ h2{font-size:clamp(36px,11.4vw,58px)}
 .hist{padding-bottom:0}
 .tide{height:350px;margin-top:0}
 
-.check{transform:none}
-.rates>.w:last-child{padding-bottom:46px}
-.check .in{grid-template-columns:84px 1fr;gap:4px 16px;padding:24px 18px 14px}
-.check h3{font-size:25px}
-.check p{grid-column:1/-1}
-.check ul{grid-template-columns:1fr;gap:0;margin-top:10px}
-.check li a{grid-template-columns:1fr auto;gap:0 12px;align-items:center;min-height:58px;padding:8px 0;border:0;border-top:1.5px dotted #b8a898;border-radius:0;font-size:15px}
-.check li b{grid-column:1}.check li small{grid-column:1;grid-row:2;font-size:12.5px}.check li span{grid-column:2;grid-row:1/3;font-size:25px}
 
 /* bank buttons: one row that swipes sideways */
 .chips{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 36px);margin:0 -18px;padding:3px 18px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:18px}

@@ -1,7 +1,7 @@
 import { DEFAULT_AMOUNT_EUR, HISTORY_DAYS } from "./config.js";
 import { loadRates } from "./dataLoader.js";
 import { isOutOfDate, rankBanks, rateFor, hasStudentRate, marketGap, forecast } from "./calculations.js";
-import { taka, euro, day, dayOf, clock, parseAmount, chips, store, escapeHtml } from "./format.js";
+import { taka, euro, day, dayOf, clock, parseAmount, chips, store, sheetLink } from "./format.js";
 import { drawHistory, drawForecast } from "./charts.js";
 import { renderStudent, wireStudent } from "./student.js";
 import { wireScenery } from "./scenery.js";
@@ -36,15 +36,15 @@ function renderHero(ranked) {
     return;
   }
   const rate = rateFor(best, rateKind()), gap = Math.abs(rateFor(worst, rateKind()) - rate) * eur;
-  $("fine").innerHTML = `${kindName(best)} from ${best.name}'s sheet${sheetDay(best) ? " of " + sheetDay(best) : ""}, before bank charges. <a href="${escapeHtml(best.sheetUrl)}" target="_blank" rel="noopener">Open the bank's sheet</a><br>${data.saved ? "Saved copy," : "We last looked"} ${day(data.generatedAt)} at ${clock(data.generatedAt)}, Dhaka time.`;
+  $("fine").innerHTML = `${kindName(best)} from the bank's own sheet${sheetDay(best) ? " of " + sheetDay(best) : ""}, before bank charges.<br>${data.saved ? "Saved copy," : "We last looked"} ${day(data.generatedAt)} at ${clock(data.generatedAt)}, Dhaka time.`;
   // A cheap rate can simply be an old one, so say when the winner's sheet lags behind the others.
   const newest = Math.max(...fresh.map((b) => b.sheetDate ?? 0));
   if (best.sheetDate && newest - best.sheetDate >= 2 * 864e5) {
     $("older").hidden = false;
     $("older").textContent = `${best.name}'s newest sheet is from ${sheetDay(best)}, older than the others. Ask for today's rate before you decide.`;
   }
-  $("now").innerHTML = `<span class="hl">${best.name}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro<small>${send ? (rateKind() === "student" ? "with a student file" : "normal rate, without a student file") : "normal rate for euro coming in"}</small>`;
-  $("win").innerHTML = send ? `At <strong>${best.name}</strong> that costs` : `<strong>${best.name}</strong> would pay you`;
+  $("now").innerHTML = `<span class="hl">${sheetLink(best)}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro<small>${send ? (rateKind() === "student" ? "with a student file" : "normal rate, without a student file") : "normal rate for euro coming in"}</small>`;
+  $("win").innerHTML = send ? `At <strong>${sheetLink(best)}</strong> that costs` : `<strong>${sheetLink(best)}</strong> would pay you`;
   $("tot").textContent = taka(Math.round(eur * rate));
   $("tot").classList.toggle("long", $("tot").textContent.length > 12);
   // The paper boat carries the money: taka on the Bangladeshi side, euro on the German side.
@@ -61,6 +61,7 @@ function renderBoard(ranked) {
   $("rh").textContent = !fresh.length ? "Nobody is racing until a newer rate sheet arrives."
     : send ? `Every boat is headed for Germany. The cheaper the bank's euro, the further ahead it gets, and ${fresh[0].name} is in front.`
     : `Every boat is headed home to Bangladesh. The more taka a bank pays for your euro, the further ahead it gets, and ${fresh[0].name} is in front.`;
+  $("tip").textContent = `Tap a bank's name to open its official rate sheet, and look for EUR ${!send ? 'under "TT clean", on the buying side' : rateKind() === "student" ? 'under "student files" (at Sonali, "TT" selling)' : 'under "TT", on the selling side'}.`;
   $("again").hidden = fresh.length < 2;
   const changedOrder = changed("board", rateKind() + ranked.map((b) => b.key + b.outOfDate));
   if (changedOrder) {
@@ -73,13 +74,11 @@ function renderBoard(ranked) {
     row.dataset.x = b.outOfDate ? 0 : 1 - gap / range;
     at(".rk").textContent = b.outOfDate ? "" : i + 1;
 const dated = b.sheetDate ? "sheet of " + day(b.sheetDate, b.outOfDate ? { day: "numeric", month: "short", year: "numeric" } : undefined) : "seen " + day(b.readAt);
-    at(".nm").innerHTML = `${b.name}<small>${dated}${rateKind() === "student" && !hasStudentRate(b) ? "<br>normal, no student rate listed" : ""}</small>`;
+    at(".nm").innerHTML = `${sheetLink(b)}<small>${dated}${rateKind() === "student" && !hasStudentRate(b) ? "<br>normal, no student rate listed" : ""}</small>`;
     at(".rt").textContent = taka(rateFor(b, rateKind()), 2);
     at(".ex").innerHTML = b.outOfDate ? '<span class="stamp">OUT OF DATE</span>'
       : i ? `<b>${taka(Math.round(gap * eur))}</b> ${send ? "more" : "less"}` : `<b>${send ? "cheapest" : "pays most"}</b>`;
   });
-  $("where").textContent = `These links open the banks' own sheets. Look for the EUR line ${!send ? 'under "TT clean", on the buying side' : rateKind() === "student" ? 'under "student files", and for Sonali under "TT" selling' : 'under "TT", on the selling side'}.`;
-  $("sheets").innerHTML = ranked.map((b) => `<li><a href="${escapeHtml(b.sheetUrl)}" target="_blank" rel="noopener"><b>${b.name}</b><span>${taka(rateFor(b, rateKind()), 2)}</span><small>${/\.pdf$/i.test(b.sheetUrl) ? "PDF" : "Rate page"}${sheetDay(b) ? ", " + sheetDay(b) : ""}</small></a></li>`).join("");
   if (changedOrder && ui.boardSeen) race();
 }
 

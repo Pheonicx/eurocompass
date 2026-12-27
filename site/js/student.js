@@ -2,7 +2,7 @@
 import { STUDENT_FILE, REF_USD_BDT } from "./config.js";
 import { studentRate, transferCost } from "./calculations.js";
 import { CASE_BACK, CASE_FRONT } from "./art.js";
-import { taka, euro, chips, store, parseAmount, escapeHtml } from "./format.js";
+import { taka, euro, chips, store, sheetLink, parseAmount, escapeHtml } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
 const TICK = `<svg class="tk" viewBox="0 0 92 92" aria-hidden="true"><path pathLength="1" d="M17 50C26 58 33 68 38 76 46 52 60 30 84 12" fill="none" stroke="#1e8c55" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)"/></svg>`;
@@ -63,7 +63,7 @@ function drawTotals() {
   $("r-exchange").textContent = taka(Math.round(cost.exchange));
   $("r-total").textContent = taka(Math.round(cost.total));
   $("vs").innerHTML = "<h3>Next to the others</h3>" + context.banks.filter((b) => STUDENT_FILE[b.key] && b.key !== selected).map((b) => {
-    const label = `<span>${b.name}${STUDENT_FILE[b.key].estimated ? " (estimate)" : ""}</span>`;
+    const label = `<span>${sheetLink(b)}${STUDENT_FILE[b.key].estimated ? " (estimate)" : ""}</span>`;
     if (b.outOfDate) return `<div>${label}<span>rate out of date</span></div>`;
     const total = costAt(b).total;
     if (bank.outOfDate) return `<div>${label}<span>${taka(Math.round(total))}</span></div>`;

@@ -173,15 +173,10 @@ nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline;text
 .old :is(.rower,.oar,.man,.punt){display:none}.old .rt{text-decoration:line-through;text-decoration-thickness:3px;opacity:.7}
 .stamp{display:inline-block;border:3px solid var(--red);background:var(--sheet);color:var(--red);font:900 17px/1 var(--f);padding:5px 9px;transform:rotate(-4deg);letter-spacing:.03em;border-radius:3px;margin-top:5px}
 
-/* the banks' own sheets */
-.check{margin:0 auto;max-width:1010px;z-index:2;transform:translateY(-10px)}.rates>.w:last-child{padding-bottom:70px}
-.check .in{display:grid;grid-template-columns:130px 1fr;gap:6px 26px;align-items:center;padding:26px 32px 28px}
-.check h3{font:900 28px/1 var(--f);margin:0 0 8px}.check p{margin:0;font-size:14px;max-width:44em}
-.check ul{grid-column:1/-1;list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.check li a{display:grid;gap:2px;padding:10px 12px;border:2.5px solid #2a1a16;border-radius:11px 9px 12px 8px;text-decoration:none;font-size:14px;line-height:1.4;height:100%;align-content:start}
-.check li span{font:900 24px/1.1 var(--f)}.check li small{font-size:12px;text-decoration:underline;text-underline-offset:3px}
-@media(hover:hover){.check li a:hover{background:#face68}}.check li a:active{background:#face68}
-.glass{animation:peer 5s ease-in-out infinite}@keyframes peer{0%,20%,100%{transform:none}45%,65%{transform:translate(-34px,20px)}}
+/* a bank's name opens its own rate sheet */
+.bk{text-decoration-thickness:2px;text-decoration-color:currentColor;padding:6px 0}
+.nm .bk{display:inline-block;padding:8px 0;margin:-8px 0}
+@media(hover:hover){.bk:hover{text-decoration-thickness:4px}}
 
 /* history: the rate is a river and the water level is the price */
 .hist{--c:var(--gold);padding-bottom:0;overflow:hidden}
