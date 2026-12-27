@@ -3,7 +3,7 @@
 // exports/latest.json only holds the banks that were read in the most recent run, so a bank
 // that failed this hour would vanish. The history files keep its last good reading.
 
-import { REPO_RAW, BANKS } from "./config.js";
+import { REPO_RAW, BANKS, BAD_READINGS } from "./config.js";
 import { isOutOfDate } from "./calculations.js";
 
 async function get(path) {
@@ -21,6 +21,9 @@ export function parseHistory(csv) {
   }
   return [...byDate.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
 }
+
+export const dropBadReadings = (key, days) =>
+  days.filter((d) => !BAD_READINGS[key] || d.sell !== BAD_READINGS[key].sell);
 
 export function buildBanks(latest, history, now) {
   return Object.keys(BANKS).filter((key) => history[key]?.length).map((key) => {
@@ -42,7 +45,7 @@ export async function loadRates() {
   const history = {};
   // One missing history file must not take the page down.
   await Promise.all(Object.keys(BANKS).map(async (key) => {
-    try { history[key] = parseHistory(await (await get(`history/${key}.csv`)).text()); }
+    try { history[key] = dropBadReadings(key, parseHistory(await (await get(`history/${key}.csv`)).text())); }
     catch (err) { console.warn(`No history for ${key}`, err); history[key] = []; }
   }));
   const banks = buildBanks(latest, history, Date.now());

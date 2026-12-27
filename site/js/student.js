@@ -37,9 +37,9 @@ function drawReceipt() {
     <div class="ln2"><span>In taka</span><b id="r-exchange"></b></div>
     ${chargesFor(selected).filter((c) => c.id).map((c) => `<div class="ln2"><span><label for="f-${c.id}">${c.label}</label>${c.note ? `<small>${c.note}</small>` : ""}</span><u>${c.currency === "EUR" ? "€" : "৳"}</u><input id="f-${c.id}" data-charge="${c.id}" inputmode="decimal" value="${c.amount}"></div>`).join("")}
     ${extras.map((x, i) => `<div class="extra"><input data-extra="${i}" data-field="label" aria-label="Name of this cost" value="${escapeHtml(x.label)}"><input data-extra="${i}" data-field="amount" inputmode="decimal" aria-label="Amount" value="${x.amount || ""}" placeholder="0"><select data-extra="${i}" data-field="currency" aria-label="Currency">${["BDT", "EUR", "USD"].map((c) => option(c, c, x.currency)).join("")}</select><button data-remove="${i}" aria-label="Remove ${escapeHtml(x.label)}">×</button></div>`).join("")}
-    <button class="link" data-add>Add another cost</button>${edits[selected] ? '<button class="link" data-reset>Undo my changes</button>' : ""}
+    <button class="link" data-add>Add another cost</button><button class="link" id="undo" data-reset>Undo my changes</button>
     <div class="vat"><label for="vatp">Extra VAT %</label><input id="vatp" inputmode="decimal" value="${vat.percent}"><select id="vatb" aria-label="VAT applies to">${option("charges", "on the charges", vat.basis)}${option("transfer", "on the transfer", vat.basis)}</select></div>
-    ${extras.some((x) => x.currency === "USD") ? `<p class="ask">USD costs use a fixed ${taka(REF_USD_BDT, 2)} per dollar, not a live rate.</p>` : ""}
+    <p class="ask" id="usd">USD costs use a fixed ${taka(REF_USD_BDT, 2)} per dollar, not a live rate.</p>
     <div class="sum"><span>Total</span><b id="r-total"></b></div>
     ${file.contact ? `<p class="ask">Ask the bank: <a href="${file.contact.href}">${file.contact.label}</a></p>` : ""}
     <div class="vs" id="vs"></div>`;
@@ -50,6 +50,8 @@ function drawTotals() {
   $("warn").innerHTML = bank.outOfDate
     ? `<p class="warn">The rate below is from an old sheet, so this total is wrong. Ask ${bank.name} for today's rate.</p>`
     : file.estimated ? `<p class="warn">We don't have ${bank.name}'s charges or document list yet. These are estimates, so replace them with what the branch tells you.</p>` : "";
+  $("undo").hidden = !edits[selected];
+  $("usd").hidden = !extras.some((x) => x.currency === "USD");
   $("r-eur").textContent = euro(context.eur);
   $("r-rate").textContent = taka(studentRate(bank), 4);
   $("r-exchange").textContent = taka(Math.round(cost.exchange));
@@ -92,8 +94,6 @@ export function wireStudent() {
     store.set("vat", vat);
     drawTotals();
   });
-  // The USD note and "undo" link depend on what was typed, so refresh them once editing stops.
-  $("rec").addEventListener("change", ({ target: t }) => { if (t.dataset.field === "currency") { drawReceipt(); drawTotals(); } });
   $("rec").addEventListener("click", ({ target: t }) => {
     if ("add" in t.dataset) extras.push({ label: "Other cost", amount: 0, currency: "BDT" });
     else if (t.dataset.remove) extras.splice(Number(t.dataset.remove), 1);

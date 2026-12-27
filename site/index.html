@@ -6,6 +6,11 @@
 <title>EuroCompass: the cheapest way to send euros from Bangladesh</title>
 <meta name="description" content="Compares what five Bangladeshi banks charge for a euro, fees included, for students moving to Germany.">
 <meta name="theme-color" content="#78a2dc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EuroCompass: pay fewer taka for every euro">
+<meta property="og:description" content="Compare what Bangladeshi banks charge for a euro, fees included, before you send money to Germany.">
+<meta property="og:image" content="https://pheonicx.github.io/eurocompass/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/coin.webp">
 <link rel="preload" href="assets/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -13,6 +18,7 @@
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("ec.theme"))||(matchMedia("(prefers-color-scheme:dark)").matches?"night":"day")}catch{document.documentElement.dataset.theme="day"}</script>
 </head>
 <body>
+<noscript><p style="padding:20px">EuroCompass needs JavaScript to work out the rates. Please turn it on and reload.</p></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
 <symbol id="rose" viewBox="0 0 100 100"><g><path d="M50 1 58 42 99 50 58 58 50 99 42 58 1 50 42 42Z" fill="currentColor"/><path d="M50 1 58 42 50 50 42 42Z" fill="#d6328a"/><circle cx="50" cy="50" r="5" fill="#fffcf7"/></g></symbol>
@@ -43,7 +49,7 @@
       <div class="tape" style="left:38%;top:-14px"></div>
       <div class="in">
         <div class="tabs"><button data-mode="send" aria-pressed="true">Taka to euro</button><button data-mode="back" aria-pressed="false">Euro to taka</button></div>
-        <div class="amt"><label for="amt" id="amtl"></label><b aria-hidden="true">€</b><input id="amt" inputmode="numeric" enterkeyhint="done" value="12,131" autocomplete="off"></div>
+        <div class="amt"><label for="amt" id="amtl"></label><b aria-hidden="true">€</b><input id="amt" maxlength="11" inputmode="numeric" enterkeyhint="done" value="12,131" autocomplete="off"></div>
         <div aria-live="polite"><p class="win" id="win"></p><div class="tot" id="tot">৳…</div><p class="save" id="save"></p></div>
         <p class="fine" id="fine"></p>
       </div>

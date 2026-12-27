@@ -1,6 +1,6 @@
 import { DEFAULT_AMOUNT_EUR, HISTORY_DAYS } from "./config.js";
 import { loadRates } from "./dataLoader.js";
-import { rankBanks, rateFor, marketGap, forecast } from "./calculations.js";
+import { isOutOfDate, rankBanks, rateFor, marketGap, forecast } from "./calculations.js";
 import { taka, euro, day, dayOf, clock, parseAmount, chips, store } from "./format.js";
 import { drawHistory, drawForecast } from "./charts.js";
 import { renderStudent, wireStudent } from "./student.js";
@@ -33,7 +33,7 @@ function renderHero(ranked) {
   $("now").innerHTML = `<span class="hl">${best.name}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro`;
   $("win").innerHTML = send ? `At <strong>${best.name}</strong> that costs` : `<strong>${best.name}</strong> would pay you`;
   $("tot").textContent = taka(Math.round(eur * rate));
-  $("save").textContent = fresh.length > 1 ? `${taka(Math.round(gap))} ${send ? "less" : "more"} than ${worst.name}` : "";
+  $("save").textContent = !eur ? "Type an amount to compare" : fresh.length > 1 ? `${taka(Math.round(gap))} ${send ? "less" : "more"} than ${worst.name}` : "";
 }
 
 function renderBoard(ranked) {
@@ -151,7 +151,9 @@ async function start() {
       $("tot").textContent = "৳?";
       return;
     }
-    data = { ...saved, saved: true };
+    // A saved copy ages: judge it by today, not by the day it was saved.
+    const banks = saved.banks.map((b) => ({ ...b, outOfDate: isOutOfDate(b, Date.now()) }));
+    data = { ...saved, banks, saved: true };
   }
   $("calc").classList.remove("busy");
   render();

@@ -16,7 +16,7 @@ export function wireScenery() {
 
   const tabs = [...document.querySelectorAll("#bar a")];
   const current = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) tabs.forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + e.target.id));
+    if (e.isIntersecting) tabs.forEach((a) => a.hash === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   }), { rootMargin: "-45% 0px -54% 0px" });
   tabs.forEach((a) => current.observe(document.querySelector(a.hash)));
 

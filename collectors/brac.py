@@ -7,38 +7,65 @@ from utils.pdf_utils import (
     extract_text_from_pdf,
     extract_buy_sell,
     extract_buy_sell_by_repetition,
-    extract_rate_date,
     find_currency_row,
     find_student_rate,
     is_plausible_student_rate,
     is_stale,
+    parse_date_loose,
     to_float,
 )
 
 TREASURY_URL = "https://www.bracbank.com/en/treasury/foreign-exchange"
 
 
-def _get_pdf_url():
+# How far the PDF may sit from the rates printed on BRAC's own page before we
+# stop trusting it. Both are published for the same day, so they should match.
+MAX_PDF_DIFFERENCE = 0.5
+
+_PDF_LINK = re.compile(r'https://[^\s"\'\\)]+?Daily_Exchange_Rate[^\s"\'\\)]+?\.pdf')
+
+
+def _date_from_filename(url):
+    """Handles both of BRAC's styles: "as_on_30_Oct_2025..." and "as_on_Dec_22,_2026..."."""
+    match = re.search(r"as_on_([A-Za-z]{3,9})_(\d{1,2}),?_(\d{4})", url)
+    if match:
+        month, day, year = match.groups()
+        return parse_date_loose(f"{day} {month} {year}")
+    match = re.search(r"as_on_(\d{1,2})_([A-Za-z]{3,9})_(\d{4})", url)
+    return parse_date_loose(" ".join(match.groups())) if match else None
+
+
+def newest_pdf_link(html):
     """
-    BRAC's treasury page links to their daily rate PDF (hosted on S3,
-    filename embeds the date) from its footer — this is real, static
-    HTML, not behind their site's client-side rendering, so it can be
-    scraped directly.
+    The page can carry several rate-sheet links, including a leftover one
+    from October 2025. Always follow the most recent.
     """
-    response = http_client.get(TREASURY_URL, timeout=20)
+    dated = [(_date_from_filename(url), url) for url in set(_PDF_LINK.findall(html))]
+    dated = [(date, url) for date, url in dated if date]
+    if not dated:
+        return None, None
+    date, url = max(dated)
+    return url, date
 
-    if response is None:
+
+def read_forex_block(html):
+    """
+    BRAC's page embeds the day's official sheet as data: its date, the PDF
+    link and the rates. Returns None when that block isn't there.
+    """
+    text = html.replace('\\"', '"')
+    head = re.search(r'"forex":\{[^{}\[]*?"date":"([^"]+)"[^{}\[]*?"file_url":"([^"]+)"[^{}\[]*?"contents":\[(.*?)\]', text, re.S)
+    if not head:
         return None
+    rates = {
+        currency: (float(buy), float(sell))
+        for currency, buy, sell in re.findall(r'"currency":"([A-Z]{3})","buy":([0-9.]+),"sell":([0-9.]+)', head.group(3))
+    }
+    return {"date": parse_date_loose(head.group(1)), "pdf_url": head.group(2), "rates": rates}
 
-    match = re.search(
-        r'https://brackweb\.s3[^\s"\')]+?Daily_Exchange_Rate[^\s"\')]+?\.pdf',
-        response.text,
-    )
 
-    if not match:
-        return None
-
-    return match.group(0)
+def agrees(pdf_rate, page_rate):
+    return all(abs(a - b) <= MAX_PDF_DIFFERENCE for a, b in zip(pdf_rate, page_rate))
 
 
 def _numbers_from_eur_line(text):
@@ -84,24 +111,45 @@ def _extract_eur_buy_sell(row, text):
     return None, None
 
 
-def _get_rate_via_pdf():
-    pdf_url = _get_pdf_url()
-
-    if pdf_url is None:
-        return None
-
+def _read_pdf(pdf_url):
+    """Returns (buy, sell, student) from a rate sheet, or None."""
     pdf_bytes = download_pdf(pdf_url)
     text = extract_text_from_pdf(pdf_bytes)
-
-    rate_date = extract_rate_date(text, filename_hint=pdf_url)
-    student = find_student_rate(text, "EUR")
-
-    tables = extract_tables_from_pdf(pdf_bytes)
-    row = find_currency_row(tables, "EUR")
-
+    row = find_currency_row(extract_tables_from_pdf(pdf_bytes), "EUR")
     buy, sell = _extract_eur_buy_sell(row, text)
-
     if buy is None or sell is None:
+        return None
+    return buy, sell, find_student_rate(text, "EUR")
+
+
+def _collect():
+    response = http_client.get(TREASURY_URL, timeout=20)
+    if response is None:
+        return None
+
+    sheet = read_forex_block(response.text)
+    page_rate = sheet["rates"].get("EUR") if sheet else None
+    if sheet:
+        pdf_url, rate_date = sheet["pdf_url"], sheet["date"]
+    else:
+        pdf_url, rate_date = newest_pdf_link(response.text)
+
+    pdf = None
+    if pdf_url:
+        try:
+            pdf = _read_pdf(pdf_url)
+        except Exception as e:
+            print(f"BRAC: couldn't read the PDF: {e}")
+
+    if pdf and page_rate and not agrees(pdf[:2], page_rate):
+        print(f"BRAC: PDF says {pdf[:2]} but the page says {page_rate}, using the page.")
+        pdf = None
+
+    if pdf:
+        buy, sell, student = pdf
+    elif page_rate:
+        (buy, sell), student = page_rate, None
+    else:
         return None
 
     result = {
@@ -113,44 +161,12 @@ def _get_rate_via_pdf():
         "is_stale": is_stale(rate_date),
     }
 
-    if student and is_plausible_student_rate(student, result["buy"], result["sell"]):
+    if student and is_plausible_student_rate(student, buy, sell):
         result["student"] = student
     elif student:
-        print(f"{result['bank']}: student rate found but looks implausible next to the normal rate, discarding: {student}")
+        print(f"BRAC: student rate found but looks implausible next to the normal rate, discarding: {student}")
 
     return result
-
-
-def _get_rate_via_embedded_json():
-    """
-    Older fallback method: BRAC's marketing page used to embed rate data
-    directly as JSON inside the page. Kept as a second path in case the
-    PDF link ever moves, since this has independently worked before.
-    """
-    response = http_client.get(TREASURY_URL, timeout=20)
-
-    if response is None:
-        return None
-
-    html = response.text
-
-    pattern = (
-        r'\\\"currency\\\":\\\"EUR\\\",'
-        r'\\\"buy\\\":([0-9.]+),'
-        r'\\\"sell\\\":([0-9.]+)'
-    )
-
-    match = re.search(pattern, html)
-
-    if not match:
-        return None
-
-    return {
-        "bank": "BRAC",
-        "currency": "EUR",
-        "buy": float(match.group(1)),
-        "sell": float(match.group(2)),
-    }
 
 
 def get_rate():
@@ -162,19 +178,12 @@ def get_rate():
     """
 
     try:
-        result = _get_rate_via_pdf()
+        result = _collect()
 
         if result is not None:
             return result
 
-        print("BRAC: PDF method failed, trying embedded-JSON fallback.")
-
-        result = _get_rate_via_embedded_json()
-
-        if result is not None:
-            return result
-
-        print("BRAC: EUR data not found via either method.")
+        print("BRAC: EUR data not found on the page or in the PDF.")
         return None
 
     except Exception as e:

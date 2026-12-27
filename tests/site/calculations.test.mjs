@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { rankBanks, transferCost, isOutOfDate, marketGap, forecast, studentRate } from "../../site/js/calculations.js";
-import { parseHistory, buildBanks } from "../../site/js/dataLoader.js";
+import { parseHistory, buildBanks, dropBadReadings } from "../../site/js/dataLoader.js";
 
 const NOW = Date.parse("2026-12-26T15:00Z");
 const bank = (key, buy, sell, extra = {}) => ({ key, name: key, buy, sell, readAt: NOW, sheetDate: null, outOfDate: false, student: null, ...extra });
@@ -74,4 +74,9 @@ test("forecast doesn't call a direction on a drift no bigger than normal daily m
   // City Bank selling rates, 13 to 24 December 2026
   const city = days([135.3892, 135.4267, 134.8142, 134.8142, 134.0893, 134.0893, 134.0893, 133.9375, 134.3772, 134.497, 134.6134, 134.5758]);
   assert.equal(forecast(city).direction, "unclear");
+});
+test("BRAC's wrong December readings are skipped, its real ones kept", () => {
+  const days = [{ date: "2026-12-26", sell: 143.3802 }, { date: "2026-12-27", sell: 135.4858 }];
+  assert.deepEqual(dropBadReadings("BRAC", days).map((d) => d.date), ["2026-12-27"]);
+  assert.equal(dropBadReadings("CITY", days).length, 2);
 });

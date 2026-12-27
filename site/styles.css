@@ -11,6 +11,7 @@
 }
 :root[data-theme=night]{--sky:#2a2450;--ghost:#3a3368;--paper:#221a2c;--sheet:#e9dfd2;--gold:#7b5218;--gold2:#95661f;--pink:#6b2a4d;--pink2:#7d385d;--mint:#214a3b;--mint2:#2b5b49;--on:#f8ece0;--onsoft:#dccbc4;--rule:#c4b5a5;--art:brightness(.62) saturate(.9);--grid:rgba(190,180,255,.13)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--paper);color:var(--on);font:450 15px/1.65 var(--m);font-stretch:87%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:none;user-select:none}

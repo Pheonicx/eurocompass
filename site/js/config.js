@@ -19,6 +19,10 @@ export const DEFAULT_AMOUNT_EUR = 12131;
 export const MAX_DAYS_SINCE_READ = 4;
 export const MAX_SHEET_AGE_DAYS = 7;
 
+// Readings that were wrong when they were collected. The files keep them, the site skips them.
+// BRAC: a leftover October 2025 sheet was read as current from 15 to 27 December 2026.
+export const BAD_READINGS = { BRAC: { sell: 143.3802 } };
+
 export const HISTORY_DAYS = 10;
 export const FORECAST_HISTORY_DAYS = 14;
 export const FORECAST_AHEAD_DAYS = 7;
