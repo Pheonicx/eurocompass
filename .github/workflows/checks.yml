@@ -37,9 +37,9 @@ jobs:
           for bank in ("brac", "city", "prime", "ebl", "sonali"):
               print("RESULT", bank, importlib.import_module(f"collectors.{bank}").get_rate())
           from collectors import sonali
-          from utils.pdf_utils import download_pdf, extract_text_from_pdf
-          for url, date in sonali._candidate_urls_by_date() + [(sonali.PDF_URL_PATTERN.format(day=23, month=12, year=2026), "23")]:
-              try: text = extract_text_from_pdf(download_pdf(url, retries=1))
-              except Exception as e: print("SHEET", date, "none"); continue
-              print("SHEET", date, len(text)); [print("SHEETLINE", l) for l in text.splitlines()]
+          from utils.pdf_utils import download_pdf, extract_text_from_pdf, extract_tables_from_pdf
+          for url in ("https://www.sonalibank.com.bd/upload/fxrate-24-12-2026.pdf", sonali.get_latest_pdf_from_homepage()):
+              try: data = download_pdf(url, retries=2)
+              except Exception as e: print("SHEET", url, e); continue
+              print("SHEET", url, len(extract_tables_from_pdf(data))); [print("SHEETLINE", l) for l in extract_text_from_pdf(data).splitlines()[:75]]
           PY
