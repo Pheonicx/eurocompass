@@ -1,4 +1,4 @@
-// The night sky behind the headline: stars, a shooting star, and on wide screens the Plough,
+// The night sky: stars, and behind the headline a shooting star and on wide screens the Plough,
 // whose two end stars point to the North Star. Sailors found north that way before compasses.
 const STRIPS = 8; // the stars come out strip by strip, following the moon across
 
@@ -41,11 +41,11 @@ export function wireSky(hero) {
       return rects;
     };
     // Keep stars out from behind small words.
-    const words = [...hero.querySelectorAll("nav a,.copy p,.cta a,.ph")].map(letters).filter((r) => r.length).map(inHero);
-    const calc = inHero([hero.querySelector(".calc").getBoundingClientRect()]), copy = words.reduce((right, r) => Math.max(right, r[1] > 300 ? r[2] : 0), 0);
+    const words = [...hero.querySelectorAll("nav a,.copy p,.cta a,.ph,figcaption")].map(letters).filter((r) => r.length).map(inHero);
+    const ticket = hero.querySelector(".calc"), calc = inHero([(ticket ?? hero.querySelector(".board")).getBoundingClientRect()]), copy = words.reduce((right, r) => Math.max(right, r[1] > 300 ? r[2] : 0), 0);
     const gap = calc[0] - copy;
     let drawn = "";
-    if (w > 1000 && gap > 210) {
+    if (ticket && w > 1000 && gap > 210) {
       const scale = Math.min(6.6, (gap - 20) / 34);
       const left = copy + (gap - 34 * scale) / 2;
       drawn = plough(left, 335, scale);
@@ -66,7 +66,7 @@ export function wireSky(hero) {
     }
     svg.setAttribute("viewBox", `0 0 ${w} ${box.height}`);
     svg.innerHTML = strips.map((s, i) => `<g class="strip" style="--i:${i}">${s}</g>`).join("") + drawn
-      + '<g class="shoot"><path d="M0 0-120-26-118-20Z"/><path d="M0-11 3-3 11 0 3 3 0 11-3 3-11 0-3-3Z"/></g>';
+      + (!ticket ? "" : '<g class="shoot"><path d="M0 0-120-26-118-20Z"/><path d="M0-11 3-3 11 0 3 3 0 11-3 3-11 0-3-3Z"/></g>');
   };
   new ResizeObserver(draw).observe(hero);
 }

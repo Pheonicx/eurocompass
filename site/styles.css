@@ -275,17 +275,37 @@ summary svg{flex:none;width:22px;margin-top:3px;transition:transform .3s cubic-b
 details p{margin:0 30px 4px 0;color:var(--onsoft)}
 
 /* footer */
-footer{--c:var(--sky);height:780px;overflow:hidden}
+footer{--c:var(--sky);overflow:hidden}
 .torn{position:absolute;left:0;top:-1px;width:100%;height:44px;fill:var(--mint);transition:fill .6s;z-index:1}
-.foot{width:min(980px,100% - 48px);margin:120px auto 0;z-index:1}
-.foot .in{padding:36px 42px 44px;display:flex;gap:50px;justify-content:space-between;align-items:start}
-.foot h2{font-size:58px;--paint:#face68}.foot .tr{margin:16px 0 20px}.foot p{margin:0 0 8px;font-size:13px}.foot nav{padding:0;display:grid;gap:9px;font-size:14px}
-/* the far end of the trip: you follow the money by train */
-.cityline{left:50%;bottom:46px;width:1200px;transform:translateX(-50%)}
-.viaduct{left:0;right:0;bottom:0;height:78px;background:radial-gradient(ellipse 41px 52px at 50% 100%,#3b2148 96%,#2a1a16 97% 103%,#0000 104%) 50% 0/120px 78px repeat-x,#c98a5a;border-top:5px solid #2a1a16}
-:root[data-theme=night] .viaduct{filter:var(--art)}
-.train{left:0;bottom:76px;width:560px;animation:train 15s linear infinite}
-@keyframes train{0%{transform:translateX(-580px)}60%,100%{transform:translateX(max(100vw,1200px))}}
+.beam{position:relative;margin-top:96px;height:26px;border:solid #2a1a16;border-width:4px 0;background:radial-gradient(circle at 50% 50%,#2a1a16 3px,#0000 3.5px) 0 0/46px 18px repeat-x,#8c93b0}
+.hall{position:relative;z-index:1;width:min(1180px,100% - 48px);margin:0 auto;display:grid;grid-template-columns:1fr minmax(0,800px) 1fr;gap:34px;align-items:start}
+.hall>*{position:relative;margin-top:44px}.hall>*::before,.board::after{content:"";position:absolute;bottom:100%;left:50%;width:6px;height:52px;margin-left:-3px;background:#2a1a16}
+.hall .board::before{left:14%}.board::after{left:86%}
+.time{width:128px;text-align:center;font:21px/1.15 var(--h);color:var(--on)}.time:first-child{justify-self:end}.time svg{display:block;width:100%}.time small{display:block;font-size:16px}.time figcaption{margin-top:6px}
+.time .s{transition:transform .2s cubic-bezier(.4,2,.6,1)}
+.board{min-width:0;padding:20px 22px 22px;background:#1d1411;border:6px solid #2a1a16;outline:4px solid #8c93b0;outline-offset:-8px;border-radius:12px;color:#fde7ae;box-shadow:0 14px 22px rgba(42,26,22,.35)}
+.board h2{margin:0;font-size:36px;line-height:1;color:#face68;text-shadow:none;-webkit-text-stroke:0;filter:none}
+.flaps{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;font-family:var(--f);font-weight:900}
+.flaps i{display:grid;place-items:center;height:1.45em;font-style:normal;line-height:1;overflow:hidden;border-radius:3px;background:linear-gradient(#43332d 48%,#0d0706 48% 53%,#382a25 53%)}
+.flaps i.a{animation:flipa .07s linear}.flaps i.b{animation:flipb .07s linear}@keyframes flipa{from{transform:scaleY(.3)}}@keyframes flipb{from{transform:scaleY(.3)}}
+.flaps[data-whole]:not([data-whole=""])::after{content:attr(data-whole);position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:.88em;line-height:1;animation:flipa .12s linear}
+.hd{display:grid;grid-template-columns:44px 1fr;gap:0 6px;margin:14px 0 4px;font-size:12px;color:#c9b8a4}
+.board nav{display:block;padding:0}.board nav a{display:grid;grid-template-columns:32px minmax(134px,1fr) minmax(0,2.3fr);gap:12px;align-items:center;min-height:44px;font-size:15px;border-top:2px solid #3a2c27;text-decoration:none}
+.board nav a>i{width:27px;height:27px;display:grid;place-items:center;background:#4a78cc;color:#fff;font:900 17px/1 var(--f);border-radius:3px}.board nav .flaps{font-size:19px;color:#fffcf7}
+.board nav a:is(:hover,:focus-visible) span{color:#face68;text-decoration:underline;text-underline-offset:4px}.board nav a:focus-visible{outline-color:#face68}
+.yard{position:relative;height:330px;margin-top:-30px}.yard>*,.you{position:absolute;filter:var(--art);transition:filter .6s}
+.cityline{left:50%;bottom:-31px;width:1200px;transform:translateX(-50%)}
+/* the train stops, you get on, it leaves; everything shares one 20-second loop */
+.train{left:50%;bottom:-13px;width:600px;margin-left:-295px;animation:train 20s infinite}
+@keyframes train{0%{transform:translateX(calc(-50vw - 340px));animation-timing-function:cubic-bezier(.1,.6,.3,1)}24%,52%{transform:none;animation-timing-function:cubic-bezier(.7,0,.9,.5)}72%,100%{transform:translateX(calc(50vw + 340px))}}
+.door{transform-box:fill-box;transform-origin:0 0;animation:door 20s infinite}@keyframes door{0%,26%,48%,100%{transform:none}30%,44%{transform:scaleX(.14)}}
+.platform{position:relative;z-index:1;margin:0;padding:52px 24px 30px;text-align:center;color:#fbeee6;font-size:13px;background:linear-gradient(#2a1a16 4px,#d9cdbb 4px 14px,#face68 14px 20px,#c4b5a5 20px 34px,#2a1a16 34px 38px,#4a3a52 38px)}
+:root[data-theme=night] .platform{background:linear-gradient(#2a1a16 4px,#8a8078 4px 14px,#b18f45 14px 20px,#7c7168 20px 34px,#2a1a16 34px 38px,#33263c 38px)}.platform p{margin:0;line-height:1.9}
+.you{left:50%;bottom:calc(100% - 26px);width:58px;margin-left:-28px;animation:board 20s infinite}.you svg{display:block;width:100%;overflow:visible}
+@keyframes board{0%,31%{transform:none;opacity:1}37%{transform:translateY(-14px) scale(.93);opacity:1}38.5%,74%{transform:translateY(-14px) scale(.9);opacity:0}74.1%{transform:translateX(-52vw);opacity:0}75%{transform:translateX(-50vw);opacity:1}96%,100%{transform:none;opacity:1}}
+.leg{transform-origin:35px 66px;animation:walk 20s infinite}.leg.two{animation-name:walk2}
+@keyframes walk{0%,31%,37%,75%,96%,100%{transform:none}33%,78%,84%,90%{transform:rotate(16deg)}35%,81%,87%,93%{transform:rotate(-16deg)}}
+@keyframes walk2{0%,31%,37%,75%,96%,100%{transform:none}33%,78%,84%,90%{transform:rotate(-16deg)}35%,81%,87%,93%{transform:rotate(16deg)}}
 
 @media(max-width:1080px){nav{gap:20px;white-space:nowrap}.copy{max-width:calc(100% - 420px)}.cta{gap:16px}.bank-l{width:400px}.calc{width:390px;right:0}.two{grid-template-columns:minmax(0,1fr)}.rec{max-width:460px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.dr{stroke-dashoffset:0}.path{display:none}html{scroll-behavior:auto}}

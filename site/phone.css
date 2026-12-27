@@ -127,15 +127,17 @@ details:last-of-type{padding-bottom:9px}
 details p{margin-right:0}
 .an{grid-template-columns:1fr;gap:8px}
 .dood{width:136px}
-footer{height:auto;padding-bottom:250px}
-.foot{margin-top:74px;width:calc(100% - 36px);max-width:620px}
-.foot .in{flex-direction:column;gap:18px;padding:28px 22px 26px}
-.foot nav a{padding:11px 0}
-.foot nav a[href^="#"]{display:none}
-.cityline{width:760px;left:-40px;transform:none;bottom:33px}
-.viaduct{height:54px;background-size:84px 54px,auto;background-image:radial-gradient(ellipse 28px 36px at 50% 100%,#3b2148 95%,#2a1a16 97% 104%,#0000 105%)}
-.train{width:380px;bottom:52px;animation-duration:12s}
-@keyframes train{0%{transform:translateX(-400px)}60%,100%{transform:translateX(100vw)}}
+.beam{margin-top:70px}
+.hall{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;width:calc(100% - 24px);max-width:620px}
+.board{grid-column:1/-1;order:-1;padding:14px 12px 12px}.board h2{font-size:21px}
+.board nav a{grid-template-columns:28px 1fr;gap:7px 10px;padding:10px 0 11px;font-size:16px}.board nav .flaps{grid-column:1/-1;font-size:17px}
+.hd{grid-template-columns:40px 1fr}
+.time{width:104px;margin-top:24px!important;justify-self:center!important}.time::before{height:24px!important}.board::before,.board::after{height:50px}
+.yard{height:290px;margin-top:-64px}
+.cityline{width:800px;left:-40px;bottom:-22px;transform:none}
+.train{width:470px;margin-left:-231px}
+.you{width:48px;margin-left:-24px}
+.platform{padding-inline:18px}.platform a{display:inline-block;padding:8px 0}
 
 /* the menu */
 .bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:fixed;z-index:20;left:0;right:0;bottom:0;padding:5px 2px calc(4px + env(safe-area-inset-bottom));background:var(--grain),var(--sheet);color:#2a1a16;border-top:3px solid #2a1a16}

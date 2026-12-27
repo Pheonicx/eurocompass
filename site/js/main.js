@@ -7,8 +7,8 @@ import { renderStudent, wireStudent } from "./student.js";
 import { vessel } from "./art.js";
 
 const $ = (id) => document.getElementById(id);
-const ui = { mode: "send", kind: store.get("kind", "student"), historyBank: null, aheadBank: null, boardSeen: false, drawn: {} };
-let data = null;
+const ui = { mode: "send", kind: store.get("kind", "student"), historyBank: null, aheadBank: null, boardSeen: false, drawn: {}, signs: {} };
+let data = null, station = null;
 
 // Which of a bank's rates is being compared: "student", "send" (normal) or "back".
 const rateKind = () => (ui.mode === "back" ? "back" : ui.kind === "normal" ? "send" : "student");
@@ -111,6 +111,7 @@ function renderHistory(ranked) {
     $("chart").setAttribute("aria-label", `${bank.name}, taka per euro by day`);
   }
   const diff = v[v.length - 1] - v[0], size = Math.abs(diff);
+  ui.signs["#history"] = bank.outOfDate ? "old sheet" : size < 0.005 ? "no change" : `${taka(size, 2)} ${diff < 0 ? "cheaper" : "dearer"}`;
   $("say").textContent = bank.outOfDate ? `${bank.name}'s sheet is out of date, so don't read anything into this line.`
     : size < 0.005 ? `${bank.name} ended the period exactly where it started.`
     : `At the normal rate, a euro at ${bank.name} is ${taka(size, 2)} ${diff < 0 ? "cheaper" : "dearer"} than it was on ${dayOf(points[0].date)}.${amount() ? ` On ${euro(amount())} that's ${taka(Math.round(size * amount()))}.` : ""}`;
@@ -118,13 +119,14 @@ function renderHistory(ranked) {
 
 function renderAhead(ranked) {
   const fresh = ranked.filter((b) => !b.outOfDate), send = ui.mode === "send";
-  if (!fresh.length) { $("ahead").innerHTML = ""; $("verdict").textContent = "We need a fresh rate sheet before looking ahead."; return; }
+  if (!fresh.length) { ui.signs["#wait"] = "old sheets"; $("ahead").innerHTML = ""; $("verdict").textContent = "We need a fresh rate sheet before looking ahead."; return; }
   if (!fresh.some((b) => b.key === ui.aheadBank)) ui.aheadBank = withHistory(fresh).key;
   const bank = fresh.find((b) => b.key === ui.aheadBank), f = forecast(seriesFor(bank.key));
   if (changed("ahead", bank.key + ui.mode + data.generatedAt + $("ahead").clientWidth)) {
     chips($("fb"), fresh, bank.key, (key) => { ui.aheadBank = key; render(); });
     if (f) drawForecast($("ahead"), f); else $("ahead").innerHTML = "";
   }
+  ui.signs["#wait"] = !f ? "not enough days yet" : { up: "euro climbing", down: "euro falling", unclear: "no clear direction" }[f.direction];
   if (!f) { $("verdict").textContent = `Not enough history at ${bank.name} to look ahead yet.`; return; }
   const end = f.points[f.points.length - 1], money = taka(Math.round(Math.abs(f.change) * amount()));
   $("ahead").setAttribute("aria-label", `${bank.name}: ${f.recent[f.recent.length - 1].value.toFixed(2)} now, about ${end.value.toFixed(2)} by ${dayOf(end.date)}, likely between ${end.low.toFixed(2)} and ${end.high.toFixed(2)}`);
@@ -151,6 +153,16 @@ function render() {
   const ranked = rankBanks(data.banks, rateKind());
   renderHero(ranked); renderBoard(ranked); renderHistory(ranked); renderAhead(ranked); renderGap();
   renderStudent(data.banks, amount());
+  ui.signs["#rates"] = ranked[0].outOfDate ? "old sheets" : `${ranked[0].name} leads`;
+  ui.signs["#top"] = amount() ? $("tot").textContent : "type an amount";
+  signs();
+}
+
+// The departure board at the end repeats today's answers. The packed papers change on their own.
+function signs() {
+  if (!data || !station) return;
+  const boxes = [...document.querySelectorAll("#docs input")], packed = boxes.filter((b) => b.checked).length;
+  station({ ...ui.signs, "#student": packed === boxes.length ? "all packed" : `${packed} of ${boxes.length} packed` });
 }
 
 function wire() {
@@ -181,8 +193,11 @@ function wire() {
   let width = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; render(); } });
   wireStudent();
+  $("student").addEventListener("change", signs);
+  $("student").addEventListener("click", signs);
   // The pictures are extra: loaded on their own, so the rates still show if they fail.
   import("./scenery.js").then((m) => m.wireScenery()).catch((err) => console.error(err));
+  import("./station.js").then((m) => { station = m.wireStation(document.querySelector("footer")); signs(); }).catch((err) => console.error(err));
 }
 
 async function start() {

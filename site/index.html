@@ -126,10 +126,19 @@
 <footer class="plate">
   <svg class="torn" viewBox="0 0 1400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1400V24L1290 33 1160 22 1010 36 880 27 730 40 590 26 440 37 300 24 150 38 0 26Z"/></svg>
   <img loading="lazy" class="scene" style="width:380px;right:-120px;top:70px" src="assets/cloud-b.webp" alt="">
-  <div class="foot sheet"><div class="in"><div><h2>Gute Reise!</h2><p class="tr">That's German for "have a good trip".</p><a class="btn" href="#top">Work out my transfer</a></div><div><p id="stampt"></p><p>Independent. Not affiliated with any bank.</p></div><nav aria-label="Footer"><a href="#rates">Today's race</a><a href="#history">Last 10 days</a><a href="#wait">Send or wait</a><a href="#student">Student file</a><a href="https://github.com/Pheonicx/eurocompass">Source on GitHub</a></nav></div></div>
-  <div class="scene cityline" id="cityline"></div>
-  <div class="scene train" id="train"></div>
-  <div class="scene viaduct"></div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="hall">
+    <figure class="time" id="dhaka"><div></div><figcaption>Dhaka</figcaption></figure>
+    <div class="board">
+      <h2 aria-label="Gute Reise! Have a good trip!"><span class="flaps" id="wish" data-center aria-hidden="true"></span></h2>
+      <p class="hd" aria-hidden="true"><span>Gleis</span><span>Abfahrt, departures</span></p>
+      <nav id="dep" aria-label="Footer"><a href="#top"><i>1</i><span>Your transfer</span><b class="flaps" aria-hidden="true"></b></a><a href="#rates"><i>2</i><span>Today's race</span><b class="flaps" aria-hidden="true"></b></a><a href="#history"><i>3</i><span>Last 10 days</span><b class="flaps" aria-hidden="true"></b></a><a href="#wait"><i>4</i><span>Send or wait</span><b class="flaps" aria-hidden="true"></b></a><a href="#student"><i>5</i><span>Student file</span><b class="flaps" aria-hidden="true"></b></a></nav>
+    </div>
+    <figure class="time" id="berlin"><div></div><figcaption>Germany<small id="apart"></small></figcaption></figure>
+  </div>
+  <div class="yard" aria-hidden="true"><div class="cityline" id="cityline"></div><div class="train" id="train"></div></div>
+  <div class="platform"><div class="you" id="you" aria-hidden="true"></div>
+    <p><span id="stampt"></span> Independent, not affiliated with any bank. <a href="https://github.com/Pheonicx/eurocompass">Source on GitHub</a></p></div>
 </footer>
 
 <nav class="bar" id="bar" aria-label="Sections">
@@ -141,5 +150,11 @@
 </nav>
 
 <script type="module" src="js/main.js"></script>
+<script>
+// If the page's own script never finishes, say so instead of leaving empty paper.
+setTimeout(() => {
+  if (document.querySelector("#calc.busy") && !document.querySelector(".oops")) document.getElementById("now").innerHTML = '<span class="oops" style="display:block">This page didn\'t load completely. <a href="">Load it again</a>.</span>';
+}, 9000);
+</script>
 </body>
 </html>

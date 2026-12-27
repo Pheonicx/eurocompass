@@ -87,9 +87,17 @@ export const CITYLINE = `<svg viewBox="0 0 1100 330" aria-hidden="true"><g ${ink
   <path d="M296 150H348V300H296ZM372 150H424V300H372ZM590 212H850V300H590ZM156 206H244V300H156ZM900 146H956V300H900ZM956 186H1030V300H956Z" fill="url(#dots)"/>
 </svg>`;
 
-export const TRAIN = `<svg viewBox="0 0 640 96" aria-hidden="true">${[8, 216].map((x) => `<g ${ink(4)}><path d="M${x} 12H${x + 200}V74H${x}Z" fill="#dc4a37"/><path d="M${x} 62H${x + 200}" stroke="#fffcf7" stroke-width="5"/>${[14, 50, 122, 158].map((w) => `<path d="M${x + w} 24h26v22h-26Z" fill="#d8ecfb"/>`).join("")}<path d="M${x + 88} 22h22v52h-22Z" fill="#fffcf7"/></g>`).join("")}
-  <g ${ink(4)}><path d="M424 12H574C604 14 624 44 630 74H424Z" fill="#dc4a37"/><path d="M424 62H626" stroke="#fffcf7" stroke-width="5"/><path d="M584 22C598 28 608 38 614 50H584Z" fill="#d8ecfb"/>${[14, 50, 122].map((w) => `<path d="M${424 + w} 24h26v22h-26Z" fill="#d8ecfb"/>`).join("")}<path d="M512 22h22v52h-22Z" fill="#fffcf7"/>
+export const TRAIN = `<svg viewBox="0 0 640 96" aria-hidden="true">${[8, 216].map((x) => `<g ${ink(4)}><path d="M${x} 12H${x + 200}V74H${x}Z" fill="#dc4a37"/><path d="M${x} 62H${x + 200}" stroke="#fffcf7" stroke-width="5"/>${[14, 50, 122, 158].map((w) => `<path d="M${x + w} 24h26v22h-26Z" fill="#d8ecfb"/>`).join("")}<path d="M${x + 88} 22h22v52h-22Z" fill="#3b2148"/><path class="door" d="M${x + 88} 22h22v52h-22Z" fill="#fffcf7"/></g>`).join("")}
+  <g ${ink(4)}><path d="M424 12H574C604 14 624 44 630 74H424Z" fill="#dc4a37"/><path d="M424 62H626" stroke="#fffcf7" stroke-width="5"/><path d="M584 22C598 28 608 38 614 50H584Z" fill="#d8ecfb"/>${[14, 50, 122].map((w) => `<path d="M${424 + w} 24h26v22h-26Z" fill="#d8ecfb"/>`).join("")}<path d="M512 22h22v52h-22Z" fill="#3b2148"/><path class="door" d="M512 22h22v52h-22Z" fill="#fffcf7"/>
   <path d="M208 66H216M416 66H424" stroke-width="8"/><g fill="#8a7768">${[34, 66, 156, 188, 242, 274, 364, 396, 450, 482, 566, 598].map((x) => `<circle cx="${x}" cy="78" r="9"/>`).join("")}</g></g></svg>`;
+
+// You, with the suitcase from the student file section.
+export const TRAVELLER = `<svg viewBox="0 0 74 104" aria-hidden="true"><g ${ink(3.5)}>
+  <g class="leg"><path d="M27 66 24 98H34L36 68" fill="#4a78cc"/></g><g class="leg two"><path d="M34 66 37 98H47L44 66" fill="#4a78cc"/></g>
+  <path d="M14 38C8 40 8 62 15 64L24 63V38Z" fill="#2f9a63"/><path d="M21 38C27 32 42 32 47 38L49 70H20Z" fill="#dd4b99"/>
+  <circle cx="35" cy="20" r="12" fill="#9a5b3c"/><path d="M23 21C20 6 32 2 41 5S49 16 47 19C41 17 36 12 34 12 32 17 27 17 23 21Z" fill="${INK}"/><path d="M40 21v1M37 27Q41 29 43 26" stroke-width="2.5"/>
+  <path d="M43 42 57 62" stroke-width="10"/><path d="M43 42 57 62" stroke="#dd4b99" stroke-width="4"/>
+  <path d="M54 68V62H64V68" fill="none"/><path d="M46 68H72V96H46Z" fill="#d08a48"/><path d="M52 68V96M66 68V96" stroke="#8a4b22"/><circle cx="59" cy="82" r="4.5" fill="#face68" stroke-width="2"/></g></svg>`;
 
 // The lighthouse stands on today; its lamp is at 0,0 and the tower reaches down to `height`.
 export function lighthouse(height) {
