@@ -1,24 +1,15 @@
-name: Deploy Dashboard to GitHub Pages
+name: Send GitHub Pages visitors to eurocompass.pages.dev
 
-# Deploys site/ as-is to GitHub Pages. Since GitHub Pages serves the
-# uploaded folder's structure directly, this needs zero code changes to
-# either dashboard:
-#   https://<user>.github.io/eurocompass/     -> site/index.html   (v1)
-#   https://<user>.github.io/eurocompass/v2/  -> site/v2/index.html (v2)
-# v2's index.html references "../styles.css" relatively, which
-# resolves correctly here because it exactly matches the real
-# site/v2/ -> site/ folder relationship in the repo.
-#
-# Unlike the existing Cloudflare Worker preview (which needs a manual
-# `wrangler deploy` to pick up new code), this redeploys automatically
-# on every push to v2-dev that touches site/ -- exactly the gap that
-# made the Worker preview unreliable for checking current work.
+# The site lives at https://eurocompass.pages.dev, which Cloudflare Pages publishes from site/.
+# The two older addresses only forward there, using the files in redirect/:
+#   https://pheonicx.github.io/eurocompass/      -> this workflow
+#   https://eurocompass.eurocompass.workers.dev/ -> wrangler.jsonc
 
 on:
   push:
     branches: [main]
     paths:
-      - "site/**"
+      - "redirect/**"
   workflow_dispatch:
 
 permissions:
@@ -42,10 +33,10 @@ jobs:
         with:
           ref: main
 
-      - name: 📦 Upload site/ as the Pages artifact
+      - name: 📦 Upload redirect/ as the Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: redirect
 
       - name: 🚀 Deploy to GitHub Pages
         id: deployment

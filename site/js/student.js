@@ -60,7 +60,7 @@ function drawTotals() {
   const bank = context.banks.find((b) => b.key === selected), file = STUDENT_FILE[selected], cost = costAt(bank);
   $("warn").innerHTML = bank.outOfDate
     ? `<p class="warn">The rate below is from an old sheet, so this total is wrong. Ask ${bank.name} for today's rate.</p>`
-    : file.estimated ? `<p class="warn">We don't have ${bank.name}'s charges or document list yet. These are estimates, so replace them with what the branch tells you.</p>` : "";
+    : file.caution ? `<p class="warn">${file.caution}</p>` : "";
   $("undo").hidden = !edits[selected];
   $("usd").hidden = !extras.some((x) => x.currency === "USD");
   $("r-eur").textContent = euro(context.eur);
@@ -68,7 +68,7 @@ function drawTotals() {
   $("r-exchange").textContent = taka(Math.round(cost.exchange));
   $("r-total").textContent = taka(Math.round(cost.total));
   $("vs").innerHTML = "<h3>Next to the others</h3>" + context.banks.filter((b) => STUDENT_FILE[b.key] && b.key !== selected).map((b) => {
-    const label = `<span>${sheetLink(b)}${STUDENT_FILE[b.key].estimated ? " (estimate)" : ""}</span>`;
+    const other = STUDENT_FILE[b.key], label = `<span>${sheetLink(b)}${other.incomplete ? " (fees missing)" : other.estimated ? " (estimate)" : ""}</span>`;
     if (b.outOfDate) return `<div>${label}<span>rate out of date</span></div>`;
     const total = costAt(b).total;
     if (bank.outOfDate) return `<div>${label}<span>${taka(Math.round(total))}</span></div>`;
