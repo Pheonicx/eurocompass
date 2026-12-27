@@ -21,6 +21,17 @@ export function studentRate(bank) {
   return bank.student?.rate ?? bank.student?.sell ?? bank.sell;
 }
 
+// A bank's past rates for charts: [{date, value}], and whether they are its student rates.
+// A bank without enough of those shows its normal rate. There is always at least one point.
+export function pastRates(bank, history, mode) {
+  const days = history[bank.key] ?? [], pick = (field) => days.filter((d) => d[field]).map((d) => ({ date: d.date, value: d[field] }));
+  const student = mode === "student" && hasStudentRate(bank) ? pick("student") : [];
+  if (forecast(student)) return { points: student, isStudent: true };
+  const points = pick(mode === "back" ? "buy" : "sell");
+  if (!points.length) points.push({ date: new Date(bank.readAt).toISOString().slice(0, 10), value: mode === "back" ? bank.buy : bank.sell });
+  return { points, isStudent: false };
+}
+
 export function isOutOfDate(bank, now) {
   if (now - bank.readAt > MAX_DAYS_SINCE_READ * DAY) return true;
   return Boolean(bank.sheetDate) && now - bank.sheetDate > MAX_SHEET_AGE_DAYS * DAY;
@@ -32,17 +43,17 @@ export function rankBanks(banks, mode) {
   return [...banks].sort((a, b) => a.outOfDate - b.outOfDate || by(a, b));
 }
 
-export function chargeInBDT(charge, rate) {
+export function chargeInBDT(charge, rate, usd) {
   const amount = Number(charge.amount) || 0;
   if (charge.currency === "EUR") return amount * rate;
-  if (charge.currency === "USD") return amount * REF_USD_BDT;
+  if (charge.currency === "USD") return amount * (usd || REF_USD_BDT);
   return amount;
 }
 
 // Full taka cost of sending `eur`. vat = { percent, basis: "charges" | "transfer" }.
-export function transferCost({ eur, rate, charges = [], vat = { percent: 0, basis: "charges" } }) {
+export function transferCost({ eur, rate, charges = [], vat = { percent: 0, basis: "charges" }, usd }) {
   const exchange = eur * rate;
-  const flat = charges.reduce((sum, c) => sum + chargeInBDT(c, rate), 0);
+  const flat = charges.reduce((sum, c) => sum + chargeInBDT(c, rate, usd), 0);
   const tax = ((Number(vat.percent) || 0) / 100) * (vat.basis === "transfer" ? exchange : flat);
   return { exchange, charges: flat, vat: tax, total: exchange + flat + tax };
 }
@@ -55,17 +66,16 @@ export function marketGap(banks, history, mode, days = 7) {
   const fresh = banks.filter((b) => !b.outOfDate);
   if (fresh.length < 2) return null;
   const today = spreadOf(fresh.map((b) => rateFor(b, mode)));
-  // Past student rates aren't kept, so there is nothing to compare today's gap with.
-  // Two taka between banks fills the dial.
-  if (mode === "student") return { today, usual: null, daysCompared: 0, score: Math.max(5, Math.min(95, Math.round(today * 50))), level: "unknown" };
-  const field = mode === "send" ? "sell" : "buy";
-  const dates = [...new Set(fresh.flatMap((b) => history[b.key].map((d) => d.date)))].sort().slice(-days);
+  const fieldOf = (b) => (mode === "back" ? "buy" : mode === "student" && hasStudentRate(b) ? "student" : "sell");
+  const dates = [...new Set(fresh.flatMap((b) => (history[b.key] ?? []).map((d) => d.date)))].sort().slice(-days);
   // Only days when every fresh bank was read: a missing bank would fake a narrow gap.
   const past = dates
-    .map((date) => fresh.map((b) => history[b.key].find((d) => d.date === date)?.[field]))
-    .filter((row) => row.every((v) => v !== undefined))
+    .map((date) => fresh.map((b) => history[b.key].find((d) => d.date === date)?.[fieldOf(b)]))
+    .filter((row) => row.every(Boolean))
     .map(spreadOf);
-  const usual = past.length ? past.reduce((a, b) => a + b, 0) / past.length : null;
+  // Nothing to compare with yet: two taka between banks fills the dial.
+  if (!past.length) return { today, usual: null, daysCompared: 0, score: Math.max(5, Math.min(95, Math.round(today * 50))), level: "unknown" };
+  const usual = past.reduce((a, b) => a + b, 0) / past.length;
   const ratio = usual ? (today - usual) / usual : 0;
   return {
     today, usual, daysCompared: past.length,

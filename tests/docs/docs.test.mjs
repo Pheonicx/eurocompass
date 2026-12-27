@@ -25,10 +25,8 @@ test("the bot's menu is listed as it is", () => {
 });
 
 test("every workflow is listed", () => {
-  for (const file of readdirSync(new URL(".github/workflows/", root))) {
-    const name = file.startsWith("test_v2_") ? "test_v2_*.yml" : file;
-    assert.ok(docs["wiki/How-it-is-built.md"].includes(`\`${name}\``), file);
-  }
+  for (const file of readdirSync(new URL(".github/workflows/", root)))
+    assert.ok(docs["wiki/How-it-is-built.md"].includes(`\`${file}\``), file);
 });
 
 test("links and file names lead somewhere", () => {
@@ -40,7 +38,7 @@ test("links and file names lead somewhere", () => {
       else if (ours) assert.ok(exists(ours[1]), `${page}: ${link}`);
       else if (!/^https?:/.test(link)) assert.ok(exists(page === "README.md" ? link : `wiki/${link}.md`), `${page}: ${link}`);
     }
-    for (const [, path] of text.matchAll(/`((?:site|collectors|utils|exports|history|scripts|telegram_bot|worker|tests|core|config|redirect|wiki)\/[\w./-]*)`/g))
+    for (const [, path] of text.matchAll(/`((?:site|collectors|utils|exports|history|scripts|worker|tests|config|redirect|wiki)\/[\w./-]*)`/g))
       assert.ok(exists(path), `${page}: ${path}`);
   }
 });

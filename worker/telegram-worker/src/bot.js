@@ -3,7 +3,7 @@ import { loadRates } from "../../../site/js/dataLoader.js";
 import { isOutOfDate } from "../../../site/js/calculations.js";
 import { STUDENT_FILE } from "../../../site/js/config.js";
 import { SITE, MAX_LABEL, clean, readMoney, readNumber, stateOf } from "./state.js";
-import { fileBank, question, screen } from "./views.js";
+import { fileBank, question, report, screen } from "./views.js";
 import { call } from "./telegram.js";
 import { PREFIX, isOwner, passOn } from "./khata.js";
 
@@ -19,7 +19,7 @@ const COMMAND = /^\/([a-z_]+)(?:@\w+)?(?:\s+([\s\S]+))?$/i;
 const OLD_ASK = "💶 Recommend";
 const TROUBLE = "⚠️ The bank rates are unavailable right now. Please try again in a few minutes.";
 
-// Tapping through screens shouldn't fetch six files every time, and a hiccup at GitHub shouldn't stop the bot.
+// Tapping through screens shouldn't fetch the rates every time, and a hiccup at GitHub shouldn't stop the bot.
 let kept = null;
 export const forgetRates = () => { kept = null; };
 async function rates(now) {
@@ -87,6 +87,17 @@ export async function handleUpdate(update, env, now = Date.now()) {
     else await onMessage(message, env, chat, now);
   } catch (err) { console.error(err); await chat.say(TROUBLE); }
   finally { if (tap) await call(env, "answerCallbackQuery", { callback_query_id: tap.id }); }
+}
+
+// Sent every morning by Cloudflare's timer (wrangler.jsonc), for the amount on the owner's dashboard.
+export async function sendReport(env, now = Date.now()) {
+  if (!env.OWNER_ID) return;
+  const chat = chatWith(env, { id: env.OWNER_ID, type: "private" });
+  let data;
+  try { data = await rates(now); }
+  catch (err) { console.error(err); return void await chat.say("🚨 There is no morning report today, because the bank rates couldn't be loaded."); }
+  const view = report((await chat.pinned())?.state ?? clean(null), data, now);
+  await chat.say(view.text, { reply_markup: { inline_keyboard: view.buttons } });
 }
 
 async function onTap(tap, chat, now) {

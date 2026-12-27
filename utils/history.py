@@ -1,88 +1,54 @@
+"""The record of every bank's rates: history/<BANK>.csv."""
 import csv
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-
-DATA_DIR = Path("data")
-
-
-def get_previous_rate(bank):
-    """
-    Returns the previous saved rate for a bank.
-
-    Returns:
-        dict | None
-    """
-
-    csv_file = DATA_DIR / f"{bank}.csv"
-
-    if not csv_file.exists():
-        return None
-
-    with open(csv_file, newline="", encoding="utf-8") as file:
-        rows = list(csv.DictReader(file))
-
-    # Need at least two records to compare
-    if len(rows) < 2:
-        return None
-
-    previous = rows[-2]
-
-    return {
-        "buy": float(previous["Buy"]),
-        "sell": float(previous["Sell"]),
-    }
+HISTORY_DIR = Path("history")
+HEADER = ["Date", "Time", "Currency", "Buy", "Sell", "Student"]
+# How much of it goes into exports/latest.json for the website and the bot.
+PUBLISHED_DAYS = 30
 
 
-def calculate_change(current, previous):
-    """
-    Calculate buy/sell difference.
-
-    Returns:
-        dict
-    """
-
-    if previous is None:
-        return {
-            "buy_change": None,
-            "sell_change": None,
-        }
-
-    return {
-        "buy_change": current["buy"] - previous["buy"],
-        "sell_change": current["sell"] - previous["sell"],
-    }
+def student_of(entry):
+    student = entry.get("student") or {}
+    return student.get("rate", student.get("sell"))
 
 
-def get_last_rate(bank):
-    """
-    Returns the most recent saved rate.
+def _rows(bank):
+    path = HISTORY_DIR / f"{bank}.csv"
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as file:
+        return [row for row in csv.reader(file) if row and row[0] != "Date"]
 
-    Returns:
-        dict | None
-    """
 
-    csv_file = DATA_DIR / f"{bank}.csv"
+def save_rate(rate, now=None):
+    """Adds a row when the day or a rate is new. Returns whether it did."""
+    now = now or datetime.now(timezone.utc)
+    student = student_of(rate)
+    row = [now.strftime("%Y-%m-%d"), now.strftime("%H:%M:%S"), rate["currency"], str(rate["buy"]), str(rate["sell"]),
+           "" if student is None else str(student)]
 
-    if not csv_file.exists():
-        return None
+    rows = _rows(rate["bank"])
+    if rows and [rows[-1][0], *rows[-1][2:]] == [row[0], *row[2:]]:
+        return False
 
-    with open(csv_file, newline="", encoding="utf-8") as file:
-        rows = list(csv.DictReader(file))
+    HISTORY_DIR.mkdir(parents=True, exist_ok=True)
+    path = HISTORY_DIR / f"{rate['bank']}.csv"
+    is_new = not path.exists()
+    with open(path, "a", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        if is_new:
+            writer.writerow(HEADER)
+        writer.writerow(row)
+    return True
 
-    if not rows:
-        return None
 
-    latest = rows[-1]
-
-    return {
-        "buy": float(latest["Buy"]),
-        "sell": float(latest["Sell"]),
-    }
-def get_rate_change(bank, current):
-    """
-    Returns the change between the current rate and the previous saved rate.
-    """
-
-    previous = get_previous_rate(bank)
-
-    return calculate_change(current, previous)
+def recent_days(bank, now=None):
+    """[[date, buy, sell, student or None], ...], the last reading of each recent day."""
+    since = ((now or datetime.now(timezone.utc)) - timedelta(days=PUBLISHED_DAYS)).strftime("%Y-%m-%d")
+    days = {}
+    for date, _, _, buy, sell, *student in _rows(bank):
+        if date >= since:
+            days[date] = [date, float(buy), float(sell), float(student[0]) if student and student[0] else None]
+    return [days[date] for date in sorted(days)]

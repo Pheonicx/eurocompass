@@ -14,6 +14,9 @@ export const parseAmount = (text) => {
 };
 export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+export const monthOf = (yearMonth) => day(`${yearMonth}-15T06:00Z`, { month: "long", year: "numeric" });
+export const listOf = (names) => names.join(", ").replace(/, ([^,]*)$/, " and $1");
+
 // A bank's name, linked to the official sheet its rate came from.
 export const sheetLink = (bank) =>
   `<a class="bk" href="${escapeHtml(bank.sheetUrl)}" target="_blank" rel="noopener" title="Open ${bank.name}'s rate sheet">${bank.name}</a>`;

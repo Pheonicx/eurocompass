@@ -1,10 +1,10 @@
 name: Checks
 
-# Runs the tests, then asks every bank for a live rate without saving anything.
+# Runs every test, then asks every bank for a live rate without saving anything.
 on:
   workflow_dispatch:
   push:
-    paths: ["collectors/**", "utils/**", "site/**", "tests/**", "worker/**", "wiki/**", "README.md", ".github/workflows/**"]
+    paths-ignore: ["exports/**", "history/**", "docs/**", "redirect/**"]
 
 permissions:
   contents: read
@@ -18,11 +18,12 @@ jobs:
         with: { node-version: "22" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -r requirements.txt
-      - run: node --test "tests/site/*.test.mjs"
-      - run: node --test "tests/bot/*.test.mjs"
-      - run: node --test "tests/docs/*.test.mjs"
-      - run: python -m unittest discover -s tests/collectors -v
+      - run: pip install -r requirements.txt pytest==9.1.1
+      - run: node --test "tests/**/*.test.mjs"
+      - run: python -m pytest tests/collectors
+      - name: Build the bot without publishing it
+        working-directory: worker/telegram-worker
+        run: npm ci && npx wrangler deploy --dry-run
 
   live-banks:
     runs-on: ubuntu-latest
@@ -32,10 +33,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt && playwright install --with-deps chromium
-      - name: Ask each bank (nothing is saved)
-        run: |
-          python - <<'PY'
-          import importlib
-          for bank in ("brac", "city", "prime", "ebl", "sonali"):
-              print("RESULT", bank, importlib.import_module(f"collectors.{bank}").get_rate())
-          PY
+      - name: A full run (nothing is saved)
+        run: python main.py && cat exports/latest.json

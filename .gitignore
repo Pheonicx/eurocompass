@@ -43,24 +43,7 @@ logs/
 *.tmp
 *.bak
 
-# ======================================
-# Generated Reports
-# ======================================
-exports/
-
-# ======================================
-# Local Streamlit Secrets
-# ======================================
-.streamlit/secrets.toml
-
-# Local runtime data
-data/
-
 .wrangler/
-
-create_ai_zip.ps1
-
-EuroCompass 2.0/
 
 .dev.vars*
 !.dev.vars.example

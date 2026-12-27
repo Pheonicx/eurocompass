@@ -2,7 +2,7 @@
 import { STUDENT_FILE, REF_USD_BDT } from "./config.js";
 import { studentRate, transferCost } from "./calculations.js";
 import { CASE_BACK, CASE_FRONT } from "./art.js";
-import { taka, euro, chips, store, sheetLink, parseAmount, escapeHtml } from "./format.js";
+import { taka, euro, chips, store, sheetLink, parseAmount, escapeHtml, monthOf } from "./format.js";
 
 const $ = (id) => document.getElementById(id);
 const TICK = `<svg class="tk" viewBox="0 0 92 92" aria-hidden="true"><path pathLength="1" d="M17 50C26 58 33 68 38 76 46 52 60 30 84 12" fill="none" stroke="#1e8c55" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)"/></svg>`;
@@ -15,7 +15,7 @@ let context = null;
 
 const chargesFor = (key) => [
   ...STUDENT_FILE[key].charges.map((c) => ({ ...c, amount: edits[key]?.[c.id] ?? c.amount })), ...extras];
-const costAt = (bank) => transferCost({ eur: context.eur, rate: studentRate(bank), charges: chargesFor(bank.key), vat });
+const costAt = (bank) => transferCost({ eur: context.eur, rate: studentRate(bank), charges: chargesFor(bank.key), vat, usd: context.usd });
 
 function drawDocs() {
   const done = store.get("docs." + selected, []);
@@ -50,9 +50,10 @@ function drawReceipt() {
     ${extras.map((x, i) => `<div class="extra"><input data-extra="${i}" data-field="label" aria-label="Name of this cost" value="${escapeHtml(x.label)}"><input data-extra="${i}" data-field="amount" inputmode="decimal" aria-label="Amount" value="${x.amount || ""}" placeholder="0"><select data-extra="${i}" data-field="currency" aria-label="Currency">${["BDT", "EUR", "USD"].map((c) => option(c, c, x.currency)).join("")}</select><button data-remove="${i}" aria-label="Remove ${escapeHtml(x.label)}">×</button></div>`).join("")}
     <button class="link" data-add>Add another cost</button><button class="link" id="undo" data-reset>Undo my changes</button>
     <div class="vat"><label for="vatp">Extra VAT %</label><input id="vatp" inputmode="decimal" value="${vat.percent}"><select id="vatb" aria-label="VAT applies to">${option("charges", "on the charges", vat.basis)}${option("transfer", "on the transfer", vat.basis)}</select></div>
-    <p class="ask" id="usd">USD costs use a fixed ${taka(REF_USD_BDT, 2)} per dollar, not a live rate.</p>
+    <p class="ask" id="usd">USD costs use ${context.usd ? `${taka(context.usd, 2)} per dollar, the middle of the banks' latest rates` : `a fixed ${taka(REF_USD_BDT, 2)} per dollar`}.</p>
     <div class="sum"><span>Total</span><b id="r-total"></b></div>
     ${file.contact ? `<p class="ask">Ask the bank: <a href="${file.contact.href}">${file.contact.label}</a></p>` : ""}
+    <p class="ask">We last checked these charges in ${monthOf(file.checked)}.</p>
     <div class="vs" id="vs"></div>`;
 }
 
@@ -86,9 +87,9 @@ function redraw() {
   drawDocs(); drawReceipt(); drawTotals();
 }
 
-export function renderStudent(banks, eur) {
+export function renderStudent(banks, eur, usd) {
   const first = !context;
-  context = { banks, eur };
+  context = { banks, eur, usd };
   if (!banks.some((b) => b.key === selected && STUDENT_FILE[selected])) selected = banks.find((b) => STUDENT_FILE[b.key])?.key;
   if (!selected) return;
   first ? redraw() : drawTotals();

@@ -1,4 +1,4 @@
-import { handleUpdate } from "./bot.js";
+import { handleUpdate, sendReport } from "./bot.js";
 import { SECRET_HEADER } from "./khata.js";
 
 const DATA_URL =
@@ -38,10 +38,13 @@ export default {
       return new Response("🧭 EuroCompass Cloud\n\nEndpoints\n\n/health\n/rates\n/summary\n/best\n/banks", { headers: { "content-type": "text/plain;charset=UTF-8" } });
     }
     if (pathname === "/health") {
-      return Response.json({ project: "EuroCompass", status: "online", version: "3.0.0", service: "Cloudflare Worker", time: new Date().toISOString() });
+      return Response.json({ project: "EuroCompass", status: "online", version: "3.1.0", service: "Cloudflare Worker", time: new Date().toISOString() });
     }
     if (!Object.hasOwn(PAGES, pathname)) return new Response("404 Not Found", { status: 404 });
     try { return Response.json(PAGES[pathname](await loadData())); }
     catch (err) { return Response.json({ error: "Market data is temporarily unavailable.", detail: String(err) }, { status: 503 }); }
+  },
+  async scheduled(event, env) {
+    await sendReport(env, event.scheduledTime);
   },
 };

@@ -11,6 +11,7 @@ from utils.pdf_utils import (
     is_plausible_student_rate,
     is_stale,
     parse_date_loose,
+    to_float,
 )
 
 # EBL's dated rate-sheet PDF, confirmed to follow a predictable filename
@@ -31,6 +32,15 @@ def page_date(text):
     """The rate page prints "As on 27 December, 2026" under its table."""
     match = re.search(r"As on\s+(\d{1,2})\s+([A-Za-z]+),?\s+(\d{4})", text)
     return parse_date_loose(" ".join(match.groups())) if match else None
+
+
+def usd_from_rows(rows):
+    for row in rows:
+        cells = [cell.text.strip() for cell in row.find_all("td")]
+        if len(cells) >= 3 and cells[0] == "USD":
+            buy, sell = to_float(cells[1]), to_float(cells[2])
+            return {"buy": buy, "sell": sell} if buy and sell else None
+    return None
 
 
 def _today_dhaka():
@@ -77,6 +87,7 @@ def get_rate():
     soup = BeautifulSoup(response.text, "html.parser")
 
     rows = soup.find_all("tr")
+    usd = usd_from_rows(rows)
 
     for row in rows:
         cells = row.find_all("td")
@@ -95,6 +106,9 @@ def get_rate():
                     "sell": float(selling),
                     "source_url": RATE_PAGE,
                 }
+
+                if usd:
+                    result["usd"] = usd
 
                 # Replaced below by the PDF's own date when the PDF can be read.
                 shown = page_date(soup.get_text(" "))

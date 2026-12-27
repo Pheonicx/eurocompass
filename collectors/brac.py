@@ -162,6 +162,10 @@ def _collect():
         "source_url": pdf_url or TREASURY_URL,
     }
 
+    if sheet and "USD" in sheet["rates"]:
+        buy_usd, sell_usd = sheet["rates"]["USD"]
+        result["usd"] = {"buy": buy_usd, "sell": sell_usd}
+
     if student and is_plausible_student_rate(student, buy, sell):
         result["student"] = student
     elif student:

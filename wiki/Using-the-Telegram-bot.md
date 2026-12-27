@@ -23,4 +23,10 @@ To change the amount, type it at any time, for example `5000`.
 
 The bot has no database. Your amount, bank, ticked papers and changed charges are stored inside the pinned dashboard message in your own chat. If you delete that message, the bot starts fresh.
 
+## The morning report
+
+The owner of the bot gets a short report every day at 09:00 in Dhaka: the cheapest bank, the ranking, and anything that is old or missing.
+
+## In a group
+
 In a group the bot only answers commands, and it pins nothing.

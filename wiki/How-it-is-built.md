@@ -4,36 +4,37 @@ flowchart LR
     C --> D[(Saved rates<br>on GitHub)]
     D --> S[Website]
     D --> T[Telegram bot]
-    D --> R[Daily report]
 ```
 
 Everything runs on free plans. There is no server and no database: the repository holds the data.
 
 ## Reading the rates
 
-`main.py` runs one collector per bank from `collectors/`. Most sheets are PDFs. City Bank's page needs a real browser, so the job uses Playwright for it. `utils/rate_validator.py` rejects numbers that can't be right.
+`main.py` runs one collector per bank from `collectors/`. Most sheets are PDFs. City Bank's page needs a real browser, so the job uses Playwright for it. `utils/checks.py` holds back numbers that can't be right.
 
 | File | What it holds |
 |---|---|
-| `exports/latest.json` | The newest reading of each bank. A bank that failed this time is kept under `last_good` with its own date |
-| `history/<BANK>.csv` | Every reading: date, time (UTC), currency, buy, sell |
+| `exports/latest.json` | All the website and the bot need: the newest reading of each bank, the last 30 days, and the banks' middle dollar rate under `usd`. A bank that failed this time is kept under `last_good` with its own date |
+| `history/<BANK>.csv` | The full record: date, time (UTC), currency, buy, sell, student rate. A row is added when the day or a rate is new. Student rates start in July 2026 |
 | `exports/collector_status.json` | When each bank last worked, and why it failed |
 
 ## The website
 
-Plain HTML, CSS and JavaScript modules in `site/`, with no build step. It fetches the data files from GitHub on every visit.
+Plain HTML, CSS and JavaScript modules in `site/`, with no build step. It fetches `exports/latest.json` from GitHub on every visit.
 
 | File | Job |
 |---|---|
 | `site/js/config.js` | Banks, charges, papers, and the limits for old rates |
 | `site/js/calculations.js` | Every sum |
-| `site/js/dataLoader.js` | Reads the data files |
+| `site/js/dataLoader.js` | Reads the published rates |
 | `site/js/main.js`, `charts.js`, `student.js` | Fill in the page |
 | `site/styles.css`, `phone.css` | The look, with `phone.css` on top up to 860px wide |
 
 ## The Telegram bot
 
-A Cloudflare Worker in `worker/telegram-worker/`. It imports the website's `config.js`, `calculations.js`, `dataLoader.js` and `format.js`, so the two can't give different answers. The older `telegram_bot/bot.py` is not used.
+A Cloudflare Worker in `worker/telegram-worker/`. It imports the website's `config.js`, `calculations.js`, `dataLoader.js` and `format.js`, so the two can't give different answers.
+
+Cloudflare's timer wakes it at 09:00 in Dhaka to send the owner the morning report. The report also says when a bank is missing, when the rates have not been updated for a day, and on Sundays when the student file charges were last checked over three months ago.
 
 The worker also answers `/health`, `/rates`, `/summary`, `/best` and `/banks` as JSON at [telegram-worker.eurocompass.workers.dev](https://telegram-worker.eurocompass.workers.dev).
 
@@ -41,12 +42,11 @@ The worker also answers `/health`, `/rates`, `/summary`, `/best` and `/banks` as
 
 | Workflow | When | What it does |
 |---|---|---|
-| `update_rates.yml` | Scheduled hourly | Reads the banks, saves the rates, and warns on Telegram when a bank has not been read for over 3 hours |
-| `daily_report.yml` | Scheduled for 09:00 in Dhaka | Sends the morning report on Telegram |
-| `checks.yml` | When code changes | Runs the tests and tries every bank without saving |
+| `update_rates.yml` | Scheduled twice an hour | Reads the banks, saves everything in one commit, and warns on Telegram when a bank has failed 3 times in a row and for over 12 hours. The run fails when no bank could be read or the rates could not be saved |
+| `checks.yml` | When code changes | Runs every test, builds the bot, and does a full run without saving |
 | `wiki.yml` | When `wiki/` changes on `main` | Copies these pages to the wiki |
 | `deploy_pages.yml` | When `redirect/` changes | Updates the page that forwards the old GitHub address |
-| `update_v2_rates.yml`, `test_v2_*.yml` | Hourly, and by hand | Belong to `v2-dev`, an unfinished second version that is not live |
+| `update_v2_rates.yml` | Hourly | Belongs to `v2-dev`, an unfinished second version that is not live |
 
 Cloudflare publishes the website when `site/` changes on `main`, and the bot when `worker/telegram-worker/` or `site/js/` does. Both are set up in Cloudflare, not in a workflow here.
 

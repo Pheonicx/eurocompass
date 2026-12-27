@@ -140,68 +140,6 @@ def _label_matches_any_alias(candidate: str, aliases: set) -> bool:
     return False
 
 
-def find_all_currency_token_windows(text, currency, before=4, after=8):
-    """
-    Finds EVERY occurrence of a currency label within free text (not
-    table cells), each with its surrounding tokens — for PDFs where
-    extract_tables_from_pdf() finds no structured tables at all despite
-    clearly containing a rate table visually (confirmed real case:
-    Sonali Bank's PDFs, where pdfplumber's line-based table detector
-    finds zero tables).
-
-    Returns every match, not just the first, because a currency code can
-    legitimately appear more than once in a document for unrelated
-    reasons (e.g. Sonali's PDFs also have a "cross rates" reference
-    section earlier in the document using "EUR" merely as a unit label,
-    not an actual dealing rate) — picking the *right* one among several
-    real matches requires bank-specific knowledge of that PDF's layout,
-    which deliberately isn't decided here; callers should apply their
-    own disambiguation (e.g. Sonali's collector looks for the occurrence
-    whose two preceding tokens are a repeated numeric pair, matching its
-    real "sell, sell, LABEL, buy..." row structure).
-
-    Tolerates the same punctuation/OCR noise find_currency_row() handles
-    for table cells (e.g. "u.s.DoLLAR" for what should read "USD"), and
-    handles a garbled label split across multiple whitespace-separated
-    tokens (checks 1-, 2-, and 3-token windows) — but never combines a
-    numeric token into that window, since a real label never contains a
-    number and treating one as part of a match would incorrectly
-    swallow adjacent rate figures.
-
-    Returns a list of (tokens_before, tokens_after) tuples, possibly empty.
-    """
-    aliases = set(
-        _normalize_currency_label(a)
-        for a in CURRENCY_ALIASES.get(currency.upper(), [currency.upper()])
-    )
-    tokens = text.split()
-    matches = []
-
-    i = 0
-    while i < len(tokens):
-        matched_span = None
-        for span in (1, 2, 3):
-            if i + span > len(tokens):
-                continue
-            span_tokens = tokens[i : i + span]
-            if any(_looks_numeric(t) for t in span_tokens):
-                continue
-            candidate = "".join(span_tokens)
-            if _label_matches_any_alias(_normalize_currency_label(candidate), aliases):
-                matched_span = span
-                break
-
-        if matched_span:
-            tokens_before = tokens[max(0, i - before) : i]
-            tokens_after = tokens[i + matched_span : i + matched_span + after]
-            matches.append((tokens_before, tokens_after))
-            i += matched_span
-        else:
-            i += 1
-
-    return matches
-
-
 def find_currency_row(tables, currency):
     """
     Search all extracted tables for a currency row.
@@ -301,6 +239,13 @@ def extract_buy_sell(row, buy_index, sell_index, min_rate=50.0, max_rate=300.0):
         return min(candidates), max(candidates)
 
     return None, None
+
+
+def usd_from_tables(tables):
+    """{"buy", "sell"} of the dollar on City's and Prime's sheets, or None."""
+    row = find_currency_row(tables, "USD")
+    buy, sell = extract_buy_sell(row, buy_index=3, sell_index=0) if row else (None, None)
+    return {"buy": buy, "sell": sell} if buy and sell else None
 
 
 def extract_buy_sell_by_repetition(numbers, min_rate=50.0, max_rate=300.0):
@@ -500,7 +445,7 @@ def is_stale(rate_date, reference_date=None, tz_offset_hours=6):
 _STUDENT_SECTION_KEYWORDS = ("STUDENT FILE", "STUDENT FILES", "STUDENT RATE")
 
 
-def is_plausible_student_rate(student, normal_buy, normal_sell, max_diff=8.0):
+def is_plausible_student_rate(student, normal_buy, normal_sell, max_diff=3.0):
     """
     Sanity-checks an extracted student rate against the bank's own
     normal buy/sell for the same day. Student rates are a modest

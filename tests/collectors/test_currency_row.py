@@ -1,5 +1,5 @@
 """
-core/tests/test_find_currency_row_header_skip.py
+tests/collectors/test_currency_row.py
 
 Regression test for utils.pdf_utils.find_currency_row.
 
