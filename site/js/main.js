@@ -24,6 +24,7 @@ function renderHero(ranked) {
   const fresh = ranked.filter((b) => !b.outOfDate), best = fresh[0], worst = fresh[fresh.length - 1], eur = amount(), send = ui.mode === "send";
   $("aim").textContent = send ? "Pay fewer taka" : "Get more taka";
   $("does").textContent = send ? "what your transfer to Germany will cost at each one" : "how much taka each one would pay for the euros you bring home";
+  $("wh").textContent = send ? "Send now or wait?" : "Exchange now or wait?";
   $("amtl").textContent = send ? "I need to send" : "I'm bringing back";
   const when = `updated ${day(data.generatedAt)} at ${clock(data.generatedAt)}, Dhaka time.`;
   $("kind").hidden = !send;
@@ -53,8 +54,8 @@ function renderHero(ranked) {
   $("cargo-t").textContent = taka(Math.round(eur * rate)); $("cargo-e").textContent = euro(eur);
   document.querySelector(".sail").style.setProperty("--load", Math.min(1, Math.log10(eur + 1) / 6).toFixed(2));
   document.documentElement.dataset.mode = ui.mode;
-  $("pigt").textContent = fresh.length > 1 && eur ? `${taka(Math.round(gap))} stays in the pig when you pick ${best.name} over ${worst.name}.` : "";
-  $("save").textContent = !eur ? "Type an amount to compare" : fresh.length > 1 ? `${taka(Math.round(gap))} ${send ? "less" : "more"} than ${worst.name}` : "";
+  $("pigt").textContent = fresh.length > 1 && Math.round(gap) ? `${taka(Math.round(gap))} stays in the pig when you pick ${best.name} over ${worst.name}.` : "";
+  $("save").textContent = !eur ? "Type an amount to compare" : fresh.length < 2 ? "" : !Math.round(gap) ? "About the same at every bank" : `${taka(Math.round(gap))} ${send ? "less" : "more"} than ${worst.name}`;
 }
 
 function renderBoard(ranked) {
@@ -79,7 +80,7 @@ const dated = b.sheetDate ? "sheet of " + day(b.sheetDate, b.outOfDate ? { day: 
     at(".nm").innerHTML = `${sheetLink(b)}<small>${dated}${rateKind() === "student" && !hasStudentRate(b) ? `<br>normal, ${b.missed ? "we couldn't read its student rate" : "no student rate listed"}` : ""}</small>`;
     at(".rt").textContent = taka(rateFor(b, rateKind()), 2);
     at(".ex").innerHTML = b.outOfDate ? '<span class="stamp">OUT OF DATE</span>'
-      : i ? `<b>${taka(Math.round(gap * eur))}</b> ${send ? "more" : "less"}` : `<b>${send ? "cheapest" : "pays most"}</b>`;
+      : i ? (Math.round(gap * eur) ? `<b>${taka(Math.round(gap * eur))}</b> ${send ? "more" : "less"}` : eur ? "about the same" : "") : `<b>${send ? "cheapest" : "pays most"}</b>`;
   });
   if (changedOrder && ui.boardSeen) race();
 }
@@ -104,7 +105,7 @@ function renderHistory(ranked) {
   const send = ui.mode === "send";
   $("hh").textContent = send ? "Low water, cheap euro" : "High water, better pay";
   const bank = ranked.find((b) => b.key === ui.historyBank), points = seriesFor(bank.key).slice(-HISTORY_DAYS), v = points.map((p) => p.value);
-  $("hp").textContent = `The river is ${bank.name}'s ${send ? "normal" : "normal buying"} rate over its last ${points.length} days on record. Move the buoy to read any day.${rateKind() === "student" ? " Banks' past student rates aren't on record yet." : ""}`;
+  $("hp").textContent = `The river is ${bank.name}'s ${send ? "normal" : "normal buying"} rate over its last ${points.length} days on record. Move the buoy to read any day.${Date.parse(points.at(-1).date) - Date.parse(points[0].date) >= points.length * 864e5 ? " Wide stretches are days we couldn't read." : ""}${rateKind() === "student" ? " Banks' past student rates aren't on record yet." : ""}`;
   if (changed("history", bank.key + ui.mode + data.generatedAt + $("chart").clientWidth)) {
     chips($("hb"), ranked, bank.key, (key) => { ui.historyBank = key; render(); });
     drawHistory($("chart"), points, v.indexOf(send ? Math.min(...v) : Math.max(...v)), send ? "cheapest" : "best");
@@ -113,7 +114,7 @@ function renderHistory(ranked) {
   const diff = v[v.length - 1] - v[0], size = Math.abs(diff);
   $("say").textContent = bank.outOfDate ? `${bank.name}'s sheet is out of date, so don't read anything into this line.`
     : size < 0.005 ? `${bank.name} ended the period exactly where it started.`
-    : `At the normal rate, a euro at ${bank.name} is ${taka(size, 2)} ${diff < 0 ? "cheaper" : "dearer"} than it was on ${dayOf(points[0].date)}. On ${euro(amount())} that's ${taka(Math.round(size * amount()))}.`;
+    : `At the normal rate, a euro at ${bank.name} is ${taka(size, 2)} ${diff < 0 ? "cheaper" : "dearer"} than it was on ${dayOf(points[0].date)}.${amount() ? ` On ${euro(amount())} that's ${taka(Math.round(size * amount()))}.` : ""}`;
 }
 
 function renderAhead(ranked) {
@@ -142,7 +143,7 @@ function renderGap() {
   $("needle").style.transform = `rotate(${(g.score - 50) * 1.7}deg)`;
   const compared = g.usual === null ? "" : g.level === "wide" ? ` That gap is wider than the past week's ${taka(g.usual, 2)}, so comparing pays off more than usual.`
     : g.level === "narrow" ? ` That gap is narrower than the past week's ${taka(g.usual, 2)}, so the choice matters less than usual.` : ` That's about the same as the past week.`;
-  $("gap").textContent = `Best and worst bank are ${taka(g.today, 2)} apart, worth ${worth} on ${euro(amount())}.${compared}`;
+  $("gap").textContent = `Best and worst bank are ${taka(g.today, 2)} apart${amount() ? `, worth ${worth} on ${euro(amount())}` : ""}.${compared}`;
   $("dial").setAttribute("aria-label", `Gap between banks: ${g.level === "unknown" ? taka(g.today, 2) : g.level === "usual" ? "about as usual" : g.level + "r than usual"}`);
 }
 
@@ -194,6 +195,7 @@ async function start() {
     if (!saved) {
       $("now").innerHTML = '<span class="oops" style="display:block">We couldn\'t load the rates. Check your connection, then <a href="">try again</a>.</span>';
       $("tot").textContent = "৳?";
+      document.body.classList.add("norates"); // nothing below the ticket can be filled in
       return;
     }
     // A saved copy ages: judge it by today, not by the day it was saved.

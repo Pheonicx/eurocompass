@@ -68,6 +68,7 @@ function drawTotals() {
     const total = costAt(b).total;
     if (bank.outOfDate) return `<div>${label}<span>${taka(Math.round(total))}</span></div>`;
     const diff = Math.round(total - cost.total);
+    if (!diff) return `<div>${label}<span>about the same</span></div>`;
     return `<div>${label}<span class="${diff > 0 ? "more" : "less"}">${taka(Math.abs(diff))} ${diff > 0 ? "more" : "less"}</span></div>`;
   }).join("");
 }

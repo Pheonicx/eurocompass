@@ -19,8 +19,7 @@ h2{font-size:clamp(36px,11.4vw,58px)}
 .copy .d,.copy .cta{display:none}
 .kind button{min-height:46px;font-size:13.5px}
 .now small{font-size:13px;margin-top:3px}
-.now{margin-top:12px;font-size:clamp(12.5px,3.75vw,17px);font-stretch:75%;white-space:nowrap}
-.now .oops{white-space:normal}
+.now{margin-top:12px;font-size:clamp(11.5px,3.55vw,17px);font-stretch:75%}
 .sun{top:4px;right:-4px;width:72px;height:72px}
 .sun span{display:none}
 .calc{position:relative;top:auto;right:auto;width:auto;margin-top:24px;transform:rotate(.4deg)}
@@ -28,6 +27,8 @@ h2{font-size:clamp(36px,11.4vw,58px)}
 .tabs{gap:8px;padding-bottom:0}
 .tabs button{min-height:48px;padding:4px 8px 0;font-size:14px}
 .tabs button[aria-pressed=true]{font-size:21px;background-size:100% 9px;background-position:0 78%}
+.tabs button{white-space:nowrap}
+@media(max-width:350px){.tabs{gap:0}.tabs button{font-size:12.5px}.tabs button[aria-pressed=true]{font-size:19px}.kind button{font-size:12px}}
 .amt{flex-wrap:wrap;margin-top:12px;gap:2px 8px}
 .amt label{width:100%}
 .amt b,.amt input{font-size:40px}

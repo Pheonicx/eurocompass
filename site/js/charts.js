@@ -14,8 +14,8 @@ function curve(pts) {
   }, "");
 }
 
-function size(svg, wideHeight, narrowHeight) {
-  const width = Math.round(svg.clientWidth) || 1100, narrow = width < NARROW, height = narrow ? narrowHeight : wideHeight;
+function size(svg, wideHeight, narrowHeight, isNarrow) {
+  const width = Math.round(svg.clientWidth) || 1100, narrow = isNarrow ?? width < NARROW, height = narrow ? narrowHeight : wideHeight;
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   return { width, height, narrow };
 }
@@ -29,14 +29,16 @@ const TIDE = `<g class="staff"></g><path class="water"/><path class="depth" fill
 // points: [{date, value}]. The water's height is the rate, a coin marks the best day,
 // and the buoy reads out whichever day it is moved to.
 export function drawHistory(svg, points, bestIndex, bestLabel) {
-  const { width, height, narrow } = size(svg, 430, 350);
+  const { width, height, narrow } = size(svg, 430, 350, matchMedia("(max-width:860px)").matches); // where phone.css makes it shorter
   if (!svg.querySelector(".water")) svg.innerHTML = TIDE;
   const $ = (c) => svg.querySelector(c), last = points.length - 1;
   const right = narrow ? 42 : Math.max(90, (width - 1180) / 2 + 60), left = narrow ? 74 : Math.max(130, (width - 1180) / 2 + 110);
   const high = narrow ? 138 : 150, low = height - (narrow ? 104 : 130);
   const v = points.map((p) => p.value), min = Math.min(...v), max = Math.max(...v), span = Math.max(max - min, 0.4);
   const Y = (value) => low - ((value - min) / span) * (low - high);
-  const pts = v.map((value, i) => [left + i * ((width - right - left) / Math.max(1, last)), Y(value)]);
+  // Days sit at their real distance, so a gap in the record looks like a gap.
+  const t = points.map((p) => Date.parse(p.date)), days = Math.max(1, t[last] - t[0]);
+  const pts = v.map((value, i) => [left + ((t[i] - t[0]) / days) * (width - right - left), Y(value)]);
   const surface = curve([[-20, pts[0][1]], ...pts, [width + 20, pts[last][1]]]);
   // Browsers that can will let the water rise and fall between banks; the rest jump straight there.
   const set = (c, d) => { $(c).setAttribute("d", d); $(c).style.d = `path("${d}")`; };
@@ -51,7 +53,10 @@ export function drawHistory(svg, points, bestIndex, bestLabel) {
   $(".staff").innerHTML = `<path d="M${sx - 7} ${head}h14V${foot}h-14Z" fill="#fffcf7" stroke="${INK}" stroke-width="3"/>` + marks.map((m) =>
     `<path d="M${sx - 7} ${Y(m)}h14" stroke="#dc4a37" stroke-width="6"/><text x="${sx + 13}" y="${Y(m) - 6}">${m.toFixed(step < 1 ? 1 : 0)}</text>`).join("");
 
-  const shown = points.map((_, i) => i).filter((i) => !narrow || i === 0 || i === last || (i === Math.round(last / 2) && width > 340));
+  // Label as many days as fit, always the first and the last.
+  const room = narrow ? 88 : 66, shown = [last];
+  for (let i = last - 1; i > 0; i--) if (pts[shown[0]][0] - pts[i][0] >= room && pts[i][0] - pts[0][0] >= room) shown.unshift(i);
+  if (last) shown.unshift(0);
   $(".days").innerHTML = shown.map((i) => `<text text-anchor="middle" x="${clamp(pts[i][0], 30, width - 30)}" y="${height - 22}">${dayOf(points[i].date)}</text>`).join("");
   $(".best").style.transform = `translate(${pts[bestIndex][0]}px,${pts[bestIndex][1]}px)`;
   $(".best text").textContent = bestLabel;
