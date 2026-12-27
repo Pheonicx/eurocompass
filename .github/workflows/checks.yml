@@ -36,10 +36,4 @@ jobs:
           import importlib
           for bank in ("brac", "city", "prime", "ebl", "sonali"):
               print("RESULT", bank, importlib.import_module(f"collectors.{bank}").get_rate())
-          from collectors import sonali
-          from utils.pdf_utils import download_pdf, extract_text_from_pdf, extract_tables_from_pdf
-          for url in ("https://www.sonalibank.com.bd/upload/fxrate-24-12-2026.pdf", sonali.get_latest_pdf_from_homepage()):
-              try: data = download_pdf(url, retries=2)
-              except Exception as e: print("SHEET", url, e); continue
-              print("SHEET", url, len(extract_tables_from_pdf(data))); [print("SHEETLINE", l) for l in extract_text_from_pdf(data).splitlines()[:75]]
           PY

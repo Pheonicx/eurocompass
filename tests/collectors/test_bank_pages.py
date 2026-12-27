@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
-from collectors import brac, city  # noqa: E402
+from collectors import brac, city, sonali  # noqa: E402
 
 NEW = "https://bbplc-website.s3.ap-southeast-1.amazonaws.com/uploads/all/Daily_Exchange_Rate_as_on_Dec_22,_20266b2a3e986ea26.pdf"
 OLD = "https://brackweb.s3.ap-southeast-1.amazonaws.com/uploads/all/Daily_Exchange_Rate_as_on_30_Oct_20256902fcc45ae83.pdf"
@@ -55,6 +55,23 @@ class CityPage(unittest.TestCase):
 
     def test_unknown_sheet_has_no_date(self):
         self.assertIsNone(city.sheet_date_from_page(CITY_PAGE, "https://citybankplc.com/other.pdf"))
+
+
+class SonaliScan(unittest.TestCase):
+    CASH_TABLE = "102.0000 stNGApoRE DOLLAR 97.0000 410.0000 KUWAtfl DTNAR 385.0000\n145.0000 EURo 138.0000 125.0000 USD T.Cs 124.0000"
+
+    def test_repairs_a_badly_scanned_row(self):
+        text = "1 35.1 106 1 35.1 1 06 EURO 't32.6791 132.5509 132.3906\n" + self.CASH_TABLE
+        self.assertEqual(sonali.euro_from_scanned_text(text), (132.6791, 135.1106))
+
+    def test_reads_a_clean_row(self):
+        self.assertEqual(sonali.euro_from_scanned_text("142.6482 142.6482 EURO 140.0700 139.9331 139.7619"), (140.07, 142.6482))
+
+    def test_never_uses_the_cash_table(self):
+        self.assertEqual(sonali.euro_from_scanned_text(self.CASH_TABLE), (None, None))
+
+    def test_rejects_a_row_whose_two_selling_rates_differ(self):
+        self.assertEqual(sonali.euro_from_scanned_text("135.1106 185.1106 EURO 132.6791"), (None, None))
 
 
 if __name__ == "__main__":

@@ -33,6 +33,7 @@ function renderHero(ranked) {
   $("now").innerHTML = `<span class="hl">${best.name}</span> ${send ? "is cheapest" : "pays most"} at <b>${taka(rate, 2)}</b> a euro`;
   $("win").innerHTML = send ? `At <strong>${best.name}</strong> that costs` : `<strong>${best.name}</strong> would pay you`;
   $("tot").textContent = taka(Math.round(eur * rate));
+  $("tot").classList.toggle("long", $("tot").textContent.length > 12);
   $("save").textContent = !eur ? "Type an amount to compare" : fresh.length > 1 ? `${taka(Math.round(gap))} ${send ? "less" : "more"} than ${worst.name}` : "";
 }
 

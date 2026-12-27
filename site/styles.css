@@ -223,3 +223,4 @@ footer{--c:var(--sky);height:640px;overflow:hidden}
 @media(max-width:1080px){.duo{grid-template-columns:minmax(0,1fr)}.dial{max-width:420px}}
 .bar{display:none}
 .chart{touch-action:pan-y}
+.tot.long{font-size:clamp(26px,7.4vw,38px)!important}

@@ -70,6 +70,43 @@ def get_latest_pdf_from_homepage():
     return HOME_URL.rstrip("/") + match.group(1)
 
 
+# Characters the scan's text layer often puts in place of a digit.
+_SCAN_DIGITS = (("'t", "1"), ("'l", "1"), ("O", "0"), ("o", "0"), ("l", "1"), ("I", "1"), (",", "."))
+
+
+def _four_decimal_numbers(fragment):
+    """
+    Sonali prints every rate with four decimals. The scan scatters spaces
+    inside numbers ("1 35.1 106"), so join everything and cut after four.
+    """
+    for wrong, right in _SCAN_DIGITS:
+        fragment = fragment.replace(wrong, right)
+    return [float(n) for n in re.findall(r"\d{1,3}\.\d{4}", re.sub(r"\s+", "", fragment))]
+
+
+def euro_from_scanned_text(text):
+    """
+    Reads (buy, sell) from the public dealing table, whose rows look like
+    "135.1106 135.1106 EURO 132.6791 132.5509 132.3906".
+
+    The selling rate is printed twice, and a row only counts when both copies
+    match. That also rules out the cash table further down, which prints it
+    once and sits beside other currencies (a Kuwaiti dinar rate of 385 was
+    once read from there).
+    """
+    for line in text.splitlines():
+        halves = re.split(r"\bEURO\b", line, flags=re.IGNORECASE)
+        if len(halves) != 2:
+            continue
+        selling, buying = (_four_decimal_numbers(half) for half in halves)
+        if len(selling) != 2 or selling[0] != selling[1] or not buying:
+            continue
+        buy, sell = buying[0], selling[0]
+        if 50 <= buy < sell and sell - buy < 10:
+            return buy, sell
+    return None, None
+
+
 def get_rate():
     """
     Collect EUR exchange rate from Sonali Bank.
@@ -119,27 +156,11 @@ def get_rate():
                 print(f"SONALI: EUR row found but values look wrong: {row}")
 
         if buy is None or sell is None:
-            # -----------------------------
-            # Fallback for Sonali text PDF
-            # -----------------------------
-            # Only reached if the table itself couldn't be parsed at all
-            # (e.g. Sonali switches to an image-only or non-tabular PDF).
-            # The rate_validator sanity check still guards whatever this
-            # produces before it can reach the site.
-            pattern = (
-                r"([0-9]+\.[0-9]+)\s+"
-                r"([0-9]+\.[0-9]+)\s+"
-                r"EURO\s+"
-                r"([0-9]+\.[0-9]+)"
-            )
-            match = re.search(pattern, text, re.IGNORECASE)
+            buy, sell = euro_from_scanned_text(text)
 
-            if not match:
-                print("SONALI: EUR row not found.")
+            if buy is None:
+                print("SONALI: no trustworthy EURO row found.")
                 return None
-
-            sell = float(match.group(1))
-            buy = float(match.group(3))
 
         result = {
             "bank": "SONALI",
