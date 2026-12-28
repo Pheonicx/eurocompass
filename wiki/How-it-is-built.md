@@ -14,8 +14,9 @@ Everything runs on free plans. There is no server and no database: the repositor
 
 | File | What it holds |
 |---|---|
-| `exports/latest.json` | All the website and the bot need: the newest reading of each bank, the last 30 days, and the banks' middle dollar rate under `usd`. A bank that failed this time is kept under `last_good` with its own date |
+| `exports/latest.json` | All the website and the bot need: the newest reading of each bank, the last 30 days (euro under `history`, dollar under `usd_history`), and the banks' middle dollar rate under `usd`. A bank that failed this time is kept under `last_good` with its own date |
 | `history/<BANK>.csv` | The full record: date, time (UTC), currency, buy, sell, student rate. A row is added when the day or a rate is new. Student rates start in July 2026 |
+| `history/usd/<BANK>.csv` | The same for each bank's dollar rate, without the student rate |
 | `exports/collector_status.json` | When each bank last worked, and why it failed |
 
 ## The website
