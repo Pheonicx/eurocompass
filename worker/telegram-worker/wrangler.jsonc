@@ -11,14 +11,15 @@
 		"enabled": true
 	},
 	// Secrets, set with "wrangler secret put": TELEGRAM_BOT_TOKEN, OWNER_ID (the chat that gets the
-	// morning report), and TELEGRAM_SECRET (optional, the
-	// secret_token the webhook was registered with; once it is set, calls without it are refused).
+	// morning report), TELEGRAM_SECRET (optional, the
+	// secret_token the webhook was registered with; once it is set, calls without it are refused), and
+	// GITHUB_TOKEN (optional, starts the two daily updates; it only needs "Actions: read and write" on this repository).
 	// The owner's private companion, see src/khata.js. It is used only once OWNER_ID and TELEGRAM_SECRET are set too.
 	"services": [{ "binding": "KHATA", "service": "khata" }],
 	"upload_source_maps": true,
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
-	// The morning report: 03:00 UTC is 09:00 in Dhaka.
-	"triggers": { "crons": ["0 3 * * *"] }
+	// The morning report: 03:00 UTC is 09:00 in Dhaka. The other one starts a rate update at 15:00 and 22:00, see src/refresh.js.
+	"triggers": { "crons": ["0 3 * * *", "0 9,16 * * *"] }
 }

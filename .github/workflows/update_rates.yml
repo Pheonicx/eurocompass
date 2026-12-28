@@ -3,8 +3,8 @@ name: EuroCompass Automatic Update
 on:
   workflow_dispatch:
   schedule:
-    # Twice an hour, away from the start of the hour, which GitHub says is its busiest moment. It
-    # still skips many scheduled runs, so asking twice as often gets more of them through.
+    # Only a backup: GitHub skips most scheduled runs. Cloudflare's timer starts this job at 15:00 and 22:00 in Dhaka,
+    # see worker/telegram-worker/src/refresh.js.
     - cron: "23,53 * * * *"
 
 concurrency:

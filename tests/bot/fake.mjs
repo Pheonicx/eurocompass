@@ -48,13 +48,14 @@ function checkMarkup(markup, type) {
 
 export class Chat {
   constructor({ type = "private", env = {}, files = rateFiles() } = {}) {
-    Object.assign(this, { type, files, id: 7, next: 1, messages: new Map(), pins: [], calls: [], refused: [] });
+    Object.assign(this, { type, files, id: 7, next: 1, messages: new Map(), pins: [], calls: [], refused: [], started: [], github: 204 });
     this.env = { TELEGRAM_BOT_TOKEN: "T", ...env };
     this.headers = env.TELEGRAM_SECRET ? { "x-telegram-bot-api-secret-token": env.TELEGRAM_SECRET } : {};
     forgetRates();
     globalThis.fetch = (url, init) => this.fetch(String(url), init);
   }
   async fetch(url, init) {
+    if (url.startsWith("https://api.github.com/")) { this.started.push({ url, ...init }); return new Response(null, { status: this.github }); }
     if (!url.startsWith("https://api.telegram.org/botT/")) {
       const body = this.files(new URL(url).pathname.split("/main/")[1]);
       return new Response(body ?? "", { status: body ? 200 : 404 });
@@ -86,6 +87,7 @@ export class Chat {
   }
   // Cloudflare's timer going off.
   async morning(now = Date.now()) { const before = this.last; await worker.scheduled({ scheduledTime: now }, this.env); return this.last === before ? null : this.last; }
+  async update(now) { const before = this.last; await worker.scheduled({ cron: "0 9,16 * * *", scheduledTime: now }, this.env); return this.last === before ? null : this.last; }
   async type_(text, extra = {}) {
     const m = { message_id: this.next++, from: { id: 42, is_bot: false }, chat: { id: this.id, type: this.type }, text, ...extra };
     this.messages.set(m.message_id, m);

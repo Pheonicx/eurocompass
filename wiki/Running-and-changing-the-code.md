@@ -44,7 +44,7 @@ npm ci
 npx wrangler dev       # try it locally
 ```
 
-The bot's token is a Cloudflare secret, set with `npx wrangler secret put TELEGRAM_BOT_TOKEN`. `OWNER_ID` is set the same way: it is the chat that gets the morning report.
+The bot's token is a Cloudflare secret, set with `npx wrangler secret put TELEGRAM_BOT_TOKEN`. `OWNER_ID` is set the same way: it is the chat that gets the morning report. `GITHUB_TOKEN` starts the rate updates at 15:00 and 22:00: a fine-grained token for this repository only, with "Actions: read and write" and nothing else. Without it, the rates are updated only when GitHub runs its own schedule.
 
 Cloudflare puts the bot live by itself when `worker/telegram-worker/` or `site/js/` changes on `main`. It watches `site/js/` because the bot carries a copy of the website's charges and calculations.
 
