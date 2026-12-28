@@ -1,6 +1,6 @@
 import { handleUpdate, sendReport } from "./bot.js";
 import { SECRET_HEADER } from "./khata.js";
-import { HOURLY, startUpdate } from "./refresh.js";
+import { UPDATES, startUpdate } from "./refresh.js";
 
 const DATA_URL =
   "https://raw.githubusercontent.com/Pheonicx/eurocompass/main/exports/latest.json";
@@ -46,7 +46,7 @@ export default {
     catch (err) { return Response.json({ error: "Market data is temporarily unavailable.", detail: String(err) }, { status: 503 }); }
   },
   async scheduled(event, env) {
-    if (event.cron === HOURLY) await startUpdate(env, event.scheduledTime);
+    if (event.cron === UPDATES) await startUpdate(env, event.scheduledTime);
     else await sendReport(env, event.scheduledTime);
   },
 };

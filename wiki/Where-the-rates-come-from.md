@@ -18,7 +18,7 @@ Every rate comes from the bank's own published exchange rate sheet or rate page.
 
 ## How often
 
-Cloudflare's timer starts a reading every hour. GitHub's own schedule is a backup, because it skips most of its runs. The site shows the time of the last reading, in Dhaka time.
+Cloudflare's timer starts a reading at 15:00 and at 22:00 in Dhaka. Most banks change their rates between 10:00 and 15:00, and we have not seen a change after 22:00. GitHub's own schedule adds a few readings in between, but it skips most of its runs. The site shows the time of the last reading, in Dhaka time.
 
 ## When a rate is not trusted
 

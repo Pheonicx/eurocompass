@@ -43,7 +43,7 @@ The worker also answers `/health`, `/rates`, `/summary`, `/best` and `/banks` as
 
 | Workflow | When | What it does |
 |---|---|---|
-| `update_rates.yml` | Every hour, started by the bot's timer (`src/refresh.js`), with GitHub's own schedule as a backup | Reads the banks, saves everything in one commit, and warns on Telegram when a bank has failed 3 times in a row and for over 12 hours. The run fails when no bank could be read or the rates could not be saved |
+| `update_rates.yml` | 15:00 and 22:00 Dhaka time, started by the bot's timer (`src/refresh.js`), with GitHub's own schedule as a backup | Reads the banks, saves everything in one commit, and warns on Telegram when a bank has failed 3 times in a row and for over 12 hours. The run fails when no bank could be read or the rates could not be saved |
 | `checks.yml` | When code changes | Runs every test, builds the bot, and does a full run without saving |
 | `wiki.yml` | When `wiki/` changes on `main` | Copies these pages to the wiki |
 | `deploy_pages.yml` | When `redirect/` changes | Updates the page that forwards the old GitHub address |

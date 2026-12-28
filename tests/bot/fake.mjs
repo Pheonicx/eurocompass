@@ -87,7 +87,7 @@ export class Chat {
   }
   // Cloudflare's timer going off.
   async morning(now = Date.now()) { const before = this.last; await worker.scheduled({ scheduledTime: now }, this.env); return this.last === before ? null : this.last; }
-  async hour(now) { const before = this.last; await worker.scheduled({ cron: "10 * * * *", scheduledTime: now }, this.env); return this.last === before ? null : this.last; }
+  async update(now) { const before = this.last; await worker.scheduled({ cron: "0 9,16 * * *", scheduledTime: now }, this.env); return this.last === before ? null : this.last; }
   async type_(text, extra = {}) {
     const m = { message_id: this.next++, from: { id: 42, is_bot: false }, chat: { id: this.id, type: this.type }, text, ...extra };
     this.messages.set(m.message_id, m);

@@ -50,7 +50,7 @@ flowchart LR
 2. It saves the rates in this repository. There is no database.
 3. The website and the bot read those files when you open them, so new rates need no redeploy.
 
-Cloudflare's timer starts the job every hour. GitHub's own schedule is a backup, because it skips most of its runs. The site always says when it last looked.
+Cloudflare's timer starts the job at 15:00 and 22:00 in Dhaka, after the banks have changed their rates. GitHub's own schedule is a backup, because it skips most of its runs. The site always says when it last looked.
 
 ## Run it yourself
 
