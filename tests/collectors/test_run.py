@@ -121,6 +121,17 @@ def test_history_grows_only_when_something_changed(tmp_path, monkeypatch):
     assert history.recent_days("BRAC", at(28, 6)) == [["2026-12-26", 131.0, 135.0, None], ["2026-12-27", 131.7212, 135.7, 134.5], ["2026-12-28", 131.7212, 135.7, 134.5]]
 
 
+def test_each_banks_dollar_rate_is_kept_and_published(run, tmp_path, monkeypatch):
+    dollar = {"buy": 124.45, "sell": 125.45}
+    _, latest, _ = run(BRAC=rate(usd=dollar), CITY=rate("CITY"))
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    assert latest["usd_history"] == {"BRAC": [[today, 124.45, 125.45]], "CITY": []}
+    assert latest["history"]["BRAC"][-1][:3] == [today, 131.7212, 135.6887]  # the euro's record stays its own
+
+    _, latest, _ = run(BRAC=rate(usd={**dollar, "sell": 125.6}), CITY=None)
+    assert latest["usd_history"]["BRAC"] == [[today, 124.45, 125.6]]
+
+
 def test_an_unreadable_snapshot_is_ignored(tmp_path, monkeypatch):
     monkeypatch.setattr(exporter, "EXPORT_DIR", tmp_path)
     (tmp_path / "latest.json").write_text("not json")

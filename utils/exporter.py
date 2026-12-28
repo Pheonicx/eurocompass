@@ -44,7 +44,7 @@ def dollar(entries):
     return {"buy": round(median(r["buy"] for r in rates), 4), "sell": round(median(r["sell"] for r in rates), 4), "banks": len(rates)}
 
 
-def export_json(results, previous, history, now=None):
+def export_json(results, previous, history, usd_history, now=None):
     """
     previous: previous_entries(). Some banks turn away the machine a run happens to land on, and
     without the older entry their student rate and sheet date would vanish until a later run gets
@@ -61,6 +61,8 @@ def export_json(results, previous, history, now=None):
         "last_good": [entry for bank, entry in previous.items() if bank not in read_now],
         # {bank: [[date, buy, sell, student or null], ...]}
         "history": history,
+        # {bank: [[date, buy, sell], ...]}
+        "usd_history": usd_history,
     }
     text = json.dumps(output, indent=2)
     text = re.sub(r"\[\s+(\"[\d-]+\",[^\[\]{}]*?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m[1]) + "]", text)  # one day per line

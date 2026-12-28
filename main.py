@@ -9,7 +9,7 @@ from config.banks import BANKS
 from utils import collector_status
 from utils.checks import drop_odd_dollars, problem, recent
 from utils.exporter import export_json, previous_entries
-from utils.history import recent_days, save_rate, student_of
+from utils.history import recent_days, recent_dollar_days, save_dollar, save_rate, student_of
 
 console = Console()
 
@@ -79,7 +79,9 @@ def main():
     for rate in results:
         rate["read_at"] = now.isoformat()
         save_rate(rate, now)
-    export_json(results, previous, {bank: recent_days(bank, now) for bank in outcomes}, now)
+        save_dollar(rate, now)
+    export_json(results, previous, {bank: recent_days(bank, now) for bank in outcomes},
+                {bank: recent_dollar_days(bank, now) for bank in outcomes}, now)
     return 0
 
 
