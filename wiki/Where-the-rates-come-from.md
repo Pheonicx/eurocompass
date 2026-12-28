@@ -18,7 +18,7 @@ Every rate comes from the bank's own published exchange rate sheet or rate page.
 
 ## How often
 
-The reading job is scheduled twice an hour. GitHub, which runs it, skips many scheduled runs, so expect several readings a day. The site shows the time of the last reading, in Dhaka time.
+Cloudflare's timer starts a reading every hour. GitHub's own schedule is a backup, because it skips most of its runs. The site shows the time of the last reading, in Dhaka time.
 
 ## When a rate is not trusted
 

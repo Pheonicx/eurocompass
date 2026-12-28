@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Run with: node --test "tests/bot/*.test.mjs"
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -199,6 +200,27 @@ test("the morning report says what is old, late or missing", async () => {
 test("the morning report warns when updates stop, and when nothing loads", async () => {
   has(await new Chat({ env: ME, files: rateFiles({ now: MONDAY, hoursOld: 30 }) }).morning(MONDAY), "🚨 The rates haven't been updated since 27 Dec");
   has(await new Chat({ env: ME, files: rateFiles({ fails: true }) }).morning(MONDAY), "no morning report today");
+});
+test("Cloudflare's timer starts the hourly update, and a refused key is mentioned once a day", async () => {
+  const config = readFileSync(new URL("../../worker/telegram-worker/wrangler.jsonc", import.meta.url), "utf8");
+  assert.ok(config.includes('"crons": ["0 3 * * *", "10 * * * *"]'));
+  const env = { ...ME, GITHUB_TOKEN: "key" }, chat = new Chat({ env });
+  assert.equal(await chat.hour(MONDAY), null);
+  assert.equal(chat.started.length, 1);
+  assert.match(chat.started[0].url, /\/Pheonicx\/eurocompass\/actions\/workflows\/update_rates\.yml\/dispatches$/);
+  assert.deepEqual([chat.started[0].method, chat.started[0].body, chat.started[0].headers.authorization], ["POST", '{"ref":"main"}', "Bearer key"]);
+  chat.github = 401;
+  const day = [];
+  for (let hour = 0; hour < 24; hour++) { const m = await chat.hour(MONDAY + hour * 36e5); if (m) day.push(m); }
+  assert.equal(day.length, 1);
+  has(day[0], "no longer accepts the key");
+  assert.ok(!day[0].text.includes("Bearer"));
+  chat.github = 500;
+  assert.equal(await chat.hour(MONDAY + 36e5), null);
+  fine(chat);
+  const without = new Chat({ env: ME });
+  await without.hour(MONDAY);
+  assert.equal(without.started.length, 0);
 });
 test("old charges are brought up on Sundays only, and strangers get no report", async () => {
   const at = async (now, env = ME) => new Chat({ env, files: rateFiles({ now }) }).morning(now);

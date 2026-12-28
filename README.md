@@ -50,7 +50,7 @@ flowchart LR
 2. It saves the rates in this repository. There is no database.
 3. The website and the bot read those files when you open them, so new rates need no redeploy.
 
-The job is scheduled twice an hour, but GitHub skips many scheduled runs, so expect several updates a day rather than 48. The site always says when it last looked.
+Cloudflare's timer starts the job every hour. GitHub's own schedule is a backup, because it skips most of its runs. The site always says when it last looked.
 
 ## Run it yourself
 
