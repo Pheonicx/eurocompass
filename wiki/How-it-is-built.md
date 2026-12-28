@@ -46,7 +46,6 @@ The worker also answers `/health`, `/rates`, `/summary`, `/best` and `/banks` as
 | `checks.yml` | When code changes | Runs every test, builds the bot, and does a full run without saving |
 | `wiki.yml` | When `wiki/` changes on `main` | Copies these pages to the wiki |
 | `deploy_pages.yml` | When `redirect/` changes | Updates the page that forwards the old GitHub address |
-| `update_v2_rates.yml` | Hourly | Belongs to `v2-dev`, an unfinished second version that is not live |
 
 Cloudflare publishes the website when `site/` changes on `main`, and the bot when `worker/telegram-worker/` or `site/js/` does. Both are set up in Cloudflare, not in a workflow here.
 
