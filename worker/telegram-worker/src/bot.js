@@ -5,6 +5,7 @@ import { STUDENT_FILE } from "../../../site/js/config.js";
 import { SITE, MAX_LABEL, clean, readMoney, readNumber, stateOf } from "./state.js";
 import { fileBank, question, report, screen } from "./views.js";
 import { call } from "./telegram.js";
+import { startUpdate } from "./refresh.js";
 import { PREFIX, isOwner, passOn } from "./khata.js";
 
 const COMMANDS = [
@@ -64,7 +65,7 @@ function chatWith(env, chat, from) {
 function isOurs({ callback_query: tap, message }) {
   if (tap) return !tap.data?.startsWith(PREFIX);
   const text = (message?.text ?? "").trim(), command = text.match(COMMAND)?.[1].toLowerCase();
-  return command ? Object.hasOwn(VIEW_OF, command) : Boolean(KEYS[text] || text === OLD_ASK || stateOf(message?.reply_to_message)?.ask);
+  return command ? command === "update" || Object.hasOwn(VIEW_OF, command) : Boolean(KEYS[text] || text === OLD_ASK || stateOf(message?.reply_to_message)?.ask);
 }
 
 export async function handleUpdate(update, env, now = Date.now()) {
@@ -126,6 +127,11 @@ async function onMessage(message, env, chat, now) {
   const asked = stateOf(message.reply_to_message);
   if (!command && !KEYS[text] && text !== OLD_ASK && asked?.ask) return onAnswer(text, asked, message, chat, now);
   if (!chat.isPrivate && !command) return; // people in a group are talking to each other
+
+  if (chat.owner && command?.[1].toLowerCase() === "update") {
+    const problem = await startUpdate(env);
+    return chat.say(problem ? `🔑 The update could not be started.\n\n${problem}` : "✅ The key works. All five banks are being read now, and the new rates are here in about 2 minutes.");
+  }
 
   const old = await chat.pinned(), state = clean({ ...old?.state, ask: null }), data = await rates(now);
   if (text === OLD_ASK) return chat.ask({ ...state, view: "home", ask: "eur" }, data);

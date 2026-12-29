@@ -17,7 +17,7 @@ To change the amount, type it at any time, for example `5000`.
 | `/student` | Student file: papers and full cost |
 | `/questions` | How it works |
 
-`/status` also works. It shows which banks have an up-to-date sheet.
+`/status` also works. It shows which banks have an up-to-date sheet. The owner of the bot can send `/update` to have all banks read right away.
 
 ## Your choices
 
