@@ -201,7 +201,7 @@ test("the morning report warns when updates stop, and when nothing loads", async
   has(await new Chat({ env: ME, files: rateFiles({ now: MONDAY, hoursOld: 30 }) }).morning(MONDAY), "🚨 The rates haven't been updated since 27 Dec");
   has(await new Chat({ env: ME, files: rateFiles({ fails: true }) }).morning(MONDAY), "no morning report today");
 });
-test("Cloudflare's timer starts the two daily updates, and a refused key is mentioned once a day", async () => {
+test("Cloudflare's timer starts the two daily updates, and a key that fails is mentioned once a day", async () => {
   const config = readFileSync(new URL("../../worker/telegram-worker/wrangler.jsonc", import.meta.url), "utf8");
   assert.ok(config.includes('"crons": ["0 3 * * *", "0 9,16 * * *"]'));
   const env = { ...ME, GITHUB_TOKEN: "key" }, chat = new Chat({ env });
@@ -213,14 +213,26 @@ test("Cloudflare's timer starts the two daily updates, and a refused key is ment
   const day = [];
   for (const hour of [6, 13]) { const m = await chat.update(MONDAY + hour * 36e5); if (m) day.push(m); }
   assert.equal(day.length, 1);
-  has(day[0], "no longer accepts the key");
-  assert.ok(!day[0].text.includes("Bearer"));
-  chat.github = 500;
-  assert.equal(await chat.update(MONDAY + 6 * 36e5), null);
+  has(day[0], "at 3 PM could not be started", "expired", "/update");
   fine(chat);
   const without = new Chat({ env: ME });
-  await without.update(MONDAY);
+  has(await without.update(MONDAY + 6 * 36e5), "has no key", "GITHUB_TOKEN");
   assert.equal(without.started.length, 0);
+});
+test("/update starts one right away for the owner only, and says what is wrong with the key", async () => {
+  const khata = companion(() => Response.json({ handled: true })), chat = new Chat({ env: ownerEnv(khata, { GITHUB_TOKEN: " key\n" }) });
+  has(await chat.type_("/update"), "The key works");
+  assert.equal(chat.started[0].headers.authorization, "Bearer key");
+  for (const [status, words] of [[401, "expired"], [403, "isn't allowed"], [404, "isn't allowed"], [500, "passes by itself"]]) {
+    chat.github = status;
+    has(await chat.type_("/update"), "could not be started", words);
+  }
+  assert.equal(khata.got.length, 0);
+  has(await new Chat({ env: ownerEnv(khata) }).type_("/update"), "has no key");
+  const stranger = new Chat({ env: ownerEnv(khata, { OWNER_ID: "43", GITHUB_TOKEN: "key" }) });
+  has(await stranger.type_("/update"), "don't know that command");
+  assert.equal(stranger.started.length, 0);
+  fine(chat);
 });
 test("old charges are brought up on Sundays only, and strangers get no report", async () => {
   const at = async (now, env = ME) => new Chat({ env, files: rateFiles({ now }) }).morning(now);
