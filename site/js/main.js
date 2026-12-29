@@ -215,7 +215,7 @@ function wire() {
   $("student").addEventListener("change", signs);
   $("student").addEventListener("click", signs);
   // The pictures are extra: loaded on their own, so the rates still show if they fail.
-  import("./scenery.js").then((m) => m.wireScenery()).catch((err) => console.error(err));
+  import("./scenery.js").then((m) => { m.wireScenery(); return import("./fit.js"); }).then((m) => m.wireFit()).catch((err) => console.error(err));
   import("./scenes.js").then((m) => { m.wireRace(); m.wireStall(); scenes = m; if (data) renderGap(); }).catch((err) => console.error(err));
   import("./station.js").then((m) => { station = m.wireStation(document.querySelector("footer")); signs(); }).catch((err) => console.error(err));
 }
