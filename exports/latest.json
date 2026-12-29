@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:36:42.802993+00:00",
+  "generated_at": "2026-12-29T22:53:21.282554+00:00",
   "currency": "EUR",
   "summary": {
     "banks_processed": 5,
@@ -39,11 +39,11 @@
         "sell": 125.65
       },
       "rate_date": "2026-12-29",
-      "is_stale": false,
+      "is_stale": true,
       "student": {
         "rate": 134.703
       },
-      "read_at": "2026-12-29T17:36:42.802993+00:00"
+      "read_at": "2026-12-29T22:53:21.282554+00:00"
     },
     {
       "bank": "CITY",
@@ -51,7 +51,7 @@
       "buy": 132.0168,
       "sell": 134.6465,
       "rate_date": "2026-12-29",
-      "is_stale": false,
+      "is_stale": true,
       "source_url": "https://citybankplc.com/uploads/files//currency_files/17985201657727022.pdf",
       "student": {
         "rate": 134.65
@@ -60,7 +60,7 @@
         "buy": 124.65,
         "sell": 125.65
       },
-      "read_at": "2026-12-29T17:36:42.802993+00:00"
+      "read_at": "2026-12-29T22:53:21.282554+00:00"
     },
     {
       "bank": "BRAC",
@@ -68,7 +68,7 @@
       "buy": 131.9384,
       "sell": 135.8442,
       "rate_date": "2026-12-29",
-      "is_stale": false,
+      "is_stale": true,
       "source_url": "https://bbplc-website.s3.ap-southeast-1.amazonaws.com/uploads/all/Daily_Exchange_Rate_as_on_Dec_29,_20266b33706d7346c.pdf",
       "usd": {
         "buy": 124.65,
@@ -77,7 +77,7 @@
       "student": {
         "rate": 134.4575
       },
-      "read_at": "2026-12-29T17:36:42.802993+00:00"
+      "read_at": "2026-12-29T22:53:21.282554+00:00"
     },
     {
       "bank": "PRIME",
@@ -85,7 +85,7 @@
       "buy": 132.1539,
       "sell": 135.1617,
       "rate_date": "2026-12-29",
-      "is_stale": false,
+      "is_stale": true,
       "source_url": "https://www.primebank.com.bd/assets/foreign-exchange/1798521555-Rate%20Sheet%2029%20Dec%202026.pdf",
       "student": {
         "rate": 135.1617
@@ -94,7 +94,7 @@
         "buy": 124.65,
         "sell": 125.65
       },
-      "read_at": "2026-12-29T17:36:42.802993+00:00"
+      "read_at": "2026-12-29T22:53:21.282554+00:00"
     },
     {
       "bank": "SONALI",
@@ -102,9 +102,9 @@
       "buy": 132.8859,
       "sell": 135.3046,
       "rate_date": "2026-12-29",
-      "is_stale": false,
+      "is_stale": true,
       "source_url": "https://www.sonalibank.com.bd/upload/fxrate-29-12-2026.pdf",
-      "read_at": "2026-12-29T17:36:42.802993+00:00"
+      "read_at": "2026-12-29T22:53:21.282554+00:00"
     }
   ],
   "last_good": [],
