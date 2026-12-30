@@ -1,33 +1,83 @@
 {
-  "generated_at": "2026-12-30T03:16:03.114737+00:00",
+  "generated_at": "2026-12-30T09:01:30.834251+00:00",
   "currency": "EUR",
   "summary": {
-    "banks_processed": 5,
+    "banks_processed": 3,
     "lowest_buy": {
-      "bank": "EBL",
-      "value": 131.06
+      "bank": "PRIME",
+      "value": 131.6986
     },
     "highest_buy": {
       "bank": "SONALI",
-      "value": 132.8859
+      "value": 132.3377
     },
     "lowest_sell": {
-      "bank": "CITY",
-      "value": 134.6465
+      "bank": "PRIME",
+      "value": 134.7034
     },
     "highest_sell": {
-      "bank": "EBL",
-      "value": 135.9
+      "bank": "BRAC",
+      "value": 135.8442
     },
-    "average_buy": 132.011,
-    "average_sell": 135.3714
+    "average_buy": 131.9916,
+    "average_sell": 135.1022
   },
   "usd": {
     "buy": 124.65,
     "sell": 125.65,
-    "banks": 4
+    "banks": 3
   },
   "banks": [
+    {
+      "bank": "BRAC",
+      "currency": "EUR",
+      "buy": 131.9384,
+      "sell": 135.8442,
+      "rate_date": "2026-12-29",
+      "is_stale": true,
+      "source_url": "https://bbplc-website.s3.ap-southeast-1.amazonaws.com/uploads/all/Daily_Exchange_Rate_as_on_Dec_29,_20266b33706d7346c.pdf",
+      "usd": {
+        "buy": 124.65,
+        "sell": 125.65
+      },
+      "student": {
+        "rate": 134.4575
+      },
+      "read_at": "2026-12-30T09:01:30.834251+00:00"
+    },
+    {
+      "bank": "PRIME",
+      "currency": "EUR",
+      "buy": 131.6986,
+      "sell": 134.7034,
+      "rate_date": "2026-12-30",
+      "is_stale": false,
+      "source_url": "https://www.primebank.com.bd/assets/foreign-exchange/1798607837-Rate%20Sheet%2030%20Dec%202026.pdf",
+      "student": {
+        "rate": 134.7034
+      },
+      "usd": {
+        "buy": 124.75,
+        "sell": 125.75
+      },
+      "read_at": "2026-12-30T09:01:30.834251+00:00"
+    },
+    {
+      "bank": "SONALI",
+      "currency": "EUR",
+      "buy": 132.3377,
+      "sell": 134.7591,
+      "rate_date": "2026-12-30",
+      "is_stale": false,
+      "source_url": "https://www.sonalibank.com.bd/upload/fxrate-30-12-2026.pdf",
+      "usd": {
+        "buy": 124.6,
+        "sell": 125.6
+      },
+      "read_at": "2026-12-30T09:01:30.834251+00:00"
+    }
+  ],
+  "last_good": [
     {
       "bank": "EBL",
       "currency": "EUR",
@@ -61,53 +111,8 @@
         "sell": 125.65
       },
       "read_at": "2026-12-30T03:16:03.114737+00:00"
-    },
-    {
-      "bank": "BRAC",
-      "currency": "EUR",
-      "buy": 131.9384,
-      "sell": 135.8442,
-      "rate_date": "2026-12-29",
-      "is_stale": true,
-      "source_url": "https://bbplc-website.s3.ap-southeast-1.amazonaws.com/uploads/all/Daily_Exchange_Rate_as_on_Dec_29,_20266b33706d7346c.pdf",
-      "usd": {
-        "buy": 124.65,
-        "sell": 125.65
-      },
-      "student": {
-        "rate": 134.4575
-      },
-      "read_at": "2026-12-30T03:16:03.114737+00:00"
-    },
-    {
-      "bank": "PRIME",
-      "currency": "EUR",
-      "buy": 132.1539,
-      "sell": 135.1617,
-      "rate_date": "2026-12-29",
-      "is_stale": true,
-      "source_url": "https://www.primebank.com.bd/assets/foreign-exchange/1798521555-Rate%20Sheet%2029%20Dec%202026.pdf",
-      "student": {
-        "rate": 135.1617
-      },
-      "usd": {
-        "buy": 124.65,
-        "sell": 125.65
-      },
-      "read_at": "2026-12-30T03:16:03.114737+00:00"
-    },
-    {
-      "bank": "SONALI",
-      "currency": "EUR",
-      "buy": 132.8859,
-      "sell": 135.3046,
-      "rate_date": "2026-12-29",
-      "is_stale": true,
-      "source_url": "https://www.sonalibank.com.bd/upload/fxrate-29-12-2026.pdf",
-      "read_at": "2026-12-30T03:16:03.114737+00:00"
     }
   ],
-  "last_good": [],
   "history": {
     "EBL": [
       ["2026-11-30", 134.3, 139.16, 137.9625],
@@ -222,7 +227,7 @@
       ["2026-12-27", 132.365, 135.3731, 135.3731],
       ["2026-12-28", 132.2315, 135.2388, 135.2388],
       ["2026-12-29", 132.1539, 135.1617, 135.1617],
-      ["2026-12-30", 132.1539, 135.1617, 135.1617]
+      ["2026-12-30", 131.6986, 134.7034, 134.7034]
     ],
     "SONALI": [
       ["2026-11-30", 135.9291, 138.4165, null],
@@ -244,7 +249,7 @@
       ["2026-12-27", 132.9513, 135.4244, null],
       ["2026-12-28", 132.8094, 135.2411, null],
       ["2026-12-29", 132.8859, 135.3046, null],
-      ["2026-12-30", 132.8859, 135.3046, null]
+      ["2026-12-30", 132.3377, 134.7591, null]
     ]
   },
   "usd_history": {
@@ -334,7 +339,7 @@
       ["2026-12-27", 124.45, 125.45],
       ["2026-12-28", 124.5, 125.5],
       ["2026-12-29", 124.65, 125.65],
-      ["2026-12-30", 124.65, 125.65]
+      ["2026-12-30", 124.75, 125.75]
     ],
     "SONALI": [
       ["2026-11-30", 124.5, 125.5],
@@ -356,7 +361,8 @@
       ["2026-12-24", 124.15, 125.15],
       ["2026-12-27", 124.3, 125.3],
       ["2026-12-28", 124.4, 125.4],
-      ["2026-12-29", 124.4, 125.4]
+      ["2026-12-29", 124.4, 125.4],
+      ["2026-12-30", 124.6, 125.6]
     ]
   }
 }

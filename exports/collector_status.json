@@ -1,46 +1,46 @@
 {
   "EBL": {
-    "last_checked_at": "2026-12-30T03:16:03.114737+00:00",
-    "last_status": "ok",
+    "last_checked_at": "2026-12-30T09:01:30.834251+00:00",
+    "last_status": "failed",
     "last_success_at": "2026-12-30T03:16:03.114737+00:00",
     "last_buy": 131.06,
     "last_sell": 135.9,
-    "last_failure_reason": null,
-    "failed_runs": 0
+    "last_failure_reason": "The collector found no rate",
+    "failed_runs": 1
   },
   "CITY": {
-    "last_checked_at": "2026-12-30T03:16:03.114737+00:00",
-    "last_status": "ok",
+    "last_checked_at": "2026-12-30T09:01:30.834251+00:00",
+    "last_status": "failed",
     "last_success_at": "2026-12-30T03:16:03.114737+00:00",
     "last_buy": 132.0168,
     "last_sell": 134.6465,
-    "last_failure_reason": null,
-    "failed_runs": 0
+    "last_failure_reason": "the list of rate sheets never appeared on the page",
+    "failed_runs": 1
   },
   "BRAC": {
-    "last_checked_at": "2026-12-30T03:16:03.114737+00:00",
+    "last_checked_at": "2026-12-30T09:01:30.834251+00:00",
     "last_status": "ok",
     "last_failure_reason": null,
-    "last_success_at": "2026-12-30T03:16:03.114737+00:00",
+    "last_success_at": "2026-12-30T09:01:30.834251+00:00",
     "last_buy": 131.9384,
     "last_sell": 135.8442,
     "failed_runs": 0
   },
   "PRIME": {
-    "last_checked_at": "2026-12-30T03:16:03.114737+00:00",
+    "last_checked_at": "2026-12-30T09:01:30.834251+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-30T03:16:03.114737+00:00",
-    "last_buy": 132.1539,
-    "last_sell": 135.1617,
+    "last_success_at": "2026-12-30T09:01:30.834251+00:00",
+    "last_buy": 131.6986,
+    "last_sell": 134.7034,
     "last_failure_reason": null,
     "failed_runs": 0
   },
   "SONALI": {
-    "last_checked_at": "2026-12-30T03:16:03.114737+00:00",
+    "last_checked_at": "2026-12-30T09:01:30.834251+00:00",
     "last_status": "ok",
-    "last_success_at": "2026-12-30T03:16:03.114737+00:00",
-    "last_buy": 132.8859,
-    "last_sell": 135.3046,
+    "last_success_at": "2026-12-30T09:01:30.834251+00:00",
+    "last_buy": 132.3377,
+    "last_sell": 134.7591,
     "last_failure_reason": null,
     "failed_runs": 0
   }
